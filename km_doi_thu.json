@@ -1,5 +1,5 @@
 {
-  "updated_vn": "28/11/2026 09:30",
+  "updated_vn": "29/11/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -264,6 +264,10 @@
   ],
   "thay_doi": [
     {
+      "ngay": "2026-11-29",
+      "noi_dung": "Không có KM mới, đổi hay hết hạn"
+    },
+    {
       "ngay": "2026-11-28",
       "noi_dung": "Không có KM mới, đổi hay hết hạn"
     },
@@ -374,49 +378,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-26"
+      "ngay": "2026-11-29"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-26"
+      "ngay": "2026-11-29"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-26"
+      "ngay": "2026-11-29"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-26"
+      "ngay": "2026-11-29"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-26"
+      "ngay": "2026-11-29"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-26"
+      "ngay": "2026-11-29"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-26"
+      "ngay": "2026-11-29"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -437,7 +441,7 @@
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-26"
+      "ngay": "2026-11-29"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
