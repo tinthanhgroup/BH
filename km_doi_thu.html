@@ -76,7 +76,7 @@
 
   <details class="panel">
     <summary><span class="chart-num">3</span> Giá chào của tư vấn bán hàng</summary>
-    <p class="desc">Giá sát thực tế hơn niêm yết, lấy từ bài đăng của tư vấn bán hàng (nguồn C).</p>
+    <p class="desc">Giá sát thực tế hơn niêm yết, lấy từ video TikTok của tư vấn bán hàng đối thủ tại Khánh Hòa (nguồn C), đăng từ đầu tháng; ghi nguyên văn chú thích, ảnh bìa. Con số trong lời nói của video chưa đọc.</p>
     <div id="tvbh"></div>
   </details>
 
@@ -243,9 +243,9 @@ function renderLog(){
 function renderTvbh(){
   const t = DATA.tvbh || [];
   document.getElementById('tvbh').innerHTML = t.length
-    ? '<div class="table-wrap cuon"><table class="bang-nhe"><thead><tr><th>Tư vấn bán hàng</th><th>Mẫu xe</th><th class="num">Giá chào</th><th>Nội dung</th><th>Ngày đăng</th></tr></thead><tbody>'
-      + t.map(x => '<tr><td>' + esc(x.ten) + '</td><td>' + esc(x.xe) + '</td><td class="num">' + esc(x.gia) + '</td><td>' + esc(x.noi_dung) + '</td><td>' + fmtDate(x.ngay) + '</td></tr>').join('') + '</tbody></table></div>'
-    : '<div class="empty">Chưa có dữ liệu. Facebook chặn đọc tự động, giá chào của tư vấn bán hàng cần nhập từ ảnh chụp bài đăng.</div>';
+    ? '<div class="table-wrap cuon"><table class="bang-nhe"><thead><tr><th>STT</th><th>Tư vấn bán hàng</th><th>Mẫu xe</th><th>Giá chào / KM</th><th>Nội dung</th><th>Ngày đăng</th><th>Video</th></tr></thead><tbody>'
+      + t.map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(x.ten) + '</td><td>' + esc(x.xe) + '</td><td>' + esc(x.gia) + '</td><td>' + esc(x.noi_dung) + '</td><td>' + fmtDate(x.ngay) + '</td><td>' + (x.link ? '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">Xem</a>' : '') + '</td></tr>').join('') + '</tbody></table></div>'
+    : '<div class="empty">Chưa có video TikTok của tư vấn bán hàng đối thủ trong tháng (hoặc TikTok chặn đọc lần chạy gần nhất).</div>';
 }
 
 function renderSrc(){
