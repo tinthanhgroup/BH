@@ -1,5 +1,5 @@
 {
- "cap_nhat": "26/11/2026",
+ "cap_nhat": "01/12/2026",
  "artifact": [
   {
    "ten": "Tiến độ Project A",
@@ -54,6 +54,12 @@
    "noi_dung": "Mẫu báo cáo tuần Giám đốc chi nhánh",
    "link": "https://claude.ai/artifact/JZStgJSnT3fA36kNnsrAUi",
    "cap_nhat": "25/09/2026"
+  },
+  {
+   "ten": "Bản đồ đối thủ vùng Tín Thanh",
+   "noi_dung": "Project 32: điểm bán hàng, dịch vụ ô tô các hãng trong vùng (32. Du an moi/Doi thu/)",
+   "link": "https://claude.ai/artifact/9Xkj6ntrxkjCP4daVXEPAr",
+   "cap_nhat": "01/12/2026"
   }
  ]
 }
