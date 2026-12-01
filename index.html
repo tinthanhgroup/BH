@@ -91,7 +91,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
 .chart-tooltip{position:fixed;background:#fff;color:#1a2240;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:500;pointer-events:none;z-index:9999;opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,.15);border:1px solid #e2e8f0;}
 .chart-tooltip.show{opacity:1;}
 .chart-tooltip .tt-label{font-size:10px;color:#6b7a9e;margin-bottom:2px;font-weight:600;}
-.chart-tooltip .tt-value{font-size:16px;font-weight:800;font-family:'JetBrains Mono',monospace;border-left:3px solid currentColor;padding-left:6px;margin-top:1px;}
+.chart-tooltip .tt-value{font-size:16px;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;border-left:3px solid currentColor;padding-left:6px;margin-top:1px;}
 .card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
 .badge{background:var(--card2);border-radius:5px;padding:2px 8px;font-size:11px;color:var(--text);font-weight:500;text-transform:none;letter-spacing:0;}
 
@@ -100,7 +100,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
 .kpi-card:hover{background:#f7f9ff;}
 .kpi-card.active-branch:hover{background:#e8f0fc;}
 .kpi-label{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;color:var(--muted);}
-.kpi-value{font-size:30px;font-weight:800;font-family:'JetBrains Mono',monospace;line-height:1;margin-bottom:5px;color:var(--text);}
+.kpi-value{font-size:30px;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;line-height:1;margin-bottom:5px;color:var(--text);}
 .kpi-sub{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;}
 .delta{font-weight:600;}.delta.up{color:#16a34a;}.delta.down{color:#dc2626;}.delta.same{color:var(--muted);}
 
@@ -124,7 +124,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
 .chart-tooltip{position:fixed;background:#fff;color:#1a2240;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:500;pointer-events:none;z-index:9999;opacity:0;transition:opacity .15s;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,.15);border:1px solid #e2e8f0;}
 .chart-tooltip.show{opacity:1;}
 .chart-tooltip .tt-label{font-size:10px;color:#6b7a9e;margin-bottom:2px;font-weight:600;}
-.chart-tooltip .tt-value{font-size:16px;font-weight:800;font-family:'JetBrains Mono',monospace;border-left:3px solid currentColor;padding-left:6px;margin-top:1px;}
+.chart-tooltip .tt-value{font-size:16px;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;border-left:3px solid currentColor;padding-left:6px;margin-top:1px;}
 .card-title{color:var(--accent);font-size:13px;}
 .commentary-text{font-size:13px;line-height:1.7;color:var(--text);}
 .branch-legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
@@ -135,9 +135,9 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
 .branch-chip.active{font-weight:700;color:#fff;border-color:transparent;}
 .weekly-grid{display:grid;grid-template-columns:64px repeat(6,1fr);gap:1px;background:var(--border);border-radius:9px;overflow:hidden;font-size:12px;}
 .wg-h{background:#f0f4fa;font-weight:700;font-size:10px;letter-spacing:.5px;color:var(--muted);padding:8px 6px;text-align:center;}
-.wg-week{background:#f0f4fa;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:3px;padding:8px 4px;}
+.wg-week{background:#f0f4fa;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-size:11px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:3px;padding:8px 4px;}
 .wg-cell{background:var(--card2);padding:8px 4px;text-align:center;}
-.wg-val{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;}
+.wg-val{font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;}
 .h1{background:rgba(37,99,235,.07);}.h2{background:rgba(37,99,235,.14);}
 .h3{background:rgba(37,99,235,.23);}.h4{background:rgba(37,99,235,.34);}
 .h5{background:rgba(37,99,235,.47);}
@@ -3154,8 +3154,8 @@ function renderKPI(data){
   }).join('');
   const tsCard=`<div class="kpi-card" style="border-top:3px solid #2563eb;background:linear-gradient(135deg,#eff6ff,#fff);">
     <div class="kpi-label" style="color:#2563eb;">① Cập nhật lúc</div>
-    <div style="font-size:15px;font-weight:800;color:#1d4ed8;font-family:'JetBrains Mono',monospace;line-height:1.3;margin:6px 0 4px;">${dtStr.split(' ')[1]}</div>
-    <div style="font-size:11px;color:#3b82f6;font-family:'JetBrains Mono',monospace;">${dtStr.split(' ')[0]}</div>
+    <div style="font-size:15px;font-weight:800;color:#1d4ed8;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;line-height:1.3;margin:6px 0 4px;">${dtStr.split(' ')[1]}</div>
+    <div style="font-size:11px;color:#3b82f6;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;">${dtStr.split(' ')[0]}</div>
   </div>`;
   document.getElementById('kpi-row').innerHTML=brCards+_lnKpiHTML()+tsCard;
 }
@@ -3351,21 +3351,21 @@ function renderDMSBars(wrapId, groupData, unitLabel, show90, noteText, trackW, s
       ? `<span class="tt-wrap" data-tip="${chuaXeTip.replace(/"/g,'&quot;')}">${fmt(chuaXe)}</span>`
       : fmt(chuaXe);
     const koCol=hasSplit
-      ? `<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_KY};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(choTien)}</td>
-         <td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_KY};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${chuaXeCellContent}</td>`
-      : `<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_KY};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(ky)}</td>`;
+      ? `<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_KY};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(choTien)}</td>
+         <td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_KY};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${chuaXeCellContent}</td>`
+      : `<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_KY};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(ky)}</td>`;
     rowsHtml+=`<tr style="border-bottom:1px solid var(--border);">
       <td style="padding:6px 7px;font-weight:600;color:${LABEL_COL};white-space:nowrap;">${g.label}</td>
-      <td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_DMS};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(dms)}</td>
-      ${showGiaVon?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_GIAVON};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmtTy(giaVon)}</td>`:''}
-      <td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_KHOP};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(khop)}</td>
+      <td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_DMS};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(dms)}</td>
+      ${showGiaVon?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_GIAVON};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmtTy(giaVon)}</td>`:''}
+      <td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_KHOP};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(khop)}</td>
       ${koCol}
-      ${show60?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'JetBrains Mono',monospace;${BORD_STRONG}">${fmt(target60)}</td>`:''}
-      ${show70?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(target70)}</td>`:''}
-      ${show80?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(target80)}</td>`:''}
-      ${show90?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(target90)}</td>`:''}
-      ${show95?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(target95)}</td>`:''}
-      <td style="padding:6px 7px;text-align:right;font-weight:700;color:var(--text);font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(target)}</td>
+      ${show60?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_STRONG}">${fmt(target60)}</td>`:''}
+      ${show70?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(target70)}</td>`:''}
+      ${show80?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(target80)}</td>`:''}
+      ${show90?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(target90)}</td>`:''}
+      ${show95?`<td style="padding:6px 7px;text-align:right;font-weight:700;color:${C_90};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(target95)}</td>`:''}
+      <td style="padding:6px 7px;text-align:right;font-weight:700;color:var(--text);font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(target)}</td>
     </tr>`;
   });
 
@@ -3377,21 +3377,21 @@ function renderDMSBars(wrapId, groupData, unitLabel, show90, noteText, trackW, s
   }),{dms:0,giaVon:0,khop:0,ky:0,choTien:0,chuaXe:0,target:0});
   const t95=Math.ceil(totalRow.target*0.95), t90=Math.ceil(totalRow.target*0.9), t80=Math.ceil(totalRow.target*0.8), t70=Math.ceil(totalRow.target*0.7), t60=Math.ceil(totalRow.target*0.6);
   const totalKoCol=hasSplit
-    ? `<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(totalRow.choTien)}</td>
-       <td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(totalRow.chuaXe)}</td>`
-    : `<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(totalRow.ky)}</td>`;
+    ? `<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(totalRow.choTien)}</td>
+       <td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(totalRow.chuaXe)}</td>`
+    : `<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(totalRow.ky)}</td>`;
   const totalRowHtml=`<tr style="border-top:1.5px solid var(--border);background:#f7f8fa;">
     <td style="padding:6px 7px;font-weight:800;color:${LABEL_COL};white-space:nowrap;">Tổng</td>
-    <td style="padding:6px 7px;text-align:right;font-weight:800;color:${C_DMS};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(totalRow.dms)}</td>
-    ${showGiaVon?`<td style="padding:6px 7px;text-align:right;font-weight:800;color:${C_GIAVON};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmtTy(totalRow.giaVon)}</td>`:''}
-    <td style="padding:6px 7px;text-align:right;font-weight:800;color:${C_KHOP};font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(totalRow.khop)}</td>
+    <td style="padding:6px 7px;text-align:right;font-weight:800;color:${C_DMS};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(totalRow.dms)}</td>
+    ${showGiaVon?`<td style="padding:6px 7px;text-align:right;font-weight:800;color:${C_GIAVON};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmtTy(totalRow.giaVon)}</td>`:''}
+    <td style="padding:6px 7px;text-align:right;font-weight:800;color:${C_KHOP};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(totalRow.khop)}</td>
     ${totalKoCol}
-    ${show60?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;${BORD_STRONG}">${fmt(t60)}</td>`:''}
-    ${show70?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(t70)}</td>`:''}
-    ${show80?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(t80)}</td>`:''}
-    ${show90?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(t90)}</td>`:''}
-    ${show95?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(t95)}</td>`:''}
-    <td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'JetBrains Mono',monospace;${BORD_FAINT}">${fmt(totalRow.target)}</td>
+    ${show60?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_STRONG}">${fmt(t60)}</td>`:''}
+    ${show70?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(t70)}</td>`:''}
+    ${show80?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(t80)}</td>`:''}
+    ${show90?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(t90)}</td>`:''}
+    ${show95?`<td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(t95)}</td>`:''}
+    <td style="padding:6px 7px;text-align:right;font-weight:800;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;${BORD_FAINT}">${fmt(totalRow.target)}</td>
   </tr>`;
 
   const table=`<div style="overflow-x:auto;overflow-y:visible;"><table style="width:100%;border-collapse:collapse;font-size:11.5px;table-layout:auto;">
@@ -3671,11 +3671,11 @@ function renderInsurance(data){
     tot.pm.hd+=pm.hd;tot.pm.bh+=pm.bh;tot.cm.hd+=cm.hd;tot.cm.bh+=cm.bh;
     const pmPct=pm.hd>0?Math.round(pm.bh/pm.hd*100):null;
     const cmPct=cm.hd>0?Math.round(cm.bh/cm.hd*100):null;
-    html+=`<tr style="border-bottom:1px solid #f4f6fb;"><td style="padding:5px 8px 5px 0;font-weight:600;font-size:12px;">${BRANCH_FULL[b]}</td><td style="text-align:center;padding:5px 6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">${pm.hd>0?`${pm.bh}/${pm.hd}`:''}</td><td style="text-align:center;padding:5px 6px;font-weight:700;font-size:12px;color:${pmPct!==null?pctColor(pmPct):'var(--muted)'};">${pmPct!==null?pmPct+'%':''}</td><td style="text-align:center;padding:5px 6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);">${cm.hd>0?`${cm.bh}/${cm.hd}`:''}</td><td style="text-align:center;padding:5px 6px;font-weight:700;font-size:12px;color:${cmPct!==null?pctColor(cmPct):'var(--muted)'};">${cmPct!==null?cmPct+'%':''}</td></tr>`;
+    html+=`<tr style="border-bottom:1px solid #f4f6fb;"><td style="padding:5px 8px 5px 0;font-weight:600;font-size:12px;">${BRANCH_FULL[b]}</td><td style="text-align:center;padding:5px 6px;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted);">${pm.hd>0?`${pm.bh}/${pm.hd}`:''}</td><td style="text-align:center;padding:5px 6px;font-weight:700;font-size:12px;color:${pmPct!==null?pctColor(pmPct):'var(--muted)'};">${pmPct!==null?pmPct+'%':''}</td><td style="text-align:center;padding:5px 6px;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted);">${cm.hd>0?`${cm.bh}/${cm.hd}`:''}</td><td style="text-align:center;padding:5px 6px;font-weight:700;font-size:12px;color:${cmPct!==null?pctColor(cmPct):'var(--muted)'};">${cmPct!==null?cmPct+'%':''}</td></tr>`;
   });
   const pmT=tot.pm.hd>0?Math.round(tot.pm.bh/tot.pm.hd*100):null;
   const cmT=tot.cm.hd>0?Math.round(tot.cm.bh/tot.cm.hd*100):null;
-  html+=`<tr style="border-top:2px solid var(--border);font-weight:700;"><td style="padding:6px 8px 5px 0;font-size:12px;">Hệ thống</td><td style="text-align:center;padding:5px 6px;font-family:'JetBrains Mono',monospace;font-size:11px;">${tot.pm.hd>0?`${tot.pm.bh}/${tot.pm.hd}`:''}</td><td style="text-align:center;padding:5px 6px;font-weight:800;font-size:13px;color:${pmT!==null?pctColor(pmT):'var(--muted)'};">${pmT!==null?pmT+'%':''}</td><td style="text-align:center;padding:5px 6px;font-family:'JetBrains Mono',monospace;font-size:11px;">${tot.cm.hd>0?`${tot.cm.bh}/${tot.cm.hd}`:''}</td><td style="text-align:center;padding:5px 6px;font-weight:800;font-size:13px;color:${cmT!==null?pctColor(cmT):'var(--muted)'};">${cmT!==null?cmT+'%':''}</td></tr>`;
+  html+=`<tr style="border-top:2px solid var(--border);font-weight:700;"><td style="padding:6px 8px 5px 0;font-size:12px;">Hệ thống</td><td style="text-align:center;padding:5px 6px;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-size:11px;">${tot.pm.hd>0?`${tot.pm.bh}/${tot.pm.hd}`:''}</td><td style="text-align:center;padding:5px 6px;font-weight:800;font-size:13px;color:${pmT!==null?pctColor(pmT):'var(--muted)'};">${pmT!==null?pmT+'%':''}</td><td style="text-align:center;padding:5px 6px;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-size:11px;">${tot.cm.hd>0?`${tot.cm.bh}/${tot.cm.hd}`:''}</td><td style="text-align:center;padding:5px 6px;font-weight:800;font-size:13px;color:${cmT!==null?pctColor(cmT):'var(--muted)'};">${cmT!==null?cmT+'%':''}</td></tr>`;
   html+=`</tbody></table><div style="font-size:10px;color:var(--muted);margin-top:6px;font-style:italic;">🟢 ≥90% &nbsp; 🟡 70–89% &nbsp; 🔴 <70%</div>`;
   wrap.innerHTML=html;
 }
@@ -3690,7 +3690,7 @@ function renderTVBH(data){
     list.forEach(([name,val],i)=>{
       const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
       const displayName=name.length>14?name.slice(0,14)+'…':name;
-      h+=`<tr style="border-bottom:1px solid #f4f6fb;"><td style="padding:5px 4px 5px 0;color:var(--muted);font-size:11px;width:20px;">${medal||i+1}</td><td style="padding:5px 6px 5px 0;font-weight:600;color:var(--text);font-size:11.5px;" title="${name}">${displayName}</td><td style="text-align:right;padding:5px 0;font-family:'JetBrains Mono',monospace;font-weight:700;color:#c0392b;font-size:13px;">${val}</td></tr>`;
+      h+=`<tr style="border-bottom:1px solid #f4f6fb;"><td style="padding:5px 4px 5px 0;color:var(--muted);font-size:11px;width:20px;">${medal||i+1}</td><td style="padding:5px 6px 5px 0;font-weight:600;color:var(--text);font-size:11.5px;" title="${name}">${displayName}</td><td style="text-align:right;padding:5px 0;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:700;color:#c0392b;font-size:13px;">${val}</td></tr>`;
     });
     h+='</table>';
     return h;
@@ -3710,7 +3710,7 @@ function genCommentary(data){
   // Dùng ngày xuất file Excel (today = lastModified của file)
   const reportDate=today||yday;
   const ydayLabel=`${pad(reportDate.getDate())}/${pad(reportDate.getMonth()+1)}/${reportDate.getFullYear()}`;
-  const S={section:`font-size:12px;font-weight:700;color:var(--text);margin:0 0 6px;`,divider:`border-top:1px solid var(--border);margin:12px 0;`,row:`display:flex;align-items:baseline;padding:4px 0;border-bottom:1px solid #f4f6fb;font-size:12px;`,label:`width:130px;white-space:nowrap;color:var(--muted);flex-shrink:0;`,mono:`font-family:'JetBrains Mono',monospace;font-weight:700;`,muted:`color:var(--muted);font-size:11px;`};
+  const S={section:`font-size:12px;font-weight:700;color:var(--text);margin:0 0 6px;`,divider:`border-top:1px solid var(--border);margin:12px 0;`,row:`display:flex;align-items:baseline;padding:4px 0;border-bottom:1px solid #f4f6fb;font-size:12px;`,label:`width:130px;white-space:nowrap;color:var(--muted);flex-shrink:0;`,mono:`font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:700;`,muted:`color:var(--muted);font-size:11px;`};
   let ydayBody='';
   if(!ydayRows.length){ydayBody=`<div style="${S.muted}font-style:italic;">Không có hợp đồng nào.</div>`;}
   else{ydayBody=['NT','PR','PY','ĐL','BL'].filter(b=>ydayBranch[b]?.length).map(b=>{const mc={};ydayBranch[b].forEach(m=>mc[m]=(mc[m]||0)+1);const mStr=Object.entries(mc).map(([m,n])=>n>1?`${m} ×${n}`:m).join(', ');return `<div style="${S.row}"><span style="${S.label}">${BRANCH_FULL[b]}</span><span style="${S.mono}margin-right:8px;">${ydayBranch[b].length}</span><span style="${S.muted}">${mStr}</span></div>`;}).join('');}
@@ -3780,7 +3780,7 @@ function saveTargets(){
 function openTargetModal(){
   const t=loadTargets();
   const inp=document.getElementById('target-inputs');
-  inp.innerHTML=TARGET_GROUPS.map(g=>`<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:${g.color};margin-bottom:6px;">${g.label} <span style="color:var(--muted);font-weight:400">(${g.sub})</span></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;">${[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>`<div><div style="font-size:10px;color:var(--muted);text-align:center;margin-bottom:2px;">${MONTHS_VI[m-1]}</div><input id="ti_${g.key}_${m}" type="number" min="0" value="${(t[g.key]||[])[m-1]||''}" style="width:100%;padding:5px 4px;text-align:center;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;font-weight:600;"></div>`).join('')}</div></div>`).join('');
+  inp.innerHTML=TARGET_GROUPS.map(g=>`<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:${g.color};margin-bottom:6px;">${g.label} <span style="color:var(--muted);font-weight:400">(${g.sub})</span></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;">${[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>`<div><div style="font-size:10px;color:var(--muted);text-align:center;margin-bottom:2px;">${MONTHS_VI[m-1]}</div><input id="ti_${g.key}_${m}" type="number" min="0" value="${(t[g.key]||[])[m-1]||''}" style="width:100%;padding:5px 4px;text-align:center;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:600;"></div>`).join('')}</div></div>`).join('');
   document.getElementById('target-modal').style.display='flex';
 }
 function closeTargetModal(){document.getElementById('target-modal').style.display='none';}
@@ -3800,11 +3800,11 @@ function renderTarget(data){
     const totalTarget=targets.reduce((s,v)=>s+(v||0),0);
     const totalActual=actuals.reduce((s,v)=>s+v,0);
     html+=`<tr><td rowspan="3" style="padding:6px 10px;border:1px solid #dce3f0;font-weight:800;font-size:12.5px;color:${g.color};vertical-align:middle;white-space:nowrap;background:${BG};">${g.label}<br><span style="font-size:10px;font-weight:400;color:var(--muted)">${g.sub}</span></td><td style="padding:5px 8px;border:1px solid #dce3f0;font-size:11px;color:var(--muted);background:${BG};white-space:nowrap;">Chỉ tiêu</td>`;
-    QUARTERS.forEach(q=>{q.forEach(m=>{const v=targets[m-1]||0;html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-family:'JetBrains Mono',monospace;font-weight:600;">${v||''}</td>`;});const qSum=q.reduce((s,m)=>s+(targets[m-1]||0),0);html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-family:'JetBrains Mono',monospace;font-weight:700;background:${BG};">${qSum||''}</td>`;});
-    html+=`<td style="padding:5px 8px;text-align:center;border:1px solid #dce3f0;font-family:'JetBrains Mono',monospace;font-weight:800;background:${BG};">${totalTarget||''}</td></tr>`;
+    QUARTERS.forEach(q=>{q.forEach(m=>{const v=targets[m-1]||0;html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:600;">${v||''}</td>`;});const qSum=q.reduce((s,m)=>s+(targets[m-1]||0),0);html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:700;background:${BG};">${qSum||''}</td>`;});
+    html+=`<td style="padding:5px 8px;text-align:center;border:1px solid #dce3f0;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:800;background:${BG};">${totalTarget||''}</td></tr>`;
     html+=`<tr><td style="padding:5px 8px;border:1px solid #dce3f0;font-size:11px;color:var(--muted);background:${BG};">Thực hiện</td>`;
-    QUARTERS.forEach(q=>{q.forEach(m=>{const v=actuals[m-1];html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-family:'JetBrains Mono',monospace;font-weight:700;">${v||''}</td>`;});const qA=q.reduce((s,m)=>s+actuals[m-1],0);html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-family:'JetBrains Mono',monospace;font-weight:700;background:${BG};">${qA||''}</td>`;});
-    html+=`<td style="padding:5px 8px;text-align:center;border:1px solid #dce3f0;font-family:'JetBrains Mono',monospace;font-weight:800;background:${BG};">${totalActual||''}</td></tr>`;
+    QUARTERS.forEach(q=>{q.forEach(m=>{const v=actuals[m-1];html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:700;">${v||''}</td>`;});const qA=q.reduce((s,m)=>s+actuals[m-1],0);html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:700;background:${BG};">${qA||''}</td>`;});
+    html+=`<td style="padding:5px 8px;text-align:center;border:1px solid #dce3f0;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:800;background:${BG};">${totalActual||''}</td></tr>`;
     html+=`<tr><td style="padding:5px 8px;border:1px solid #dce3f0;font-size:11px;color:var(--muted);background:${BG};">% TH</td>`;
     QUARTERS.forEach(q=>{q.forEach(m=>{const v=actuals[m-1],tgt=targets[m-1]||0;const pct=tgt>0&&v>0?Math.round(v/tgt*100):null;const color=pct===null?'var(--muted)':pct>=100?'#1e8449':pct>=80?'#d4ac0d':'#c0392b';html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-size:11px;font-weight:700;color:${color};">${pct!==null?pct+'%':''}</td>`;});const qA=q.reduce((s,m)=>s+actuals[m-1],0);const qT=q.reduce((s,m)=>s+(targets[m-1]||0),0);const qPct=qT>0&&qA>0?Math.round(qA/qT*100):null;const qColor=qPct===null?'var(--muted)':qPct>=100?'#1e8449':qPct>=80?'#d4ac0d':'#c0392b';html+=`<td style="padding:5px 6px;text-align:center;border:1px solid #dce3f0;font-size:11px;font-weight:800;color:${qColor};background:${BG};">${qPct!==null?qPct+'%':''}</td>`;});
     const totPct=totalTarget>0&&totalActual>0?Math.round(totalActual/totalTarget*100):null;
@@ -3853,7 +3853,7 @@ function renderLX3(data){
   ];
   const BD='border:1px solid #dce3f0;', VACH='border-left:2px solid #c7cedd;';
   const TH='padding:7px 8px;'+BD+'font-size:11px;color:var(--muted);background:#eef1f7;font-weight:600;white-space:nowrap;';
-  const TD='padding:6px 8px;'+BD+'text-align:right;font-family:"JetBrains Mono",monospace;font-weight:600;';
+  const TD='padding:6px 8px;'+BD+'text-align:right;font-family:"Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums;font-weight:600;';
   const fmt=v=>v?v.toLocaleString('vi-VN'):'–';
   const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   let h='<table style="border-collapse:collapse;font-size:12px;width:100%;"><thead><tr>'
@@ -4224,7 +4224,7 @@ function renderChuaHD(){
           +`<td style="padding:5px 8px;text-align:center;font-weight:600;color:#b45309">${r.daly||'—'}</td>`
           +`<td style="padding:5px 8px;color:#78350f;white-space:nowrap">${r.khach||'—'}</td>`
           +`<td style="padding:5px 8px;text-align:center;color:${r.tvbh?'#78350f':'#94a3b8'}">${r.tvbh||'(trống)'}</td>`
-          +`<td style="padding:5px 8px;text-align:right;font-family:'JetBrains Mono',monospace;color:#78350f">${fmtGia(r.giaVon)}</td>`
+          +`<td style="padding:5px 8px;text-align:right;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;color:#78350f">${fmtGia(r.giaVon)}</td>`
           +'</tr>';
       }).join('')
       +'</tbody></table></div></div></div>';
@@ -4257,22 +4257,22 @@ function renderChuaHD(){
       +`<td style="padding:5px 8px;font-weight:600;white-space:nowrap">${m}</td>`
       +KHO_LIST.map(function(k,i){
         var cell=d[k.k];
-        return `<td style="padding:5px 6px;text-align:right;font-weight:700;color:${C};font-family:'JetBrains Mono',monospace;border-left:1px solid var(--border);">${fmtSL(cell.sl)}</td>`
-          +`<td style="padding:5px 6px;text-align:right;color:${CM};font-family:'JetBrains Mono',monospace;">${fmtGia(cell.giaVon)}</td>`;
+        return `<td style="padding:5px 6px;text-align:right;font-weight:700;color:${C};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;border-left:1px solid var(--border);">${fmtSL(cell.sl)}</td>`
+          +`<td style="padding:5px 6px;text-align:right;color:${CM};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;">${fmtGia(cell.giaVon)}</td>`;
       }).join('')
-      +`<td style="padding:5px 6px;text-align:right;font-weight:700;color:${C};font-family:'JetBrains Mono',monospace;border-left:1px solid #7c3aed;">${fmtSL(d._tot.sl)}</td>`
-      +`<td style="padding:5px 6px;text-align:right;font-weight:700;color:${C};font-family:'JetBrains Mono',monospace;">${fmtGia(d._tot.giaVon)}</td>`
+      +`<td style="padding:5px 6px;text-align:right;font-weight:700;color:${C};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;border-left:1px solid #7c3aed;">${fmtSL(d._tot.sl)}</td>`
+      +`<td style="padding:5px 6px;text-align:right;font-weight:700;color:${C};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;">${fmtGia(d._tot.giaVon)}</td>`
       +'</tr>';
   });
 
   tableHtml+='<tr style="border-top:2px solid var(--border);font-weight:700;background:#fafafa">'
     +'<td style="padding:6px 8px;">Tổng</td>'
     +KHO_LIST.map(function(k,i){
-      return `<td style="padding:6px 6px;text-align:right;color:${C};font-family:'JetBrains Mono',monospace;border-left:1px solid var(--border);">${totKho[k.k].sl||'—'}</td>`
-        +`<td style="padding:6px 6px;text-align:right;color:${CM};font-family:'JetBrains Mono',monospace;">${fmtGia(totKho[k.k].giaVon)}</td>`;
+      return `<td style="padding:6px 6px;text-align:right;color:${C};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;border-left:1px solid var(--border);">${totKho[k.k].sl||'—'}</td>`
+        +`<td style="padding:6px 6px;text-align:right;color:${CM};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;">${fmtGia(totKho[k.k].giaVon)}</td>`;
     }).join('')
-    +`<td style="padding:6px 6px;text-align:right;color:${C};font-family:'JetBrains Mono',monospace;border-left:1px solid #7c3aed;">${totAll.sl||'—'}</td>`
-    +`<td style="padding:6px 6px;text-align:right;color:${C};font-family:'JetBrains Mono',monospace;">${fmtGia(totAll.giaVon)}</td>`
+    +`<td style="padding:6px 6px;text-align:right;color:${C};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;border-left:1px solid #7c3aed;">${totAll.sl||'—'}</td>`
+    +`<td style="padding:6px 6px;text-align:right;color:${C};font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;">${fmtGia(totAll.giaVon)}</td>`
     +'</tr></tbody></table></div></div></div>';
 
   // ===== Bảng chi tiết danh sách xe (Model, Số khung, Kho xe, Giá nhập) =====
@@ -4306,7 +4306,7 @@ function renderChuaHD(){
         +`<td style="padding:5px 8px;font-weight:600;white-space:nowrap">${r.model||'—'}</td>`
         +`<td style="padding:5px 8px;font-family:'JetBrains Mono',monospace;color:${CM};white-space:nowrap">${r.soKhung||'—'}</td>`
         +`<td style="padding:5px 8px;text-align:center;font-weight:600;color:${C}">${r.daly||'—'}</td>`
-        +`<td style="padding:5px 8px;text-align:right;font-family:'JetBrains Mono',monospace;color:${CM}">${fmtGia(r.giaVon)}</td>`
+        +`<td style="padding:5px 8px;text-align:right;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;color:${CM}">${fmtGia(r.giaVon)}</td>`
         +'</tr>';
     }).join('')
     +(detailRows.length===0?'<tr><td colspan="4" style="padding:16px;text-align:center;color:#94a3b8;font-style:italic">Không có xe nào</td></tr>':'')
@@ -4660,7 +4660,7 @@ function renderHH(){
           +'<td style="white-space:nowrap"><span class="cdot" style="background:'+colorDot(r.mau)+'"></span>'+(r.mau||'—')+'</td>'
           +yrCell(r.namSX)
           +'<td style="white-space:nowrap">'+khoLabel(r.kho)+'</td>'
-          +'<td style="text-align:center;white-space:nowrap;font-family:\'JetBrains Mono\',monospace;font-weight:800;font-size:15px;color:#0d7c66">'+r.sl+'</td>'
+          +'<td style="text-align:center;white-space:nowrap;font-family:\'Be Vietnam Pro\',sans-serif;font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;color:#0d7c66">'+r.sl+'</td>'
           +'</tr>';
       });
       // Hiển thị tổng số xe (trước khi gom) trong tiêu đề
