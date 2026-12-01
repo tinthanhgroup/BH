@@ -693,12 +693,110 @@
      "gtTuan": 21409920,
      "gtThang": 167735981
     }
+   },
+   "2026-11-30": {
+    "trongHan": 249782637,
+    "qh30": 105089203,
+    "qhTren30": 35355506,
+    "qhTren3t": 8479876,
+    "donVi": [
+     {
+      "ten": "BẢO HIỂM MIC PHÚ YÊN",
+      "trongHan": 3211920,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM PJICO PHÚ YÊN",
+      "trongHan": 29632500,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO MINH PHÚ YÊN",
+      "trongHan": 58497271,
+      "qh30": 8808588,
+      "qhTren30": 9581630,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM BƯU ĐIỆN BÌNH ĐỊNH",
+      "trongHan": 13221815,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO VIỆT PHÚ YÊN",
+      "trongHan": 20551372,
+      "qh30": 41391548,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM VIETINBANK KHÁNH HÒA",
+      "trongHan": 7070760,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM NGÂN HÀNG NÔNG NGHIỆP - CHI NHÁNH BÌNH ĐỊNH",
+      "trongHan": 35683200,
+      "qh30": 13042080,
+      "qhTren30": 0,
+      "qhTren3t": 4756536
+     },
+     {
+      "ten": "BẢO HIỂM DBV - CHI NHÁNH TRUNG TRUNG BỘ",
+      "trongHan": 61719419,
+      "qh30": 8955468,
+      "qhTren30": 25773876,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM DBV-CHI NHÁNH BÌNH ĐỊNH",
+      "trongHan": 9368460,
+      "qh30": 32891519,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM TASCO",
+      "trongHan": 9266400,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM PVI - CHI NHÁNH BẢO HIỂM PVI GIA LAI",
+      "trongHan": 0,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 3723340
+     },
+     {
+      "ten": "BẢO HIỂM HÙNG VƯƠNG - CHI NHÁNH BÌNH ĐỊNH",
+      "trongHan": 1559520,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     }
+    ],
+    "xuatHS": {
+     "slTuan": 3,
+     "slThang": 50,
+     "gtTuan": 21409920,
+     "gtThang": 167735981
+    }
    }
   },
   "nguongMienPhi": 90000000
  },
- "updated_at": "2026-11-28T07:49:29.494Z",
- "updated_vn": "28/11/2026 14:49",
+ "updated_at": "2026-12-01T07:49:29.063Z",
+ "updated_vn": "01/12/2026 14:49",
  "nguon_file": "Cong no bao hiem  .xlsx",
- "nguon_cap_nhat": "28/11/2026 14:18"
+ "nguon_cap_nhat": "01/12/2026 14:48"
 }
