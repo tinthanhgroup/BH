@@ -1,5 +1,5 @@
 {
-  "updated_vn": "30/11/2026 09:30",
+  "updated_vn": "01/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -13,15 +13,15 @@
       "cho": 7,
       "niem_yet": 780,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "100%",
-      "km": "KM hãng T11: \"Ưu đãi tương đương 100% phí trước bạ (~ 78 triệu VNĐ)\"; thu cũ đổi mới 20 tr (đổi xe Mitsubishi) / 15 tr (xe hãng khác), 01/11–31/12/2026",
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa có KM tháng 12 (KM hãng T11 100% trước bạ ~78 tr đã hết); còn thu cũ đổi mới 20 tr (đổi xe Mitsubishi) / 15 tr (xe hãng khác), 01/11–31/12/2026",
       "qua": "",
       "qua_tien": 0,
-      "han": "tháng 11/2026",
-      "nguon_loai": "A",
-      "nguon": "https://www.mitsubishi-motors.com.vn/tin-tuc/chuong-trinh-khuyen-mai-mua-xe-thang-112026-n154227.html",
-      "ngay": "2026-11-30",
-      "ghi_chu": "Hãng, toàn quốc; thu cũ đổi mới có điều kiện nên không trừ vào lăn bánh. Banner Bitcar (không ngày) ghi \"Destinator ưu đãi 35 triệu\". Mới 19/11: hãng giảm trực tiếp 1% giá bán lẻ đề xuất cho bác sĩ, giáo viên, công an, quân đội, nhà báo, KOL/KOC, khách sạn từ 4 sao (không ghi hạn, có thể không cộng dồn với KM khác), không trừ vào lăn bánh"
+      "han": "chưa rõ",
+      "nguon_loai": "B",
+      "nguon": "https://mitsubishibitcarkhanhhoa.vn/bang-gia-xe",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Thu cũ đổi mới và giảm 1% cho nhóm khách đặc biệt (bác sĩ, giáo viên, công an, quân đội, nhà báo, KOL/KOC, khách sạn từ 4 sao; không ghi hạn, có thể không cộng dồn) có điều kiện nên không trừ vào lăn bánh. Banner Bitcar (không ngày) ghi \"Destinator ưu đãi 35 triệu\""
     },
     {
       "model": "Tucson",
@@ -30,15 +30,15 @@
       "cho": 7,
       "niem_yet": 855,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "50%",
-      "km": "KM hãng T11: 50% phí trước bạ (~43 tr); thu cũ đổi mới 20 tr / 15 tr, 01/11–31/12/2026",
-      "qua": "Phiếu nhiên liệu ~25 tr",
-      "qua_tien": 25,
-      "han": "tháng 11/2026",
-      "nguon_loai": "A",
-      "nguon": "https://www.mitsubishi-motors.com.vn/tin-tuc/chuong-trinh-khuyen-mai-mua-xe-thang-112026-n154227.html",
-      "ngay": "2026-11-30",
-      "ghi_chu": "Hãng, toàn quốc; thu cũ đổi mới có điều kiện nên không trừ vào lăn bánh. Mới 19/11: nhóm khách đặc biệt (bác sĩ, giáo viên, công an, quân đội, nhà báo…) giảm 1% giá bán lẻ đề xuất, có thể không cộng dồn. TVBH Dương Mitsubishi Bitcar KH (TikTok 17/11): \"Với 870 triệu sở hữu\" Destinator Ultimate, không rõ đã gồm lăn bánh"
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa có KM tháng 12 (KM hãng T11 50% trước bạ ~43 tr + phiếu nhiên liệu ~25 tr đã hết); còn thu cũ đổi mới 20 tr / 15 tr, 01/11–31/12/2026",
+      "qua": "",
+      "qua_tien": 0,
+      "han": "chưa rõ",
+      "nguon_loai": "B",
+      "nguon": "https://mitsubishibitcarkhanhhoa.vn/bang-gia-xe",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Thu cũ đổi mới và giảm 1% nhóm khách đặc biệt có điều kiện nên không trừ vào lăn bánh. Banner Bitcar (không ngày) ghi \"Destinator ưu đãi 35 triệu\", không nêu phiên bản"
     },
     {
       "model": "Tucson",
@@ -47,15 +47,15 @@
       "cho": 5,
       "niem_yet": 739,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "100%",
-      "km": "KM hãng T11: \"Bản Trend được hỗ trợ toàn bộ lệ phí trước bạ, tương đương khoảng 74-88 triệu đồng tùy địa phương đăng ký\"",
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa thấy KM tháng 12 (KM hãng T11 hỗ trợ toàn bộ lệ phí trước bạ đã hết)",
       "qua": "",
       "qua_tien": 0,
-      "han": "tháng 11/2026",
-      "nguon_loai": "A",
-      "nguon": "https://vietbao.vn/cap-nhat-bang-gia-xe-ford-uu-dai-lon-trong-thang-112026-cao-nhat-toi-173-trieu-dong-615611.html",
-      "ngay": "2026-11-12",
-      "ghi_chu": "Mức 100% trước bạ cho Trend ghi nhận 19/11 theo báo đưa tin chương trình hãng (đăng 12/11); ford.com.vn không đọc được (403), website Nha Trang Ford chưa có bài (bài KM mới nhất 08/09/2026, tra 22/11). Bốc thăm vàng 9999 (\"Chốt Ford liền tay – Siêu deal phú quý\", hợp đồng ký 06/11–21/11/2026) đã hết hạn. TVBH Mỹ Quyên (TikTok 18/11): sự kiện tại Nha Trang Ford 21/11, \"Ưu đãi tháng 11 lên đến 100% lệ phí trước bạ (tùy phiên bản)\". Giá niêm yết theo nhatrangford.com.vn, tra 19/11"
+      "han": "chưa rõ",
+      "nguon_loai": "B",
+      "nguon": "https://nhatrangford.com.vn/bang-gia-xe-va-khuyen-mai",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Website Nha Trang Ford: bài KM mới nhất 08/09/2026; ford.com.vn không đọc lại hôm nay (lần trước bị chặn 403) nên chưa kết luận hãng không có KM"
     },
     {
       "model": "Tucson",
@@ -63,16 +63,16 @@
       "phien_ban": "Titanium 1.5L AT",
       "cho": 5,
       "niem_yet": 819,
-      "giam_truc_tiep": 58,
+      "giam_truc_tiep": 0,
       "ho_tro_truoc_ba": 0,
-      "km": "KM hãng T11: \"Ba phiên bản Titanium, Titanium X và Platinum được giảm trực tiếp 58 triệu đồng, đồng thời bổ sung logo phát sáng\"",
-      "qua": "Nâng cấp logo phát sáng",
-      "qua_tien": null,
-      "han": "tháng 11/2026",
-      "nguon_loai": "A",
-      "nguon": "https://vietbao.vn/cap-nhat-bang-gia-xe-ford-uu-dai-lon-trong-thang-112026-cao-nhat-toi-173-trieu-dong-615611.html",
-      "ngay": "2026-11-12",
-      "ghi_chu": "Báo đưa tin chương trình hãng (đăng 12/11) chỉ nêu hỗ trợ trước bạ cho bản Trend, bản Titanium giảm tiền. Bốc thăm vàng 9999 cho hợp đồng ký 06/11–21/11/2026 đã hết hạn. Giá niêm yết theo nhatrangford.com.vn, tra 19/11"
+      "km": "Chưa thấy KM tháng 12 (KM hãng T11 giảm 58 tr + logo phát sáng đã hết)",
+      "qua": "",
+      "qua_tien": 0,
+      "han": "chưa rõ",
+      "nguon_loai": "B",
+      "nguon": "https://nhatrangford.com.vn/bang-gia-xe-va-khuyen-mai",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Như bản Trend: ford.com.vn không đọc lại hôm nay nên chưa kết luận hãng không có KM"
     },
     {
       "model": "Tucson",
@@ -81,15 +81,15 @@
       "cho": 5,
       "niem_yet": null,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "100%",
-      "km": "Ưu đãi 100% lệ phí trước bạ* (KM tháng 11/2026, đăng 02/11)",
-      "qua": "Quà tặng đặc biệt tại showroom (không ghi)",
-      "qua_tien": null,
-      "han": "tháng 11/2026",
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa có KM tháng 12 (KM T11 100% lệ phí trước bạ đã hết)",
+      "qua": "",
+      "qua_tien": 0,
+      "han": "chưa rõ",
       "nguon_loai": "B",
-      "nguon": "https://mazdanhatrang.vn/offers/offers/b16-offers/cung-mazda-khoi-sac-hanh-trinh-moi-uu-dai-den-100-phi-truoc-ba-qua-tang-dac-biet-thang-11/",
-      "ngay": "2026-11-02",
-      "ghi_chu": "* \"tùy theo mẫu xe, phiên bản và thị trường\"; trang CX-5 không có số giá nên chưa có giá niêm yết. Bài KM vẫn mới nhất trên /offers (tra 22/11). TikTok trang THACO AUTO Khánh Hòa (21/11, chạy thử, chưa đối chiếu website): CX-5 \"9 NGÀY VÀNG\" \"Ưu đãi đến 60 TRIỆU ĐỒNG*, tương đương 100% lệ phí trước bạ\" + phiếu ưu đãi dịch vụ 20.000 km + BHVC 1 năm, không ghi ngày"
+      "nguon": "https://mazdanhatrang.vn/offers",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Bài mới nhất trên website vẫn là bài tháng 11; chưa có giá niêm yết (trang CX-5 không có số giá)"
     },
     {
       "model": "Creta",
@@ -98,15 +98,15 @@
       "cho": 5,
       "niem_yet": 599,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "100%",
-      "km": "KM hãng T11: 100% phí trước bạ (~60 tr); thu cũ đổi mới 10 tr / 5 tr nếu thuộc \"các dòng khác\", 01/11–31/12/2026",
-      "qua": "2 năm bảo hiểm thân vỏ (18 tr)",
-      "qua_tien": 18,
-      "han": "tháng 11/2026",
-      "nguon_loai": "A",
-      "nguon": "https://www.mitsubishi-motors.com.vn/tin-tuc/chuong-trinh-khuyen-mai-mua-xe-thang-112026-n154227.html",
-      "ngay": "2026-11-30",
-      "ghi_chu": "Giá niêm yết theo Bitcar 599; hãng ghi 605 (lăn bánh theo giá hãng 608,4 tr). Mới 19/11: nhóm khách đặc biệt giảm 1% giá bán lẻ đề xuất (hãng), có thể không cộng dồn. TVBH Dương Mitsubishi Bitcar KH (TikTok 18/11): Xforce Ultimate MY27 \"720Tr | Ưu đãi 100% trước bạ tháng 11\" + phụ kiện chính hãng"
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa có KM tháng 12 (KM hãng T11 100% trước bạ ~60 tr + 2 năm BH thân vỏ 18 tr đã hết); còn thu cũ đổi mới 10 tr / 5 tr, 01/11–31/12/2026",
+      "qua": "",
+      "qua_tien": 0,
+      "han": "chưa rõ",
+      "nguon_loai": "B",
+      "nguon": "https://mitsubishibitcarkhanhhoa.vn/bang-gia-xe",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Giá niêm yết theo Bitcar 599 tr; hãng ghi 605 tr. Banner Bitcar (không ngày) ghi \"Xforce 100% trước bạ\", chưa xác nhận nên không tính. Giảm 1% nhóm khách đặc biệt có điều kiện, không trừ"
     },
     {
       "model": "Creta",
@@ -115,15 +115,15 @@
       "cho": 5,
       "niem_yet": 650,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": 50,
-      "km": "KM Toyota T11: Yaris Cross \"bản xăng khoảng 50 triệu đồng\" (hybrid khoảng 74 tr), khách chọn hỗ trợ lãi suất vay hoặc hỗ trợ lệ phí trước bạ",
-      "qua": "1 năm bảo hiểm vật chất xe",
-      "qua_tien": null,
-      "han": "30/11/2026",
-      "nguon_loai": "A",
-      "nguon": "https://baoquocte.vn/toyota-trien-khai-uu-dai-thang-11-2026-cao-nhat-toi-75-trieu-dong-464093.html",
-      "ngay": "2026-11-04",
-      "ghi_chu": "Mức theo báo đưa tin chương trình hãng (đăng 04/11, ghi nhận 19/11); Toyota Nha Trang chỉ ghi chung \"Hỗ trợ đến 100% lệ phí trước bạ\", lãi suất từ 0%/năm, 1 năm BHVC, 01/11–30/11/2026. Hỗ trợ 50 tr là phương án chọn trước bạ. Giá chào: Toyota Nha Trang rao bonbanh (đăng 12/11) xe mới 600 tr, \"giảm tiền mặt + tặng phụ kiện chính hãng\"; đọc lại 28/11: 4 tin Toyota Nha Trang 600–608 tr, trang không hiện ngày đăng từng tin"
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa có KM tháng 12 (KM T11 khoảng 50 tr đã hết 30/11). Giá chào trên bonbanh, Toyota Nha Trang: 4 tin xe mới 600–608 tr, \"giảm tiền mặt + tặng phụ kiện chính hãng\"",
+      "qua": "",
+      "qua_tien": 0,
+      "han": "chưa rõ",
+      "nguon_loai": "B",
+      "nguon": "https://www.toyotanhatrang.com.vn/items/yaris-cross",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Giá chào bonbanh (nguồn C) đọc lại 01/12 không đổi: 600, 602, 606, 608 tr; trang không hiện ngày đăng, chưa rõ còn theo KM T11 hay không nên không trừ vào lăn bánh. Phụ kiện không ghi giá trị"
     },
     {
       "model": "Creta",
@@ -133,14 +133,14 @@
       "niem_yet": null,
       "giam_truc_tiep": 0,
       "ho_tro_truoc_ba": 0,
-      "km": "Giá chào TVBH TikTok (Nhân Huỳnh VinFast, 15/11): \"Tổng giảm: 100,14 triệu\", \"Lăn bánh Khánh Hòa: khoảng 559 triệu\"",
+      "km": "Chưa có giá chào TVBH tháng 12. Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\", có điều kiện, 19/9–19/12/2026",
       "qua": "",
       "qua_tien": 0,
-      "han": "tháng 11/2026",
-      "nguon_loai": "C",
-      "nguon": "https://www.tiktok.com/@nhanhuynhvinfast/video/7708339983769439506",
-      "ngay": "2026-11-15",
-      "ghi_chu": "Ngoại lệ anh Khanh duyệt 12/11 (chưa có nguồn A/B). Giá niêm yết: vinfastauto.com không đọc được (HTTP 403, tra 19/11) nên để trống; báo CafeF 15/11 ghi Eco 646 tr (tham khảo). \"Ưu đãi dành cho khách đủ điều kiện VTLX2\" (CafeF 19/09: \"Vì tương lai xanh\" lần 2 từ 19/9 đến 19/12/2026, VF 6 \"ưu đãi tới 9%\"). VinFast đang nhận cọc VF 6 mới (TVBH Thắng, Trọng nêu trên TikTok 14–18/11), không nêu giá"
+      "han": "19/12/2026",
+      "nguon_loai": "A",
+      "nguon": "https://cafef.vn/tin-vui-lon-cho-nguoi-mua-xe-dien-vinfast-188260919110618385.chn",
+      "ngay": "2026-09-19",
+      "ghi_chu": "Báo đưa tin chương trình hãng, đọc lại 01/12; cho khách chuyển từ xe xăng hoặc xe điện VinFast. Giá chào TVBH 15/11 (Nhân Huỳnh, lăn bánh khoảng 559 tr) thuộc tháng 11, không tính. Giá niêm yết: vinfastauto.com không đọc được (403, tra 01/12)"
     },
     {
       "model": "Creta",
@@ -150,14 +150,14 @@
       "niem_yet": null,
       "giam_truc_tiep": 0,
       "ho_tro_truoc_ba": 0,
-      "km": "Giá chào TVBH TikTok (Nhân Huỳnh VinFast, 15/11): \"Tổng giảm: 104,91 triệu\", \"Lăn bánh Khánh Hòa: khoảng 608 triệu\"",
+      "km": "Chưa có giá chào TVBH tháng 12. Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\", có điều kiện, 19/9–19/12/2026",
       "qua": "",
       "qua_tien": 0,
-      "han": "tháng 11/2026",
-      "nguon_loai": "C",
-      "nguon": "https://www.tiktok.com/@nhanhuynhvinfast/video/7708339983769439506",
-      "ngay": "2026-11-15",
-      "ghi_chu": "Ngoại lệ anh Khanh duyệt 12/11. Giá niêm yết chưa đọc được (vinfastauto.com 403, tra 19/11); báo CafeF 15/11 ghi Plus 699 tr (tham khảo). \"Ưu đãi dành cho khách đủ điều kiện VTLX2\" (CafeF 19/09: \"Vì tương lai xanh\" lần 2 từ 19/9 đến 19/12/2026, VF 6 \"ưu đãi tới 9%\"). TVBH Diệu bán xe VinFast (TikTok, 02/11): \"hiện tại VF6 Plus chỉ 620 lăn bánh\""
+      "han": "19/12/2026",
+      "nguon_loai": "A",
+      "nguon": "https://cafef.vn/tin-vui-lon-cho-nguoi-mua-xe-dien-vinfast-188260919110618385.chn",
+      "ngay": "2026-09-19",
+      "ghi_chu": "Như bản Eco. Giá chào TVBH 15/11 (lăn bánh khoảng 608 tr) thuộc tháng 11, không tính. VF 6 mới (giao sau Tết 2027): báo Người Quan Sát 12/11 ghi Comfort 646 tr, Premium 715 tr, chưa đối chiếu trang hãng"
     },
     {
       "model": "Accent",
@@ -166,15 +166,15 @@
       "cho": 5,
       "niem_yet": 539,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "50%",
-      "km": "KM Honda Việt Nam: hỗ trợ 50% lệ phí trước bạ (tính trên mức 10%), lãi suất cố định 0% 12 tháng đầu; \"Tổng giá trị khuyến mãi tương đương tối đa 75 triệu đồng\"; khách hoàn tất thủ tục 12/11–30/11/2026",
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa thấy KM tháng 12 (KM hãng 12–30/11 hỗ trợ 50% lệ phí trước bạ + lãi suất 0% 12 tháng đã hết)",
       "qua": "",
       "qua_tien": 0,
-      "han": "30/11/2026",
+      "han": "chưa rõ",
       "nguon_loai": "A",
       "nguon": "https://vietbao.vn/honda-city-2026-vua-ra-mat-da-duoc-uu-dai-toi-75-trieu-dong-tai-viet-nam-615828.html",
       "ngay": "2026-11-14",
-      "ghi_chu": "Ghi nhận 19/11 theo báo đưa tin chương trình hãng (đăng 14/11); City 2026 còn 2 bản L 539 tr, RS 569 tr, màu trắng ngọc và đỏ thêm 8 tr. Không cộng dồn với ưu đãi đã thỏa thuận với đại lý trừ khi nhà phân phối chấp thuận. Website Honda Ôtô Khánh Hòa vẫn ghi City G 499, L 547, RS 577 tr, không có bài KM (mới nhất 08/2025)"
+      "ghi_chu": "Giá niêm yết City 2026 theo báo (14/11): L 539 tr, RS 569 tr. Website Honda Ôtô Khánh Hòa vẫn ghi City G 499, L 547, RS 577 tr (tra 01/12); bài KM mới nhất 06/08/2025"
     },
     {
       "model": "Accent",
@@ -183,32 +183,32 @@
       "cho": 5,
       "niem_yet": 458,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "100%",
-      "km": "KM Toyota T11: Vios \"có thể tiết kiệm khoảng 46-54 triệu đồng\": hỗ trợ 100% lệ phí trước bạ, hoặc vay \"lãi suất 0% trong 6 tháng đầu và 7,99%/năm trong 18 tháng tiếp theo\"",
-      "qua": "1 năm bảo hiểm vật chất xe",
-      "qua_tien": null,
-      "han": "30/11/2026",
-      "nguon_loai": "A",
-      "nguon": "https://baoquocte.vn/toyota-trien-khai-uu-dai-thang-11-2026-cao-nhat-toi-75-trieu-dong-464093.html",
-      "ngay": "2026-11-04",
-      "ghi_chu": "Mức theo báo đưa tin chương trình hãng (đăng 04/11, ghi nhận 19/11); Toyota Nha Trang ghi chung các dòng xe, 01/11–30/11/2026, không nêu mức riêng Vios. 100% trước bạ là phương án thay cho gói lãi suất"
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa có KM tháng 12 (KM T11 100% trước bạ hoặc gói lãi suất, 1 năm BHVC đã hết 30/11)",
+      "qua": "",
+      "qua_tien": 0,
+      "han": "chưa rõ",
+      "nguon_loai": "B",
+      "nguon": "https://www.toyotanhatrang.com.vn/items/vios-1-5e-mt",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Toyota Nha Trang chưa đăng bài KM tháng 12 (tra 01/12)"
     },
     {
       "model": "Accent",
       "doi_thu": "Mazda 2",
-      "phien_ban": "Sedan (giá \"từ\")",
+      "phien_ban": "Sedan",
       "cho": 5,
-      "niem_yet": 394,
+      "niem_yet": null,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "100%",
-      "km": "\"Mazda2 Sedan được ưu đãi 100% lệ phí trước bạ*\" (KM tháng 11/2026, đăng 02/11)",
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa có KM tháng 12 (KM T11 100% lệ phí trước bạ, giá bán từ 394 tr đã hết)",
       "qua": "",
       "qua_tien": 0,
-      "han": "tháng 11/2026",
+      "han": "chưa rõ",
       "nguon_loai": "B",
-      "nguon": "https://mazdanhatrang.vn/offers/offers/b16-offers/cung-mazda-khoi-sac-hanh-trinh-moi-uu-dai-den-100-phi-truoc-ba-qua-tang-dac-biet-thang-11/",
-      "ngay": "2026-11-02",
-      "ghi_chu": "394 tr là \"giá bán từ\" trong bài KM, chưa rõ phiên bản; * \"tùy theo mẫu xe, phiên bản và thị trường\". Bài KM đọc lại 19/11, không đổi"
+      "nguon": "https://mazdanhatrang.vn/offers",
+      "ngay": "2026-12-01",
+      "ghi_chu": "\"Giá bán từ 394 triệu đồng\" chỉ nêu trong bài KM tháng 11 nên không dùng làm giá niêm yết tháng 12"
     },
     {
       "model": "Stargazer",
@@ -217,15 +217,15 @@
       "cho": 7,
       "niem_yet": 568,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "100%",
-      "km": "KM hãng T11: 100% phí trước bạ (~57 tr); thu cũ đổi mới 10 tr / 5 tr nếu thuộc \"các dòng khác\", 01/11–31/12/2026",
-      "qua": "Phiếu nhiên liệu ~10 tr",
-      "qua_tien": 10,
-      "han": "tháng 11/2026",
-      "nguon_loai": "A",
-      "nguon": "https://www.mitsubishi-motors.com.vn/tin-tuc/chuong-trinh-khuyen-mai-mua-xe-thang-112026-n154227.html",
-      "ngay": "2026-11-30",
-      "ghi_chu": "Hãng, toàn quốc; Bitcar chưa đăng bài KM T11 riêng. Bản AT, AT Premium có thêm 2 năm BH thân vỏ (17 tr, 22 tr), bản MT không. Mới 19/11: nhóm khách đặc biệt giảm 1% giá bán lẻ đề xuất (hãng), có thể không cộng dồn"
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa có KM tháng 12 (KM hãng T11 100% trước bạ ~57 tr + phiếu nhiên liệu ~10 tr đã hết); còn thu cũ đổi mới 10 tr / 5 tr, 01/11–31/12/2026",
+      "qua": "",
+      "qua_tien": 0,
+      "han": "chưa rõ",
+      "nguon_loai": "B",
+      "nguon": "https://mitsubishibitcarkhanhhoa.vn/bang-gia-xe",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Banner Bitcar (không ngày) ghi \"Xpander 100% trước bạ\", chưa xác nhận nên không tính. Thu cũ đổi mới và giảm 1% nhóm khách đặc biệt có điều kiện, không trừ"
     },
     {
       "model": "Stargazer",
@@ -235,14 +235,14 @@
       "niem_yet": 559,
       "giam_truc_tiep": 0,
       "ho_tro_truoc_ba": 0,
-      "km": "Bản Deluxe không ưu đãi; IVT không ưu đãi; Luxury (609 tr) \"Ưu đãi lên đến 5.000.000 đ\" + tặng 1 năm BHVC. KM T11 đại lý (đăng 10/11): nhóm Sonet, Seltos, Carens, Carens Clavis \"giá bán sau ưu đãi chỉ từ 450 triệu đồng\", không nêu số riêng Carens",
+      "km": "Bản Deluxe không ghi ưu đãi; IVT không ghi ưu đãi; Luxury (609 tr) \"Ưu đãi lên đến 5.000.000 đ\" + tặng 1 năm BHVC. Chưa có bài KM tháng 12",
       "qua": "",
       "qua_tien": 0,
       "han": "chưa rõ",
       "nguon_loai": "B",
       "nguon": "https://kianhatrang.vn/gia-xe",
-      "ngay": "2026-11-30",
-      "ghi_chu": "Bảng giá không ghi ngày hay hạn ưu đãi; bài KM tháng 11 của đại lý (đăng 10/11) chỉ ghi tháng 11/2026. 11/11 đổi: Luxury 10 tr → 5 tr + 1 năm BHVC, IVT 5 tr → không ưu đãi"
+      "ngay": "2026-12-01",
+      "ghi_chu": "Bảng giá không ghi ngày hay hạn ưu đãi. Bài KM tháng 11 (nhóm Sonet, Seltos, Carens \"chỉ từ 450 triệu đồng\") đã qua tháng; bài 25/11 chỉ cho Carnival, Sorento"
     },
     {
       "model": "Stargazer",
@@ -251,18 +251,22 @@
       "cho": 7,
       "niem_yet": 638,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": "100%",
-      "km": "KM Toyota T11: Veloz Cross \"lên tới 75 triệu đồng tùy phiên bản\": hỗ trợ 100% lệ phí trước bạ và tặng 1 năm bảo hiểm vật chất; trả góp lãi suất 0% 12 tháng đầu, 7,99%/năm 12 tháng tiếp",
-      "qua": "1 năm bảo hiểm vật chất xe",
-      "qua_tien": null,
-      "han": "30/11/2026",
-      "nguon_loai": "A",
-      "nguon": "https://baoquocte.vn/toyota-trien-khai-uu-dai-thang-11-2026-cao-nhat-toi-75-trieu-dong-464093.html",
-      "ngay": "2026-11-04",
-      "ghi_chu": "Mức theo báo đưa tin chương trình hãng (đăng 04/11, ghi nhận 19/11); Toyota Nha Trang ghi \"giá từ 638 triệu\", KM chung 01/11–30/11/2026 (trang Veloz Cross vẫn lỗi PHP, bản CVT TOP không đọc được giá). TVBH Sang Toyota Nha Trang (TikTok 17/11): \"Veloz Cross ưu đãi quá khủng\", không nêu số; Lịch – Toyota Nha Trang (14/11): CVT TOP \"Lăn bánh = 6xxTr\""
+      "ho_tro_truoc_ba": 0,
+      "km": "Chưa có KM tháng 12 (KM T11 100% trước bạ + 1 năm BHVC đã hết 30/11)",
+      "qua": "",
+      "qua_tien": 0,
+      "han": "chưa rõ",
+      "nguon_loai": "B",
+      "nguon": "https://www.toyotanhatrang.com.vn/items/veloz-cross",
+      "ngay": "2026-12-01",
+      "ghi_chu": "Trang chỉ ghi \"Giá từ 638 triệu\" (bảng giá từng bản lỗi PHP)"
     }
   ],
   "thay_doi": [
+    {
+      "ngay": "2026-12-01",
+      "noi_dung": "Hết hạn KM tháng 11: Mitsubishi Destinator, Xforce, Xpander (hãng), Ford Territory, Mazda CX-5, Mazda2, Toyota Yaris Cross, Vios, Veloz Cross, Honda City, bài KM T11 của Kia; giá chào VF 6 tháng 11 không tính. Chưa thấy chương trình tháng 12. Còn: thu cũ đổi mới Mitsubishi đến 31/12, giảm 1% nhóm khách đặc biệt, VinFast \"Vì tương lai xanh\" lần 2 đến 19/12, ưu đãi Carens Luxury, giá chào Yaris Cross 600–608 tr."
+    },
     {
       "ngay": "2026-11-30",
       "noi_dung": "Không có KM mới, đổi hay hết hạn"
@@ -382,49 +386,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-30"
+      "ngay": "2026-12-01"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-30"
+      "ngay": "2026-12-01"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-30"
+      "ngay": "2026-12-01"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-30"
+      "ngay": "2026-12-01"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-30"
+      "ngay": "2026-12-01"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-30"
+      "ngay": "2026-12-01"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-11-30"
+      "ngay": "2026-12-01"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -438,21 +442,21 @@
       "loai": "A",
       "link": "vinfastauto.com",
       "trang_thai": "khong_doc_duoc",
-      "ngay": "2026-11-30"
+      "ngay": "2026-12-01"
     },
     {
       "ten": "bonbanh.com Khánh Hòa (tin rao đại lý)",
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
-      "trang_thai": "khong_doc_duoc",
-      "ngay": "2026-11-30"
+      "trang_thai": "doc_duoc",
+      "ngay": "2026-12-01"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
       "loai": "C",
       "link": "facebook.com/profile.php?id=61582370495626",
       "trang_thai": "mot_phan",
-      "ngay": "2026-11-30"
+      "ngay": "2026-12-01"
     }
   ],
   "tvbh": [],
