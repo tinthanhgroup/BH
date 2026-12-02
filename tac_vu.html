@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tác vụ máy phụ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Tình trạng tác vụ hẹn giờ trên máy phụ (Project A). Dữ liệu: tac_vu.json ở nhánh trang-thai, do dashboard/giam_sat_tac_vu.py
+   đẩy lên khi có thay đổi hoặc mỗi 60 phút (người dùng chốt 02/12/2026). Trang tự tải lại 5 phút/lần. */
+:root{
+  color-scheme:light;
+  --bg:#f0f4fa; --panel:#fff; --ink:#1a2240; --muted:#5E6E8A; --line:#dce3f0; --soft:#EBEFF4;
+  --navy:#1a4fa0;
+  --ok:#2E7D32; --ok-bg:#E6F2E7; --warn:#B26A00; --warn-bg:#FFF1DB; --bad:#B3261E; --bad-bg:#FBE3E1; --off:#8A96AA; --off-bg:#EEF1F5;
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font);padding:20px max(16px,env(safe-area-inset-left,0px)) 40px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.sub b{color:var(--ink);font-weight:600}
+.canh{background:var(--bad-bg);color:var(--bad);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-weight:500}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi span{display:block;color:var(--muted);font-size:12px}
+.kpi b{font-size:22px;font-weight:600}
+.kpi .ok b{color:var(--ok)} .kpi .bad b{color:var(--bad)} .kpi .warn b{color:var(--warn)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.card h2{font-size:15px;font-weight:600;margin:0;padding:12px 14px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--soft);vertical-align:top}
+th{font-size:12px;font-weight:600;color:var(--muted);background:#F7F9FC;white-space:nowrap}
+td.stt,th.stt{text-align:center;width:44px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.ten{font-weight:500}
+.ct{color:var(--muted);font-size:12.5px;margin-top:2px}
+tr.xau .ct{color:var(--bad)}
+.nho{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-bad{background:var(--bad-bg);color:var(--bad)}
+.p-warn{background:var(--warn-bg);color:var(--warn)} .p-off{background:var(--off-bg);color:var(--off)}
+.days{display:flex;gap:3px}
+.days i{width:12px;height:12px;border-radius:3px;background:var(--off-bg);display:block}
+.days i.ok{background:#7CBF80} .days i.bad{background:#D9534F} .days i.warn{background:#F0B04F}
+.su td{font-size:13px}
+.chu{color:var(--muted);font-size:12px;padding:10px 14px}
+.chu .days{display:inline-flex;vertical-align:middle;margin:0 4px 0 10px}
+@media (max-width:720px){
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table.tv thead{display:none}
+  table.tv tr{display:grid;grid-template-columns:32px 1fr auto;gap:2px 8px;padding:10px 12px;border-bottom:1px solid var(--soft)}
+  table.tv td{border:0;padding:0}
+  table.tv td.stt{grid-row:1/4;padding-top:2px}
+  table.tv td.tt{grid-column:3;grid-row:1}
+  table.tv td.lich,table.tv td.cuoi,table.tv td.toi{grid-column:2/4;color:var(--muted);font-size:12.5px}
+  table.tv td.lich:before{content:"Lịch: "} table.tv td.cuoi:before{content:"Lần cuối: "} table.tv td.toi:before{content:"Lần tới: "}
+  table.tv td.ngay7{grid-column:2/4;margin-top:4px}
+  table.tv td:empty{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tác vụ máy phụ</h1>
+  <div class="sub" id="sub">Đang tải…</div>
+  <div id="canh"></div>
+  <div class="kpi" id="kpi"></div>
+  <div class="card">
+    <h2>Từng tác vụ</h2>
+    <table class="tv"><thead><tr><th class="stt">STT</th><th>Tác vụ</th><th>Tình trạng</th><th>Lịch</th><th>Lần cuối</th><th>Lần tới</th><th>7 ngày</th></tr></thead>
+      <tbody id="ds"></tbody></table>
+    <div class="chu">Ô 7 ngày (cũ → mới), mức nặng nhất trong ngày:<span class="days"><i class="ok"></i></span>ổn
+      <span class="days"><i class="warn"></i></span>lỡ lượt, chưa đăng ký<span class="days"><i class="bad"></i></span>lỗi, treo, không ra sản phẩm</div>
+  </div>
+  <div class="card">
+    <h2>Sự kiện gần đây</h2>
+    <table class="su"><thead><tr><th class="stt">STT</th><th>Lúc</th><th>Tác vụ</th><th>Sự kiện</th></tr></thead><tbody id="sk"></tbody></table>
+  </div>
+</div>
+<script>
+const SRC = new URLSearchParams(location.search).get("src") ||
+  "https://raw.githubusercontent.com/tinthanhgroup/BH/trang-thai/tac_vu.json";
+const LOAI = {"ổn":"ok","tắt":"off","chưa đăng ký":"warn","lỡ lượt":"warn","không ra sản phẩm":"bad","treo":"bad","lỗi":"bad"};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const hoa = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const pill = m => `<span class="pill p-${LOAI[m] || "off"}">${esc(hoa(m))}</span>`;
+function tuoi(iso){
+  const p = (Date.now() - new Date(iso)) / 60000;
+  return p < 1 ? "vừa xong" : p < 60 ? `${Math.round(p)} phút trước` : p < 2880 ? `${Math.round(p/60)} giờ trước` : `${Math.round(p/1440)} ngày trước`;
+}
+const gio = iso => `${iso.slice(11,16)} ${iso.slice(8,10)}/${iso.slice(5,7)}`;
+async function tai(){
+  let d;
+  try { d = await (await fetch(SRC + (SRC.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache:"no-store"})).json(); }
+  catch(e){ document.getElementById("sub").textContent = "Chưa đọc được dữ liệu (máy phụ chưa đẩy lần nào hoặc mất mạng)."; return; }
+  const tv = Object.entries(d.tac_vu);
+  const dem = {ok:0,bad:0,warn:0,off:0};
+  tv.forEach(([,v]) => dem[LOAI[v.muc] || "off"]++);
+  const cu = (Date.now() - new Date(d.luc)) / 60000;
+  document.getElementById("sub").innerHTML = `Máy <b>${esc(d.may)}</b> · cập nhật <b>${gio(d.luc)}</b> (${tuoi(d.luc)}) · trang tự tải lại 5 phút/lần`;
+  document.getElementById("canh").innerHTML = cu > 90
+    ? `<div class="canh">Dữ liệu cũ hơn ${Math.round(cu/60*10)/10} giờ: máy phụ có thể đang tắt, mất mạng hoặc giám sát dừng.</div>` : "";
+  document.getElementById("kpi").innerHTML =
+    `<div class="ok"><span>Ổn</span><b>${dem.ok}</b></div><div class="bad"><span>Lỗi, treo, không ra kết quả</span><b>${dem.bad}</b></div>` +
+    `<div class="warn"><span>Lỡ lượt, chưa đăng ký</span><b>${dem.warn}</b></div><div><span>Tổng tác vụ</span><b>${tv.length}</b></div>`;
+  const ngay = Object.keys(d.ngay || {}).sort().slice(-7);
+  const thu = ["bad","warn","off","ok"];
+  tv.sort((a,b) => thu.indexOf(LOAI[a[1].muc]||"off") - thu.indexOf(LOAI[b[1].muc]||"off") || a[1].ten_doc.localeCompare(b[1].ten_doc,"vi"));
+  document.getElementById("ds").innerHTML = tv.map(([t,v],i) => {
+    const xau = !["ok","off"].includes(LOAI[v.muc]);
+    const o = ngay.map(n => { const m = (d.ngay[n]||{})[t]; return `<i class="${m ? LOAI[m] : ""}" title="${n.slice(8)}/${n.slice(5,7)}: ${esc(m || "chưa có số liệu")}"></i>`; }).join("");
+    return `<tr class="${xau ? "xau" : ""}"><td class="stt">${i+1}</td><td><div class="ten">${esc(hoa(v.ten_doc || t))}</div>` +
+      (xau ? `<div class="ct">${esc(v.chi_tiet)}</div>` : "") + `</td><td class="tt">${pill(v.muc)}</td>` +
+      `<td class="lich">${esc(v.lich || "")}</td><td class="cuoi nho">${esc(v.lan_cuoi || "")}</td><td class="toi nho">${esc(v.lan_toi || "")}</td>` +
+      `<td class="ngay7"><div class="days">${o}</div></td></tr>`;
+  }).join("");
+  const sk = (d.su_kien || []).slice().reverse();
+  const ten = Object.fromEntries(tv.map(([t,v]) => [t, hoa(v.ten_doc || t)]));
+  document.getElementById("sk").innerHTML = sk.length ? sk.map((s,i) =>
+    `<tr><td class="stt">${i+1}</td><td class="nho">${gio(s.luc)}</td><td>${esc(ten[s.ten] || s.ten)}</td><td>${pill(s.muc)} ${esc(s.chi_tiet)}</td></tr>`).join("")
+    : `<tr><td colspan="4" class="chu">Chưa có sự kiện.</td></tr>`;
+}
+tai(); setInterval(tai, 300000);
+</script>
+</body>
+</html>
