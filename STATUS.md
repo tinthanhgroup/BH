@@ -1,5 +1,5 @@
 # Status – Hệ thống báo cáo nội bộ Hyundai Tín Thanh (BH)
-Cập nhật: 01/12/2026
+Cập nhật: 04/12/2026
 
 ## Trạng thái: 🟡 Cần chú ý
 
@@ -10,6 +10,7 @@ Hệ thống đang chạy, auto-sync bình thường. Đơn T10 đã đặt, HTV
 
 ## Việc tiếp theo
 - [ ] Báo cáo tuần W47 chốt 17h30 thứ 4 25/11 (24/11 nghỉ lễ): đã dán script mới (24/11); còn báo chi nhánh hạn mới, thứ 4 trước 17h30 vẫn ghi Tuần CN = 47 (ô E3 hiện 48); họp giao ban dời theo
+- [ ] Đặt hàng kế hoạch T12 (12 xe: NT 0 · ĐL 5 · PY 7, đề xuất chi nhánh 04/12, đã đưa lên Giả định đặt hàng): chi nhánh đặt trên hệ thống HTV, theo dõi HTV xác nhận
 - [ ] HTV trả lời CV 04/2026/CV-BHTT: nếu đồng ý giãn giao thì theo dõi 17 xe BO không xuất xưởng trước 31/12; nếu HTV vẫn đòi 19 xe hoặc ghi vi phạm thì báo chị Đào (ghi chú: `2. Dat hang/T11 BS/Ghi chu dam phan HTV T11.md`)
 - [ ] Công nợ BH Phú Yên (báo cáo tuần): dán `TinThanh_CongNo_Sync.gs` vào script.google.com (điền token, bật Drive API, chạy ▶ `congNoSyncNgay` rồi `setupCongNoTrigger`), kế toán trưởng cập nhật file mỗi thứ 7 (kể cả đổi ngày "ĐẾN" ở ô A1); push `baocaotuan.html` + `congno.json`
 - [ ] Báo cáo tuần: dán hàm `doanhThuDVTuDong()` vào script Báo cáo tuần, chạy 1 lần (xoá + bỏ tô cam ô C15, sửa mục J Hướng dẫn ở NT, PY, file mẫu)
@@ -35,6 +36,7 @@ Hệ thống đang chạy, auto-sync bình thường. Đơn T10 đã đặt, HTV
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 04/12/2026 | Giả định đặt hàng: thay đợt bổ sung T11 bằng kế hoạch T12 – NT không đặt, ĐL 5, PY 7 (12 xe; `DAT_HANG_ORDERS[]`, `docs/module-hanghoa.md`) |
 | 01/12/2026 | BC Bán hàng bảng 8 Vinh danh TVBH: thêm số xe đã xuất hóa đơn (chữ xanh) cạnh số ký, dạng Ký/Xuất; xếp hạng vẫn theo ký |
 | 01/12/2026 | Tab 1–3 và bản điện thoại (`index.html`, `mobile.html`): số đổi font JetBrains Mono → Be Vietnam Pro (số đều cột) vì số 0 có chấm giữa dễ nhầm số 8; số khung (VIN) giữ font mono |
 | 30/11/2026 | HTV im lặng với CV 04 (23/11); HTV không cho đặt KCK do chưa đặt đủ 1,5 tháng chỉ tiêu – cần lưu ý (anh Khanh, rà soát 30/11 #15). Tab MKT 5.3 mục 3: hiện video TikTok TVBH đối thủ |
