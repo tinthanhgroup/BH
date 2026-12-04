@@ -1,5 +1,5 @@
 {
-  "updated_vn": "03/12/2026 09:30",
+  "updated_vn": "04/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -54,8 +54,8 @@
       "han": "chưa rõ",
       "nguon_loai": "B",
       "nguon": "https://nhatrangford.com.vn/bang-gia-xe-va-khuyen-mai",
-      "ngay": "2026-12-03",
-      "ghi_chu": "Website Nha Trang Ford: bài KM mới nhất 08/09/2026; ford.com.vn không đọc lại hôm nay (lần trước bị chặn 403) nên chưa kết luận hãng không có KM"
+      "ngay": "2026-12-04",
+      "ghi_chu": "Website Nha Trang Ford: bài KM mới nhất 08/09/2026; ford.com.vn không đọc lại hôm nay (lần trước bị chặn 403) nên chưa kết luận hãng không có KM. Bảng giá 04/12 tách màu Xanh 747 tr"
     },
     {
       "model": "Tucson",
@@ -71,8 +71,8 @@
       "han": "chưa rõ",
       "nguon_loai": "B",
       "nguon": "https://nhatrangford.com.vn/bang-gia-xe-va-khuyen-mai",
-      "ngay": "2026-12-03",
-      "ghi_chu": "Như bản Trend: ford.com.vn không đọc lại hôm nay nên chưa kết luận hãng không có KM"
+      "ngay": "2026-12-04",
+      "ghi_chu": "Như bản Trend: ford.com.vn không đọc lại hôm nay nên chưa kết luận hãng không có KM. Bảng giá 04/12 tách màu Xanh 827 tr"
     },
     {
       "model": "Tucson",
@@ -122,8 +122,8 @@
       "han": "chưa rõ",
       "nguon_loai": "B",
       "nguon": "https://www.toyotanhatrang.com.vn/items/yaris-cross",
-      "ngay": "2026-12-03",
-      "ghi_chu": "Giá chào bonbanh (nguồn C) đọc lại 03/12 không đổi: 600, 602, 606, 608 tr; trang không hiện ngày đăng, chưa rõ còn theo KM T11 hay không nên không trừ vào lăn bánh. Phụ kiện không ghi giá trị"
+      "ngay": "2026-12-04",
+      "ghi_chu": "Giá chào bonbanh (nguồn C) đọc lại 04/12 không đổi: 600, 602, 606, 608 tr; trang không hiện ngày đăng, chưa rõ còn theo KM T11 hay không nên không trừ vào lăn bánh. Phụ kiện không ghi giá trị"
     },
     {
       "model": "Creta",
@@ -174,7 +174,7 @@
       "nguon_loai": "B",
       "nguon": "https://www.toyotanhatrang.com.vn/items/vios-1-5e-mt",
       "ngay": "2026-12-02",
-      "ghi_chu": "Toyota Nha Trang chưa đăng bài KM tháng 12 (tra 01/12)"
+      "ghi_chu": "Toyota Nha Trang chưa đăng bài KM tháng 12 (tra /tin-tuc 04/12)"
     },
     {
       "model": "Accent",
@@ -225,7 +225,7 @@
       "nguon_loai": "B",
       "nguon": "https://kianhatrang.vn/tin-tuc/chi-tiet/thang-12-kia-uu-dai-dac-biet-100-le-phi-truoc-ba-don-giang-sinh-va-nam-moi",
       "ngay": "2026-12-01",
-      "ghi_chu": "100% lệ phí trước bạ trong bài tháng 12 chỉ cho Carnival, Sorento; Carens không có. Chưa rõ BHVC áp dụng cho bản Deluxe hay không. Bảng giá kianhatrang.vn/gia-xe không ghi ngày (tra 03/12, không đổi)"
+      "ghi_chu": "100% lệ phí trước bạ trong bài tháng 12 chỉ cho Carnival, Sorento; Carens không có. Chưa rõ BHVC áp dụng cho bản Deluxe hay không. Bảng giá kianhatrang.vn/gia-xe không ghi ngày (tra 04/12, không đổi)"
     },
     {
       "model": "Stargazer",
@@ -246,6 +246,10 @@
     }
   ],
   "thay_doi": [
+    {
+      "ngay": "2026-12-04",
+      "noi_dung": "Không có KM mới, đổi hay hết hạn"
+    },
     {
       "ngay": "2026-12-03",
       "noi_dung": "Mitsubishi (hãng) KM tháng 12/2026 (đăng 01/12): Destinator Premium 100% trước bạ (~78 tr) + 1 năm BH thân vỏ (~10 tr); Destinator Ultimate 100% trước bạ (~85 tr) + 1 năm BH thân vỏ (~10 tr) (T11: 50% + nhiên liệu 25 tr); Xforce GLX 100% (~60 tr) + 2 năm BH thân vỏ 18 tr hoặc 1 năm BH 9 tr + lãi 0% 12 tháng; Xpander MT 100% (~57 tr) + nhiên liệu ~10 tr. VF 6: giá chào TVBH tháng 12 (Trí Thuận, 02/12) giảm 9% tiền mặt vào giá niêm yết, 2 năm BH thân vỏ, lăn bánh 5xx tr. Toyota, Ford, Honda chưa có KM tháng 12."
@@ -361,10 +365,6 @@
     {
       "ngay": "2026-10-31",
       "noi_dung": "Không có KM mới, đổi hay hết hạn. Chưa có chương trình tháng 11."
-    },
-    {
-      "ngay": "2026-10-30",
-      "noi_dung": "Không có KM mới, đổi hay hết hạn so với 23/10."
     }
   ],
   "nguon": [
@@ -373,49 +373,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-03"
+      "ngay": "2026-12-04"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-03"
+      "ngay": "2026-12-04"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-03"
+      "ngay": "2026-12-04"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-03"
+      "ngay": "2026-12-04"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-03"
+      "ngay": "2026-12-04"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-03"
+      "ngay": "2026-12-04"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-03"
+      "ngay": "2026-12-04"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -429,14 +429,14 @@
       "loai": "A",
       "link": "vinfastauto.com",
       "trang_thai": "khong_doc_duoc",
-      "ngay": "2026-12-03"
+      "ngay": "2026-12-04"
     },
     {
       "ten": "bonbanh.com Khánh Hòa (tin rao đại lý)",
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-03"
+      "ngay": "2026-12-04"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
@@ -447,6 +447,62 @@
     }
   ],
   "tvbh": [
+    {
+      "ten": "Khúc Anh Vinfast (@khucanhvinfast)",
+      "xe": "VinFast – VF 6 Plus",
+      "gia": "không nêu số",
+      "noi_dung": "\"Tin Hot quan tâm Vf6 Plus Nha Trang\"; VinFast Phan Trọng Tuệ; tài khoản chưa duyệt",
+      "ngay": "2026-12-03",
+      "link": "https://www.tiktok.com/@khucanhvinfast/video/7715098243654225159"
+    },
+    {
+      "ten": "Mỹ Quyên Ford Nha Trang (@fordnhatrang_)",
+      "xe": "Ford – Territory",
+      "gia": "không nêu số",
+      "noi_dung": "Mang Territory đến tận nhà cho khách trải nghiệm, \"nhận chương trình ưu đãi hấp dẫn\"",
+      "ngay": "2026-12-03",
+      "link": "https://www.tiktok.com/@fordnhatrang_/video/7715078100089851144"
+    },
+    {
+      "ten": "Văn Thuận Mitsubishi Nha Trang (@thuanng202)",
+      "xe": "Mitsubishi – Xpander, Xforce",
+      "gia": "không nêu số",
+      "noi_dung": "\"Xpander & Xforce bên em xe về nhiều cho Anh Chị mua xe chơi Tết\"; Mitsubishi Bitcar Khánh Hòa",
+      "ngay": "2026-12-03",
+      "link": "https://www.tiktok.com/@thuanng202/video/7715013727132732692"
+    },
+    {
+      "ten": "Dưỡng MITSUBISHI NHA TRANG (@duongmitsubishinhatrang)",
+      "xe": "Mitsubishi – Xpander, Xforce",
+      "gia": "không nêu số",
+      "noi_dung": "Ảnh bìa \"XPANDER & XFORCE ƯU ĐÃI CUỐI NĂM\", Bitcar Khánh Hòa",
+      "ngay": "2026-12-03",
+      "link": "https://www.tiktok.com/@duongmitsubishinhatrang/video/7714979751491898631"
+    },
+    {
+      "ten": "Mitsubishi Khánh Hòa - Mr Vũ (@vu_mitsubishi_nhatrang)",
+      "xe": "Mitsubishi – Destinator Ultimate",
+      "gia": "không nêu số",
+      "noi_dung": "Lễ bàn giao Destinator Ultimate tại Mitsubishi Bitcar Khánh Hòa",
+      "ngay": "2026-12-03",
+      "link": "https://www.tiktok.com/@vu_mitsubishi_nhatrang/video/7714934627814706438"
+    },
+    {
+      "ten": "Mỹ Quyên Ford Nha Trang (@fordnhatrang_)",
+      "xe": "Ford – Territory",
+      "gia": "không nêu số",
+      "noi_dung": "Tết 2027 tầm 700–900 triệu nên mua xe gì: Territory 2026, \"Giá tốt, ưu đãi hấp dẫn\"",
+      "ngay": "2026-12-03",
+      "link": "https://www.tiktok.com/@fordnhatrang_/video/7714928706644348168"
+    },
+    {
+      "ten": "TRUNG HIẾU TOYOTA (@hieu.toyota.079.2468.679)",
+      "xe": "Toyota – nhiều mẫu (ảnh bìa có Veloz Cross)",
+      "gia": "không nêu số",
+      "noi_dung": "\"Xả kho xe trong tháng 12 nhà Toyota Nha Trang\"; tài khoản chưa duyệt",
+      "ngay": "2026-12-03",
+      "link": "https://www.tiktok.com/@hieu.toyota.079.2468.679/video/7714919959901637908"
+    },
     {
       "ten": "Mitsubishi Khánh Hòa - Mr Vũ (@vu_mitsubishi_nhatrang)",
       "xe": "Mitsubishi – Xforce Ultimate",
