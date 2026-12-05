@@ -1809,7 +1809,7 @@ var DAT_HANG_ORDERS = [
   // Đợt KẾ HOẠCH THÁNG 12/2026 (thay đợt bổ sung T11, 04/12/2026): folder "2. Dat hang/",
   // sheet "ĐƠN ĐẶT HÀNG" (cột U..AG): VC048 = Đà Lạt 5 xe, VC079 = Phú Yên 7 xe.
   // Nha Trang không đặt (người dùng báo 04/12). Tổng 12 xe: NT 0 · ĐL 5 · PY 7.
-  {model:'Creta', phienBan:'1.5 ĐẶC BIỆT', label:'Creta 1.5 Đặc Biệt (gồm CKD)',
+  {model:'Creta', phienBan:'1.5 ĐẶC BIỆT', label:'Creta 1.5 Đặc Biệt',
     orders:{NT:[], PY:[{mau:'Đỏ',sl:1},{mau:'Trắng',sl:1}], 'ĐL':[]}},
   {model:'Creta', phienBan:'1.5 N LINE', label:'Creta 1.5 N Line',
     orders:{NT:[], PY:[{mau:'Trắng',sl:2}], 'ĐL':[]}},
@@ -1944,14 +1944,6 @@ function _dhRedrawTables(){
 // phiên bản CÓ đặt đứng trước (giữ thứ tự ordersData — để ô Model gộp rowspan nằm ở dòng
 // không bị làm mờ), sau đó phiên bản không đặt xếp theo số hợp đồng bán lẻ từ đầu năm
 // giảm dần; dòng bổ sung có extra:true, orders rỗng. Giữ thứ tự model như ordersData.
-// Giả định đặt hàng: phiên bản tính chung CKD + CBU (anh Khanh chốt 04/12/2026: Creta Đặc biệt
-// tính số tháng tồn không phân biệt CKD/CBU). Dữ liệu tách CKD thành phiên bản "… CKD" (_crNorm)
-// → trong bảng này quy về phiên bản gốc. Muốn gộp thêm phiên bản khác thì thêm key 'Model|Phiên bản'.
-var DH_GOP_CKD={'Creta|1.5 ĐẶC BIỆT':true};
-function _dhPb(model,pb){
-  if(pb&&/ CKD$/.test(pb)){var g=pb.replace(/ CKD$/,''); if(DH_GOP_CKD[model+'|'+g]) return g;}
-  return pb;
-}
 function _dhExpandVersions(ordersData){
   var year=(fileLastModified instanceof Date?fileLastModified:new Date()).getFullYear();
   var models=[],byModel={};
@@ -1961,13 +1953,12 @@ function _dhExpandVersions(ordersData){
   });
   var vers={},ytd={};
   models.forEach(function(m){vers[m]={};ytd[m]={};});
-  function addV(r){ if(vers[r.model]) vers[r.model][_dhPb(r.model,r.phienBan)]=true; }
+  function addV(r){ if(vers[r.model]) vers[r.model][r.phienBan]=true; }
   allData.stock.forEach(addV);allData.bo.forEach(addV);allData.lxx.forEach(addV);allData.debt.forEach(addV);
   allCoc.forEach(function(r){
     if(!vers[r.model]||!_spdIsRetail(r)||!r.ngayCoc||r.ngayCoc.getFullYear()!==year) return;
-    var pb=_dhPb(r.model,r.phienBan);
-    vers[r.model][pb]=true;
-    ytd[r.model][pb]=(ytd[r.model][pb]||0)+1;
+    vers[r.model][r.phienBan]=true;
+    ytd[r.model][r.phienBan]=(ytd[r.model][r.phienBan]||0)+1;
   });
   var out=[];
   models.forEach(function(m){
@@ -2043,16 +2034,14 @@ function _datHangTableHtml(ordersData,titleHtml,hideKckNote){
   var allRows=_dhExpandVersions(ordersData);
   var nExtra=allRows.filter(function(o){return o.extra;}).length;
   allRows.forEach(function(o){
-    // _dhPb: Creta Đặc biệt CKD tính chung với CBU (DH_GOP_CKD, 04/12/2026).
-    function _hit(r){return r.model===o.model&&_dhPb(r.model,r.phienBan)===o.phienBan;}
-    var ton=allData.stock.filter(_hit).length;
-    var bo=allData.bo.filter(_hit).length;
-    var lxx=allData.lxx.filter(_hit).length;
-    var debt=allData.debt.filter(_hit).length;
+    var ton=allData.stock.filter(function(r){return r.model===o.model&&r.phienBan===o.phienBan;}).length;
+    var bo=allData.bo.filter(function(r){return r.model===o.model&&r.phienBan===o.phienBan;}).length;
+    var lxx=allData.lxx.filter(function(r){return r.model===o.model&&r.phienBan===o.phienBan;}).length;
+    var debt=allData.debt.filter(function(r){return r.model===o.model&&r.phienBan===o.phienBan;}).length;
     // Chỉ tính BÁN LẺ (bỏ bán ngang, _spdIsRetail) — cùng cách đếm với bảng 1 "Tốc độ
     // bán hàng" để 2 bảng không lệch (người dùng yêu cầu 04/10/2026).
     var ky30=allCoc.filter(function(r){
-      return _hit(r)&&r.ngayCoc&&r.ngayCoc>=cutoff30&&_spdIsRetail(r);
+      return r.model===o.model&&r.phienBan===o.phienBan&&r.ngayCoc&&r.ngayCoc>=cutoff30&&_spdIsRetail(r);
     }).length/(DH_KY_DAYS/30); // TB hợp đồng/tháng trong DH_KY_DAYS ngày (06/10/2026)
     var kckColors=_kckColorsFor(o.model,o.phienBan);
     var datHang=0;
