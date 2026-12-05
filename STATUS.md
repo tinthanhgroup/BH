@@ -1,5 +1,5 @@
 # Status – Hệ thống báo cáo nội bộ Hyundai Tín Thanh (BH)
-Cập nhật: 04/12/2026
+Cập nhật: 05/12/2026
 
 ## Trạng thái: 🟡 Cần chú ý
 
@@ -9,6 +9,7 @@ Cập nhật: 04/12/2026
 Hệ thống đang chạy, auto-sync bình thường. Đơn T10 đã đặt, HTV xác nhận gần hết (NT 28/30, ĐL 10/10, PY 7/8). Đặt bổ sung T10: lần 1 xin tạm dừng (CV 10/10, HTV đồng ý 13/10); HTV yêu cầu lại 1,5 tháng chỉ tiêu (NT 9 · ĐL 9 · PY 6), Công ty gửi CV 02/2026/CV-BHTT ngày 24/10 xin chưa đặt; **27/10/2026 chị Đào duyệt đặt bổ sung 23 xe theo đề xuất chi nhánh (NT 9 · ĐL 9 · PY 5)** — bảng Giả định đặt hàng PA5. Quy tắc đặt hàng đã viết lại ở `docs/quy-tac-dat-hang.md`. Mô tả hệ thống: xem `CLAUDE.md` và `docs/`.
 
 ## Việc tiếp theo
+- [ ] Lợi nhuận xe – khách ký chưa có xe dùng giá bán thực tế: dán `TinThanh_AutoSync.gs` (bản 05/12, DS NỢ XE xuất thêm giá bán, quà KM, chi phí KM) vào script.google.com; admin nhập GIÁ BÁN cho khách nợ xe (vd. Cầm Thị Mỹ Nhân, Tucson Hybrid BL)
 - [ ] Báo cáo tuần W47 chốt 17h30 thứ 4 25/11 (24/11 nghỉ lễ): đã dán script mới (24/11); còn báo chi nhánh hạn mới, thứ 4 trước 17h30 vẫn ghi Tuần CN = 47 (ô E3 hiện 48); họp giao ban dời theo
 - [ ] Đặt hàng kế hoạch T12 (12 xe: NT 0 · ĐL 5 · PY 7, đề xuất chi nhánh 04/12, đã đưa lên Giả định đặt hàng): chi nhánh đặt trên hệ thống HTV, theo dõi HTV xác nhận
 - [ ] HTV trả lời CV 04/2026/CV-BHTT: nếu đồng ý giãn giao thì theo dõi 17 xe BO không xuất xưởng trước 31/12; nếu HTV vẫn đòi 19 xe hoặc ghi vi phạm thì báo chị Đào (ghi chú: `2. Dat hang/T11 BS/Ghi chu dam phan HTV T11.md`)
@@ -36,6 +37,7 @@ Hệ thống đang chạy, auto-sync bình thường. Đơn T10 đã đặt, HTV
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 05/12/2026 | Lợi nhuận xe: khách chưa có xe lấy giá bán thực tế từ DS NỢ XE (chờ dán script); thêm chương trình T12 (CV 165, Tucson Hybrid 52,954tr) vào bảng mức hỗ trợ; xe Tucson Hybrid BL trước hiện 1,6% do ước theo xe NT T11 |
 | 04/12/2026 | Giả định đặt hàng: thay đợt bổ sung T11 bằng kế hoạch T12 – NT không đặt, ĐL 5, PY 7 (12 xe; `DAT_HANG_ORDERS[]`, `docs/module-hanghoa.md`) |
 | 01/12/2026 | BC Bán hàng bảng 8 Vinh danh TVBH: thêm số xe đã xuất hóa đơn (chữ xanh) cạnh số ký, dạng Ký/Xuất; xếp hạng vẫn theo ký |
 | 01/12/2026 | Tab 1–3 và bản điện thoại (`index.html`, `mobile.html`): số đổi font JetBrains Mono → Be Vietnam Pro (số đều cột) vì số 0 có chấm giữa dễ nhầm số 8; số khung (VIN) giữ font mono |
