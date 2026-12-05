@@ -254,7 +254,7 @@ function renderLegend(list){
     [`<i class="sq b2 tam"></i>`, 'vạch dưới: chưa báo bán', n(x=>x.tam)],
     [`<i class="sq nogia"></i>`, 'sọc xám: chưa có giá', cnt.nogia||0],
     [`<i class="sq cxe small b3"></i>`, 'viền đứt: ký chưa xe, đã ước', nEst],
-    [`<i class="sq cx"></i>`, 'chưa ước được', cnt.cx||0]
+    [`<i class="sq cx"></i>`, 'ký chưa xe, admin chưa nhập giá bán', cnt.cx||0]
   ].filter(a=>a[2]>0).map(a=>`<span class="lg">${a[0]}${a[1]} (${a[2]})</span>`).join('');
   document.getElementById('legend').innerHTML =
     `<div class="lgrow">`+BINS.map(b=>`<button type="button" class="lg pick" data-bin="${b.k}" aria-pressed="${binF.has(b.k)}" title="Bấm để lọc theo mức này"><i class="sq ${b.k}"></i>${b.t} (${cnt[b.k]||0})</button>`).join('')+
@@ -374,7 +374,7 @@ function showTip(btn){
   tip.innerHTML =
     `<div class="h">${esc(x.mo)} ${esc(x.pb)}${x.mau?' · '+esc(x.mau):''}</div>`+
     (x.p!==null ? `<div class="big"><i style="background:var(--${x.bin})"></i>${tr(x.ln)} · ${pct(x.p)}</div>`
-      : x.cx && !x.gb ? `<div class="big none">Chưa ước được</div>` : `<div class="big none">Chưa có giá bán</div>`)+
+      : x.cx && !x.gb ? `<div class="big none">Chưa có giá bán</div>` : `<div class="big none">Chưa có giá bán</div>`)+
     `<div class="row"><span>Số khung</span><span>${esc(x.sk)||'–'}</span></div>`+
     `<div class="row"><span>Khách</span><span>${esc(x.kh)||'–'}</span></div>`+
     `<div class="row"><span>Chi nhánh · TVBH</span><span>${x.c} · ${esc(x.tv)||'–'}</span></div>`+
@@ -386,8 +386,8 @@ function showTip(btn){
     (x.hh?`<div class="row"><span>Hoa hồng môi giới</span><span>${tr(x.hh)}</span></div>`:'')+
     `<div class="row"><span>Hỗ trợ HTV còn nhận</span><span>${x.nb?'không có':(x.ht? tr(x.ht) : (x.noht?'chưa tính':'0'))}</span></div>`+
     (x.qua?`<div class="row"><span>Quà KM</span><span style="text-align:right">${esc(x.qua)}</span></div>`:'')+
-    (x.cx && x.gb ? `<div class="warn">Khách đã ký nhưng chưa có xe. Giá bán, giá vốn và chi phí KM là số ước theo các xe cùng phiên bản ký gần đây; hỗ trợ HTV theo chương trình T10.</div>`
-    : x.cx ? `<div class="warn">Khách đã ký nhưng chưa có xe, phiên bản này chưa có xe nào bán để làm mốc nên chưa ước được.</div>`
+    (x.cx && x.gb ? `<div class="warn">Khách đã ký nhưng chưa có xe. Giá bán theo admin nhập; giá vốn ước theo các xe cùng phiên bản ký gần đây; hỗ trợ HTV theo chương trình T10.</div>`
+    : x.cx ? `<div class="warn">Khách đã ký nhưng chưa có xe, admin chưa nhập giá bán nên chưa tính lợi nhuận.</div>`
     : x.p===null ? `<div class="warn">Chưa có giá bán, không tính tỷ lệ.</div>` : '')+
     (x.tam?`<div class="warn">Chưa báo bán: hỗ trợ HTV tạm tính theo chương trình gần nhất (T10, CV 114); giá bán, giá vốn là số hiện có trong sheet.</div>`:'')+
     (x.dm?`<div class="warn">Sheet chưa có chi phí KM, đang tính theo định mức tạm tính${x.dmPart?' (còn món chưa có định mức nên có thể thấp hơn thực tế)':''}.</div>`:(x.miss?`<div class="warn">Có quà KM nhưng chưa có chi phí và chưa tính được định mức.</div>`:''))+
