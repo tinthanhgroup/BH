@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-05T14:37:03+07:00",
+ "updated_at": "2026-12-07T00:37:03+07:00",
  "nguon": "sheet",
  "branches": [
   {
    "chiNhanh": "Nha Trang",
    "file": "Bao cao tuan Nha Trang",
-   "ngayBaoCao": "2026-11-28",
-   "ngayDuLieu": "2026-12-05",
+   "ngayBaoCao": "2026-12-05",
+   "ngayDuLieu": "2026-12-07",
    "canhBao": [],
    "viec": [
     {
@@ -1843,14 +1843,6 @@
      ],
      "dong": [
       {
-       "nhan": "Tuần 44",
-       "giaTri": [
-        null,
-        null,
-        null
-       ]
-      },
-      {
        "nhan": "Tuần 45",
        "giaTri": [
         null,
@@ -1876,6 +1868,14 @@
       },
       {
        "nhan": "Tuần 48",
+       "giaTri": [
+        null,
+        null,
+        null
+       ]
+      },
+      {
+       "nhan": "Tuần 49",
        "giaTri": [
         null,
         null,
@@ -3037,8 +3037,8 @@
   {
    "chiNhanh": "Phú Yên",
    "file": "Bao cao tuan Phu Yen",
-   "ngayBaoCao": "2026-11-28",
-   "ngayDuLieu": "2026-12-05",
+   "ngayBaoCao": "2026-12-05",
+   "ngayDuLieu": "2026-12-07",
    "canhBao": [],
    "viec": [
     {
@@ -6246,13 +6246,6 @@
      ],
      "dong": [
       {
-       "nhan": "Tuần 44",
-       "giaTri": [
-        null,
-        null
-       ]
-      },
-      {
        "nhan": "Tuần 45",
        "giaTri": [
         null,
@@ -6275,6 +6268,13 @@
       },
       {
        "nhan": "Tuần 48",
+       "giaTri": [
+        null,
+        null
+       ]
+      },
+      {
+       "nhan": "Tuần 49",
        "giaTri": [
         null,
         null
@@ -6881,8 +6881,8 @@
   {
    "chiNhanh": "Đà Lạt",
    "file": "Bao cao tuan - Da Lat",
-   "ngayBaoCao": "2026-11-28",
-   "ngayDuLieu": "2026-12-05",
+   "ngayBaoCao": "2026-12-05",
+   "ngayDuLieu": "2026-12-07",
    "canhBao": [],
    "viec": [
     {
@@ -7791,14 +7791,6 @@
      ],
      "dong": [
       {
-       "nhan": "Tuần 44",
-       "giaTri": [
-        null,
-        null,
-        null
-       ]
-      },
-      {
        "nhan": "Tuần 45",
        "giaTri": [
         null,
@@ -7824,6 +7816,14 @@
       },
       {
        "nhan": "Tuần 48",
+       "giaTri": [
+        null,
+        null,
+        null
+       ]
+      },
+      {
+       "nhan": "Tuần 49",
        "giaTri": [
         null,
         null,
