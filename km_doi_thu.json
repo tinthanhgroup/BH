@@ -1,5 +1,5 @@
 {
-  "updated_vn": "07/12/2026 09:30",
+  "updated_vn": "07/12/2026 19:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -47,15 +47,15 @@
       "cho": 5,
       "niem_yet": 739,
       "giam_truc_tiep": 0,
-      "ho_tro_truoc_ba": 0,
-      "km": "Chưa thấy KM tháng 12 (KM hãng T11 hỗ trợ toàn bộ lệ phí trước bạ đã hết)",
+      "ho_tro_truoc_ba": "100%",
+      "km": "KM hãng tháng 12/2026 (báo đưa tin): Territory Trend \"100% lệ phí trước bạ\"; áp dụng \"từ ngày 1/12 đến hết ngày 31/12/2026\"",
       "qua": "",
       "qua_tien": 0,
-      "han": "chưa rõ",
-      "nguon_loai": "B",
-      "nguon": "https://nhatrangford.com.vn/bang-gia-xe-va-khuyen-mai",
+      "han": "31/12/2026",
+      "nguon_loai": "A",
+      "nguon": "https://soha.vn/tin-vui-cho-tat-ca-nguoi-dan-mua-xe-ford-1982612071052403.htm",
       "ngay": "2026-12-07",
-      "ghi_chu": "Website Nha Trang Ford không ghi KM (tra 07/12); tìm báo chưa thấy KM Ford tháng 12/2026. Video TVBH 05/12 tại showroom có poster \"100% khách hàng rinh quà chất, duy nhất từ 03.12 – 12.12.26\" (không ghi giá trị quà), chưa có nguồn A/B. Bảng giá tách màu Xanh 747 tr"
+      "ghi_chu": "Báo Soha 07/12/2026 và Dân trí 05/12/2026 (chương trình 5 mẫu: Everest, Ranger, Territory, Transit, Mustang Mach-E); ford.com.vn 403, website Nha Trang Ford vẫn không ghi KM (tra 07/12). Kèm bốc thăm quà Giáng sinh hơn 2,6 tỷ đ, quay 12/12/2026, xe phải nhận trước 31/12/2026 — khớp poster showroom \"03.12 – 12.12.26\" trong video TVBH 05/12. Bảng giá tách màu Xanh 747 tr"
     },
     {
       "model": "Tucson",
@@ -63,16 +63,16 @@
       "phien_ban": "Titanium 1.5L AT",
       "cho": 5,
       "niem_yet": 819,
-      "giam_truc_tiep": 0,
+      "giam_truc_tiep": 82,
       "ho_tro_truoc_ba": 0,
-      "km": "Chưa thấy KM tháng 12 (KM hãng T11 giảm 58 tr + logo phát sáng đã hết)",
-      "qua": "",
-      "qua_tien": 0,
-      "han": "chưa rõ",
-      "nguon_loai": "B",
-      "nguon": "https://nhatrangford.com.vn/bang-gia-xe-va-khuyen-mai",
+      "km": "KM hãng tháng 12/2026 (báo đưa tin): Titanium \"được giảm 82 triệu đồng\" + \"quà tặng nâng cấp logo phát sáng\"; áp dụng \"từ ngày 1/12 đến hết ngày 31/12/2026\"",
+      "qua": "Nâng cấp logo phát sáng (không ghi giá trị)",
+      "qua_tien": null,
+      "han": "31/12/2026",
+      "nguon_loai": "A",
+      "nguon": "https://soha.vn/tin-vui-cho-tat-ca-nguoi-dan-mua-xe-ford-1982612071052403.htm",
       "ngay": "2026-12-07",
-      "ghi_chu": "Như bản Trend: chưa thấy KM tháng 12 trên web, poster showroom \"rinh quà\" 03.12–12.12.26 chưa rõ giá trị. Bảng giá tách màu Xanh 827 tr"
+      "ghi_chu": "Báo Soha 07/12/2026: Titanium 82 tr, Titanium X 88 tr, Platinum 58 tr (hai bản sau ngoài 2 bản đang theo dõi). oto.com.vn ghi cả ba bản \"giảm giá 57-58 triệu đồng\" → hai nguồn khác nhau, chưa có nguồn A/B xác nhận (ford.com.vn 403, web Nha Trang Ford không ghi KM). Lưu ý 82 tr đúng bằng 10% giá niêm yết 819 tr, chưa rõ là giảm tiền mặt hay mức tương đương 100% trước bạ; lăn bánh tạm tính gần như nhau (822,3 so với 822,4). Bảng giá tách màu Xanh 827 tr"
     },
     {
       "model": "Tucson",
@@ -140,7 +140,7 @@
       "nguon_loai": "C",
       "nguon": "https://www.tiktok.com/@trungvinastnhatrang/video/7716021135183318293",
       "ngay": "2026-12-06",
-      "ghi_chu": "TVBH Quang Trung VinFast Nha Trang (VinFast Phan Trọng Tuệ, 769 đường 23/10), tài khoản chưa duyệt (đề xuất 07/12); không nêu điều kiện, hạn, phiên bản. TVBH Trí Thuận (02/12): \"Giảm ngay 9% tiền mặt vào giá niêm yết\", \"Giá lăn bánh : 5xx triệu\", 2 năm BH thân vỏ, voucher tiền mặt. Chưa có niêm yết hãng (vinfastauto.com 403, tra 07/12); báo CafeF 15/11/2026 ghi Eco 646 tr, Plus 699 tr (587 tr ≈ 646 tr × 91%, ước tính). Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\" cho khách chuyển đổi xe, đến 19/12/2026"
+      "ghi_chu": "TVBH Quang Trung VinFast Nha Trang (VinFast Phan Trọng Tuệ, 769 đường 23/10), tài khoản chưa duyệt (đề xuất 07/12); không nêu điều kiện, hạn, phiên bản. TVBH Trí Thuận (02/12): \"Giảm ngay 9% tiền mặt vào giá niêm yết\", \"Giá lăn bánh : 5xx triệu\", 2 năm BH thân vỏ, voucher tiền mặt. Niêm yết hãng vẫn chưa đọc được (vinfastauto.com 403, tra 07/12); báo Tinxe 02/10/2026 ghi Eco 646 tr, Plus 699 tr, giảm 9% là \"58,14 triệu đồng\" (Eco) và \"62,91 triệu đồng\" (Plus), còn \"gần 588 triệu đồng\" và \"hơn 636 triệu đồng\" → 587 tr của TVBH khớp mức 9% bản Eco, không phải chiết khấu riêng. Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\" cho khách chuyển đổi xe, đến 19/12/2026; thêm 2 năm BH vật chất (quy đổi 12 tr) đến 31/12/2026. Báo Soha 04/12/2026: VF 6 bản cũ tại đại lý còn \"khoảng 515,86 triệu đồng\" (Eco) và \"564,09 triệu đồng\" (Plus) khi cộng 9% + BH 12 tr + đại lý giảm thêm 60 tr — nguồn báo toàn quốc, chưa xác nhận tại Khánh Hòa. VF 6 bản mới (2027): Comfort 646 tr, Premium 715 tr, giao sau Tết 2027"
     },
     {
       "model": "Accent",
@@ -248,7 +248,7 @@
   "thay_doi": [
     {
       "ngay": "2026-12-07",
-      "noi_dung": "Toyota Nha Trang đăng KM tháng 12 (07/12, áp dụng 01/12–31/12/2026), thay nguồn báo: Yaris Cross xăng hỗ trợ đến tương đương 50 tr lệ phí trước bạ + lãi 0% 6 tháng đầu (báo ghi 50 tr tiền mặt); Vios chọn 1 trong 2: 100% trước bạ hoặc lãi 0% 6 tháng; Veloz Cross đồng thời 100% trước bạ + lãi 0% cố định 24 tháng + 1 năm BHVC. VF 6: giá chào TVBH mới (Quang Trung, 06/12) \"giảm 9% Giá chỉ từ 587 triệu\"."
+      "noi_dung": "Sáng: Toyota Nha Trang đăng KM tháng 12 (07/12, áp dụng 01/12–31/12/2026), thay nguồn báo: Yaris Cross xăng hỗ trợ đến tương đương 50 tr lệ phí trước bạ + lãi 0% 6 tháng đầu (báo ghi 50 tr tiền mặt); Vios chọn 1 trong 2: 100% trước bạ hoặc lãi 0% 6 tháng; Veloz Cross đồng thời 100% trước bạ + lãi 0% cố định 24 tháng + 1 năm BHVC. VF 6: giá chào TVBH mới (Quang Trung, 06/12) \"giảm 9% Giá chỉ từ 587 triệu\". Chạy lại chiều: Ford Territory có KM tháng 12 (báo Soha 07/12, Dân trí 05/12): Trend 100% lệ phí trước bạ, Titanium giảm 82 tr, Titanium X 88 tr, Platinum 58 tr + quà logo phát sáng, 01/12–31/12/2026, kèm bốc thăm 2,6 tỷ quay 12/12 (oto.com.vn ghi ba bản cao đều 57–58 tr); VF 6 chốt được mức 9% theo tiền (Eco 58,14 tr, Plus 62,91 tr trên niêm yết 646/699 tr) và báo Soha 04/12 nêu giá đại lý bản cũ còn 515,86 tr (Eco) / 564,09 tr (Plus) khi cộng thêm 60 tr của đại lý, chưa xác nhận tại Khánh Hòa. Lượt 3 (tối): đọc lại 8 nguồn A/B Khánh Hòa, không có KM mới, đổi hay hết hạn."
     },
     {
       "ngay": "2026-12-06",
@@ -422,7 +422,7 @@
       "loai": "A",
       "link": "ford.com.vn",
       "trang_thai": "khong_doc_duoc",
-      "ngay": "2026-11-16"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "VinFast (hãng)",
