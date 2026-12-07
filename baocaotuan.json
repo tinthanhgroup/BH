@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T16:37:04+07:00",
+ "updated_at": "2026-12-07T17:37:03+07:00",
  "nguon": "sheet",
  "branches": [
   {
@@ -1472,7 +1472,7 @@
      "han": "2026-12-15",
      "hanRaw": "",
      "trangThai": "Đang làm",
-     "capNhat": "Tuần 49: Đang xuất sổ kiểm tra",
+     "capNhat": "Tuần 49: Đang xuất sổ kiểm tra, PDV vẫn chưa kiểm tra xong BC đến 31,10,2026",
      "tuanCN": 49,
      "vuongMac": "",
      "deXuat": "",
@@ -2058,6 +2058,75 @@
        "nhan": "Dự báo & cần hỗ trợ",
        "cauHoi": "Tuần tới hay tháng này có đạt chỉ tiêu không, rủi ro lớn nhất, cần hỗ trợ gì?",
        "traLoi": "Tháng 11 đã kết thúc 30/11 và KHÔNG đạt cả 2 chỉ tiêu chính: báo bán DMS 13/42 (31%, chưa tới mốc 60% = 26 xe), ký mới ước 25/52"
+      }
+     ]
+    },
+    {
+     "nam": 2026,
+     "tuan": 49,
+     "ngay": "2026-12-05",
+     "boPhan": "VP",
+     "nguoiViet": "",
+     "items": [
+      {
+       "stt": 1,
+       "nhan": "Biến động nhân sự",
+       "cauHoi": "Tuyển mới, nghỉ việc, dấu hiệu nghỉ, vị trí đang thiếu và ảnh hưởng?",
+       "traLoi": "Tháng 11: ký HĐLĐ với 2 TVBH, 1 MKT mới, nghỉ việc 1 TVBH PR; đang thiếu 1 bảo vệ ca 24h và tuyển thay thế 1 tạp vụ không đảm bảo công việc"
+      },
+      {
+       "stt": 2,
+       "nhan": "Tuyển dụng",
+       "cauHoi": "Đang tuyển vị trí nào, có bao nhiêu ứng viên, khó ở đâu?",
+       "traLoi": "Đang tuyển dụng tạp vụ và bảo vệ, tháng 11 chưa có ứng viên do mức lương thiếu cạnh tranh và tin đăng tuyển kéo dài (2 tháng) lượng quan tâm thông tin tuyển dụng không còn, Vị trí bảo vệ đang tham khảo giá thuê ngoài"
+      },
+      {
+       "stt": 3,
+       "nhan": "Tinh thần – kỷ luật",
+       "cauHoi": "Có mâu thuẫn, vi phạm, bất thường về chấm công không?",
+       "traLoi": ""
+      },
+      {
+       "stt": 4,
+       "nhan": "Công nợ – dòng tiền",
+       "cauHoi": "Công nợ quá hạn (khách, bảo hiểm, HTV), khoản thu chi lớn sắp tới?",
+       "traLoi": "Tổng công  nợ bảo hiểm quá hạn đến 30/11/2026: 450,338,892đ (trong đó quá hạn trên 03 tháng là 60,148,765đ). Công nợ quá hạn KD: 34.100.000  gồm Sở XD KH 34.100.000đ . Công nợ KH DV cần theo dõi nhắc nợ:  Lê Văn Trung: 6,733,407đ (theo dõi tiến độ PT về thay thu hồi nợ)"
+      },
+      {
+       "stt": 5,
+       "nhan": "Chứng từ – hồ sơ",
+       "cauHoi": "Có chậm xuất HĐ, giải ngân, quyết toán với HTV không?",
+       "traLoi": "Không"
+      },
+      {
+       "stt": 6,
+       "nhan": "CSVC – an toàn",
+       "cauHoi": "Hư hỏng, PCCC, an ninh, chuẩn bị mùa mưa bão?",
+       "traLoi": ""
+      },
+      {
+       "stt": 7,
+       "nhan": "Tuân thủ",
+       "cauHoi": "Có đoàn kiểm tra, vấn đề thuế, môi trường, pháp lý phát sinh không?",
+       "traLoi": "không"
+      },
+      {
+       "stt": 8,
+       "nhan": "Chi phí",
+       "cauHoi": "Có chi phí vượt kế hoạch hoặc bất thường không?",
+       "traLoi": "Không"
+      },
+      {
+       "stt": 9,
+       "nhan": "Phối hợp",
+       "cauHoi": "Yêu cầu nào của các bộ phận còn tồn đọng, phối hợp vướng ở đâu?",
+       "traLoi": ""
+      },
+      {
+       "stt": 10,
+       "nhan": "Tuần tới & cần hỗ trợ",
+       "cauHoi": "Việc ưu tiên, rủi ro, cần hỗ trợ gì?",
+       "traLoi": ""
       }
      ]
     },
