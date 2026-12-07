@@ -1,5 +1,5 @@
 {
-  "updated_vn": "06/12/2026 09:30",
+  "updated_vn": "07/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -54,8 +54,8 @@
       "han": "chưa rõ",
       "nguon_loai": "B",
       "nguon": "https://nhatrangford.com.vn/bang-gia-xe-va-khuyen-mai",
-      "ngay": "2026-12-06",
-      "ghi_chu": "Website Nha Trang Ford không ghi KM (tra 06/12); tìm báo chưa thấy KM Ford tháng 12/2026. Video TVBH 05/12 tại showroom có poster \"100% khách hàng rinh quà chất, duy nhất từ 03.12 – 12.12.26\" (không ghi giá trị quà), chưa có nguồn A/B. Bảng giá tách màu Xanh 747 tr"
+      "ngay": "2026-12-07",
+      "ghi_chu": "Website Nha Trang Ford không ghi KM (tra 07/12); tìm báo chưa thấy KM Ford tháng 12/2026. Video TVBH 05/12 tại showroom có poster \"100% khách hàng rinh quà chất, duy nhất từ 03.12 – 12.12.26\" (không ghi giá trị quà), chưa có nguồn A/B. Bảng giá tách màu Xanh 747 tr"
     },
     {
       "model": "Tucson",
@@ -71,7 +71,7 @@
       "han": "chưa rõ",
       "nguon_loai": "B",
       "nguon": "https://nhatrangford.com.vn/bang-gia-xe-va-khuyen-mai",
-      "ngay": "2026-12-06",
+      "ngay": "2026-12-07",
       "ghi_chu": "Như bản Trend: chưa thấy KM tháng 12 trên web, poster showroom \"rinh quà\" 03.12–12.12.26 chưa rõ giá trị. Bảng giá tách màu Xanh 827 tr"
     },
     {
@@ -114,33 +114,33 @@
       "phien_ban": "Bản xăng",
       "cho": 5,
       "niem_yet": 650,
-      "giam_truc_tiep": 50,
-      "ho_tro_truoc_ba": 0,
-      "km": "KM hãng tháng 12 (báo đưa tin): \"Yaris Cross được hỗ trợ tiền mặt 50 triệu đồng cho bản máy xăng (650 triệu đồng)\"",
+      "giam_truc_tiep": 0,
+      "ho_tro_truoc_ba": 50,
+      "km": "KM Toyota Nha Trang tháng 12: bản xăng \"Hỗ trợ lên đến tương đương 50 triệu lệ phí trước bạ\" + lãi suất 0% 6 tháng đầu, 7,99% cố định 18 tháng tiếp theo",
       "qua": "",
       "qua_tien": 0,
-      "han": "tháng 12/2026",
-      "nguon_loai": "A",
-      "nguon": "https://tienphong.vn/loat-xe-nhat-dua-giam-gia-trong-thang-cuoi-nam-2026-post1899534.tpo",
-      "ngay": "2026-12-02",
-      "ghi_chu": "Báo Tiền Phong 02/12/2026 (CafeF đăng lại 03/12), chỉ ghi \"trong tháng 12\", không ghi ngày kết thúc. Bản HEV (từ 733 tr) hỗ trợ toàn bộ phí trước bạ, khoảng 74 tr. Toyota Nha Trang chưa đăng bài KM tháng 12 (tra 06/12). Giá chào bonbanh Toyota Nha Trang 600, 602, 606, 608 tr (không hiện ngày đăng)"
+      "han": "31/12/2026",
+      "nguon_loai": "B",
+      "nguon": "https://www.toyotanhatrang.com.vn/news/0-lai-suat-co-dinh-2-nam-an-tam-tai-chinh-tu-tin-don-xe",
+      "ngay": "2026-12-07",
+      "ghi_chu": "Bài Toyota Nha Trang đăng 07/12/2026, áp dụng 01/12–31/12/2026, hỗ trợ trước bạ \"không vượt quá mức hỗ trợ tối đa theo từng dòng xe/ phiên bản\". Báo Tiền Phong 02/12 ghi \"hỗ trợ tiền mặt 50 triệu đồng\"; đại lý ghi là hỗ trợ trước bạ, lăn bánh như nhau. Bản Hybrid: đến 100% lệ phí trước bạ + lãi suất như bản xăng. Giá chào bonbanh Toyota Nha Trang 600, 602, 606, 608 tr (không hiện ngày đăng)"
     },
     {
       "model": "Creta",
       "doi_thu": "VinFast VF 6",
-      "phien_ban": "không nêu phiên bản",
+      "phien_ban": "giá từ (không nêu phiên bản)",
       "cho": 5,
       "niem_yet": null,
       "giam_truc_tiep": 0,
       "ho_tro_truoc_ba": 0,
-      "km": "Giá chào TVBH tháng 12: \"Giảm ngay 9% tiền mặt vào giá niêm yết\", \"Giá lăn bánh : 5xx triệu\"",
-      "qua": "2 năm bảo hiểm thân vỏ; voucher tiền mặt (không ghi số tiền)",
-      "qua_tien": null,
+      "km": "Giá chào TVBH tháng 12: \"VF6 ưu đãi giảm 9% Giá chỉ từ 587 triệu\"",
+      "qua": "",
+      "qua_tien": 0,
       "han": "chưa rõ",
       "nguon_loai": "C",
-      "nguon": "https://www.tiktok.com/@trithuanvinfast79/video/7714584873565965586",
-      "ngay": "2026-12-02",
-      "ghi_chu": "TVBH Trí Thuận VinFast Nha Trang (VinFast Phan Trọng Tuệ, 769 đường 23/10), tài khoản chưa duyệt (đề xuất 03/12); không nêu điều kiện, không nêu hạn. Chưa có niêm yết hãng (vinfastauto.com 403, tra 05/12) nên giảm 9% chưa quy ra tiền; báo VTC News/CafeF 15/11/2026 ghi giá tham khảo Eco 646 tr, Plus 699 tr (chưa đối chiếu hãng). Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\" cho khách chuyển đổi xe, đến 19/12/2026 (CafeF 19/09)"
+      "nguon": "https://www.tiktok.com/@trungvinastnhatrang/video/7716021135183318293",
+      "ngay": "2026-12-06",
+      "ghi_chu": "TVBH Quang Trung VinFast Nha Trang (VinFast Phan Trọng Tuệ, 769 đường 23/10), tài khoản chưa duyệt (đề xuất 07/12); không nêu điều kiện, hạn, phiên bản. TVBH Trí Thuận (02/12): \"Giảm ngay 9% tiền mặt vào giá niêm yết\", \"Giá lăn bánh : 5xx triệu\", 2 năm BH thân vỏ, voucher tiền mặt. Chưa có niêm yết hãng (vinfastauto.com 403, tra 07/12); báo CafeF 15/11/2026 ghi Eco 646 tr, Plus 699 tr (587 tr ≈ 646 tr × 91%, ước tính). Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\" cho khách chuyển đổi xe, đến 19/12/2026"
     },
     {
       "model": "Accent",
@@ -167,14 +167,14 @@
       "niem_yet": 458,
       "giam_truc_tiep": 0,
       "ho_tro_truoc_ba": "100%",
-      "km": "KM hãng tháng 12 (báo đưa tin): \"Chính sách tương tự [100% lệ phí trước bạ như Veloz Cross] áp dụng cho dòng sedan Vios (giá 458-545 triệu đồng), tương đương giảm khoảng 46-54,5 triệu đồng\"",
+      "km": "KM Toyota Nha Trang tháng 12, chọn 1 trong 2 gói: gói 2 \"hỗ trợ tương đương 100% lệ phí trước bạ\"; gói 1 lãi suất 0% 6 tháng đầu, 7,99%/năm cố định 18 tháng tiếp theo",
       "qua": "",
       "qua_tien": 0,
-      "han": "tháng 12/2026",
-      "nguon_loai": "A",
-      "nguon": "https://tienphong.vn/loat-xe-nhat-dua-giam-gia-trong-thang-cuoi-nam-2026-post1899534.tpo",
-      "ngay": "2026-12-02",
-      "ghi_chu": "Báo Tiền Phong 02/12/2026, chỉ ghi \"trong tháng 12\". Báo ghi \"chính sách tương tự\" Veloz Cross (100% trước bạ kèm quà); mức 46 tr ứng với 10% giá 458 tr. Chưa rõ quà có áp dụng cho Vios. Toyota Nha Trang chưa đăng bài KM tháng 12 (tra 06/12)"
+      "han": "31/12/2026",
+      "nguon_loai": "B",
+      "nguon": "https://www.toyotanhatrang.com.vn/news/0-lai-suat-co-dinh-2-nam-an-tam-tai-chinh-tu-tin-don-xe",
+      "ngay": "2026-12-07",
+      "ghi_chu": "Bài Toyota Nha Trang đăng 07/12/2026, áp dụng 01/12–31/12/2026. Lăn bánh tính theo gói trước bạ; chọn gói lãi suất thì không có hỗ trợ trước bạ. Báo Tiền Phong 02/12 ghi \"chính sách tương tự\" Veloz Cross, không nêu chọn 1 trong 2"
     },
     {
       "model": "Accent",
@@ -235,17 +235,21 @@
       "niem_yet": 638,
       "giam_truc_tiep": 0,
       "ho_tro_truoc_ba": "100%",
-      "km": "KM hãng tháng 12 (báo đưa tin): Veloz Cross và Avanza Premio \"được hưởng mức hỗ trợ 100% lệ phí trước bạ kèm quà tặng\"; \"Mức giảm tối đa 73-75 triệu đồng cho Veloz Cross (giá 638-660 triệu đồng)\"",
-      "qua": "Quà tặng (không ghi giá trị)",
+      "km": "KM Toyota Nha Trang tháng 12, áp dụng đồng thời: \"hỗ trợ tương đương 100% lệ phí trước bạ\" + lãi suất 0%/năm cố định 24 tháng + tặng 1 năm bảo hiểm vật chất xe",
+      "qua": "1 năm bảo hiểm vật chất xe (không ghi giá trị)",
       "qua_tien": null,
-      "han": "tháng 12/2026",
-      "nguon_loai": "A",
-      "nguon": "https://tienphong.vn/loat-xe-nhat-dua-giam-gia-trong-thang-cuoi-nam-2026-post1899534.tpo",
-      "ngay": "2026-12-02",
-      "ghi_chu": "Báo Tiền Phong 02/12/2026, chỉ ghi \"trong tháng 12\", không nêu quà gồm gì. Trang Toyota Nha Trang chỉ ghi \"Giá từ 638 triệu\", chưa có bài KM tháng 12 (tra 06/12). TVBH Sang Toyota 01/12 nêu lãi suất 0% cố định 2 năm, trả trước 130 tr"
+      "han": "31/12/2026",
+      "nguon_loai": "B",
+      "nguon": "https://www.toyotanhatrang.com.vn/news/0-lai-suat-co-dinh-2-nam-an-tam-tai-chinh-tu-tin-don-xe",
+      "ngay": "2026-12-07",
+      "ghi_chu": "Bài Toyota Nha Trang đăng 07/12/2026, áp dụng 01/12–31/12/2026; thêm bài riêng Veloz Cross cùng ngày (lãi 0% 24 tháng). Báo Tiền Phong 02/12 ghi \"Mức giảm tối đa 73-75 triệu đồng\". TVBH Sang Toyota 01/12 nêu trả trước 130 tr"
     }
   ],
   "thay_doi": [
+    {
+      "ngay": "2026-12-07",
+      "noi_dung": "Toyota Nha Trang đăng KM tháng 12 (07/12, áp dụng 01/12–31/12/2026), thay nguồn báo: Yaris Cross xăng hỗ trợ đến tương đương 50 tr lệ phí trước bạ + lãi 0% 6 tháng đầu (báo ghi 50 tr tiền mặt); Vios chọn 1 trong 2: 100% trước bạ hoặc lãi 0% 6 tháng; Veloz Cross đồng thời 100% trước bạ + lãi 0% cố định 24 tháng + 1 năm BHVC. VF 6: giá chào TVBH mới (Quang Trung, 06/12) \"giảm 9% Giá chỉ từ 587 triệu\"."
+    },
     {
       "ngay": "2026-12-06",
       "noi_dung": "KM hãng tháng 12 mới (báo Tiền Phong, CafeF đưa tin 02/12): Toyota Yaris Cross xăng hỗ trợ tiền mặt 50 tr (HEV 100% trước bạ ~74 tr); Vios 100% trước bạ (~46–54,5 tr); Veloz Cross 100% trước bạ + quà (giảm tối đa 73–75 tr); Honda City 100% lệ phí trước bạ (54–57 tr) + lãi 0% 12 tháng khi vay VPBank (quy đổi L 98 tr, RS 104 tr). Mazda CX-5 bổ sung giá từ 699 tr. Ford Territory: TVBH quay poster showroom \"rinh quà\" 03.12–12.12, chưa rõ giá trị."
@@ -361,10 +365,6 @@
     {
       "ngay": "2026-11-03",
       "noi_dung": "KM tháng 11 mới (đăng 02/11): Mazda Nha Trang CX-5 và Mazda2 Sedan 100% lệ phí trước bạ (Mazda2 giá từ 394 tr); Toyota Nha Trang chung các dòng xe hỗ trợ đến 100% trước bạ, lãi suất từ 0%/năm 2 năm, tặng 1 năm BH vật chất (01–30/11), chưa rõ mức cho Yaris Cross, Vios. Mitsubishi, Kia, Ford, Honda chưa có KM tháng 11."
-    },
-    {
-      "ngay": "2026-11-02",
-      "noi_dung": "Không có KM mới, đổi hay hết hạn. Chưa có chương trình tháng 11."
     }
   ],
   "nguon": [
@@ -373,49 +373,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-06"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-06"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-06"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-06"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-06"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-06"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-06"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -429,14 +429,14 @@
       "loai": "A",
       "link": "vinfastauto.com",
       "trang_thai": "khong_doc_duoc",
-      "ngay": "2026-12-06"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "bonbanh.com Khánh Hòa (tin rao đại lý)",
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-06"
+      "ngay": "2026-12-07"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
@@ -447,6 +447,30 @@
     }
   ],
   "tvbh": [
+    {
+      "ten": "DIỆU LINH _ Nha Trang Ford (@linhfordnhatrang.2000)",
+      "xe": "Ford – Territory",
+      "gia": "không nêu số",
+      "noi_dung": "Territory màu bạc \"phù hợp với chủ sở hữu mệnh kim và thủy\"",
+      "ngay": "2026-12-06",
+      "link": "https://www.tiktok.com/@linhfordnhatrang.2000/video/7716224576950209793"
+    },
+    {
+      "ten": "TRUNG HIẾU TOYOTA (@hieu.toyota.079.2468.679)",
+      "xe": "Toyota – Veloz Cross",
+      "gia": "không nêu số",
+      "noi_dung": "Bàn giao Veloz Cross cho khách Cam Lâm tại Toyota Nha Trang; tài khoản chưa duyệt",
+      "ngay": "2026-12-06",
+      "link": "https://www.tiktok.com/@hieu.toyota.079.2468.679/video/7716035443640306965"
+    },
+    {
+      "ten": "Quang Trung VinFast Nha Trang (@trungvinastnhatrang)",
+      "xe": "VinFast – VF 6",
+      "gia": "VF6 ưu đãi giảm 9% Giá chỉ từ 587 triệu",
+      "noi_dung": "VF6 giảm 9%, giá từ 587 tr; VinFast Phan Trọng Tuệ, 769 đường 23/10 Nha Trang; tài khoản chưa duyệt",
+      "ngay": "2026-12-06",
+      "link": "https://www.tiktok.com/@trungvinastnhatrang/video/7716021135183318293"
+    },
     {
       "ten": "Ford Nha Trang - Khánh Chi (@dailyford.nhatrang)",
       "xe": "Ford – Territory Titanium X",
@@ -486,6 +510,14 @@
       "noi_dung": "Bàn giao VF6 Plus về Diên Khánh, lễ giao xe tại VinFast Nam Thái Khánh Hòa",
       "ngay": "2026-12-05",
       "link": "https://www.tiktok.com/@trongbanvinfastnhatrang/video/7715617445519707398"
+    },
+    {
+      "ten": "DIỆU LINH _ Nha Trang Ford (@linhfordnhatrang.2000)",
+      "xe": "Ford – Territory Platinum",
+      "gia": "TERRITORY PLATINUM …60.000.000vnd (chữ số đầu bị che)",
+      "noi_dung": "\"TERRITORY PLATINUM - Phiên bản cao cấp mà đang được săn đón\"; ảnh bìa ghi giá, chữ số đầu không đọc được",
+      "ngay": "2026-12-04",
+      "link": "https://www.tiktok.com/@linhfordnhatrang.2000/video/7715264669916663048"
     },
     {
       "ten": "Quốc Anh Ford (@quocanhfordnhatrang)",
