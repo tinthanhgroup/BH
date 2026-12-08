@@ -55,7 +55,7 @@ Bảng tạm thời cho **1 đợt đặt hàng cụ thể** — chỉ liệt k�
 
 ## "Tồn >60 ngày" — nút lọc mốc ngày tồn (thêm 09/10/2026)
 
-Trong view `old60` (tile "Tồn >60 ngày"), hàng nút **Trên 60 / 90 / 150 ngày** (kèm số xe) lọc danh sách theo biến `oldMinDays` (`setOldMinDays(n)`), tiêu đề đổi theo mốc đang chọn. Màu cột "Số ngày tồn": > 90 vàng, > 150 đỏ (trước là > 120; áp dụng chung cho view Chi tiết tồn kho `inventory`). Đây là danh sách các chi nhánh theo dõi theo Quy định xử lý kho tồn lâu (file Word, xem project `36. Dat hang`).
+Trong view `old60` (tile "Tồn >60 ngày"), hàng nút **Trên 60 / 90 / 150 ngày** (kèm số xe) lọc danh sách theo biến `oldMinDays` (`setOldMinDays(n)`), tiêu đề đổi theo mốc đang chọn. Màu cột "Số ngày tồn": > 90 vàng, > 150 đỏ (trước là > 120; áp dụng chung cho view Chi tiết tồn kho `inventory`). Đây là danh sách các chi nhánh theo dõi theo Quy định xử lý kho tồn lâu (QĐ 03.26, tóm tắt `G:/My Drive/1. Project A/0. Quy dinh/xu-ly-kho-ton-lau.md`).
 
 Nút thứ tư **"Từ 2 xe cùng phiên bản"** (`toggleOldDup()`, biến `oldDupOnly`, bật/tắt, kết hợp được với mốc 60/90/150): chỉ giữ các xe thuộc nhóm **kho + Model + Phiên bản** có **từ 2 xe trở lên** trong danh sách đang lọc (đổi từ "trên 2 xe" sang "từ 2 xe" 09/10/2026 theo người dùng — Quy định v8 Điều 3 cũng đã đổi thành "từ 02 xe trở lên"). **Đếm theo từng kho (`r.kho`): NT, PR, ĐL, BL, PY là 5 điểm bán khác nhau** — không gộp PR vào NT, BL vào ĐL. Creta CKD và CBU là 2 phiên bản khác nhau (sau `_crNorm`). Khi bật, danh sách xếp theo Model → kho + phiên bản → số ngày tồn giảm dần. 09/10/2026 có 6 xe: Venue 1.0 T-GDi ĐB ở PY (2), Elantra 1.6 AT Đen ở NT (2), Creta 1.5 Tiêu chuẩn ở ĐL (2).
 
