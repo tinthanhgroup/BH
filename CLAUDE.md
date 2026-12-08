@@ -20,7 +20,7 @@ Hệ thống báo cáo nội bộ **Hyundai Tín Thanh** (chi nhánh Nha Trang/�
 | Tab/sub-tab, lazy-load, style dùng chung giữa các trang, phân quyền | `docs/giao-dien-va-phan-quyen.md` |
 | Sửa / thêm script `.gs`, trigger | `docs/apps-script.md` |
 | Cập nhật tay: chỉ tiêu, KCK dự phòng, chính sách HTV, quy định nội bộ, nhà cung cấp | `docs/cap-nhat-thu-cong.md` |
-| Đặt hàng xe với HTV | `docs/quy-tac-dat-hang.md` |
+| Đặt hàng xe với HTV (quy tắc, đề xuất chi nhánh, công văn) | project Drive `G:\My Drive\1. Project A\36. Dat hang` (README = quy tắc) |
 
 Chỉ mở file `docs/` của phần đang sửa, không đọc hết.
 
