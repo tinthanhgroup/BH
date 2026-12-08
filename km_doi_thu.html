@@ -72,7 +72,7 @@
 
   <div class="panel">
     <h3><span class="chart-num">1</span> So sánh giá lăn bánh theo model</h3>
-    <p class="desc">Thanh xanh: Hyundai từng phiên bản. Tucson, Creta: giá bán thực tế bình quân của Tín Thanh cho khách Nha Trang (ký hợp đồng 30 ngày gần nhất). Accent, Stargazer: tạm tính theo mức ưu đãi tối đa ở lợi nhuận 0% (Accent) và 1,5% (Stargazer), đã gồm hỗ trợ HTV tháng 12; ưu đãi gồm tiền giảm và quà, tính như giảm giá. Thanh xám: đối thủ tại Khánh Hòa theo KM công bố. Trong ngoặc: lăn bánh khi không có KM. Đơn vị: triệu đồng, tạm tính (cách tính ở mục 6).</p>
+    <p class="desc">Thanh xanh: Hyundai từng phiên bản. Creta: giá bán thực tế bình quân của Tín Thanh cho khách Nha Trang (ký hợp đồng 30 ngày gần nhất). Accent, Tucson, Stargazer: tạm tính theo mức ưu đãi tối đa ở lợi nhuận 0% (Accent), 1% (Tucson), 1,5% (Stargazer), đã gồm hỗ trợ HTV tháng 12; ưu đãi gồm tiền giảm và quà, tính như giảm giá. Thanh xám: đối thủ tại Khánh Hòa theo KM công bố. Trong ngoặc: lăn bánh khi không có KM. Đơn vị: triệu đồng, tạm tính (cách tính ở mục 6).</p>
     <div class="bd-grid" id="bieuDo"></div>
   </div>
 
@@ -202,11 +202,12 @@ function hyRow(h, cuoi){
     + '</tr>';
 }
 
-// Hyundai tạm tính theo LN mục tiêu (anh Khanh chốt 08/12/2026): Accent LN 0%, Stargazer LN 1,5%, đã gồm hỗ trợ HTV T12 (CV 165).
+// Hyundai tạm tính theo LN mục tiêu (anh Khanh chốt 08/12/2026): Accent LN 0%, Stargazer LN 1,5%, Tucson LN 1%, đã gồm hỗ trợ HTV T12 (CV 165).
 // Ưu đãi tối đa (gồm tiền giảm và quà, làm tròn xuống) = (niêm yết − giá buôn CV 38 + hỗ trợ HTV − LN% × niêm yết) / (1 − LN%).
 // Hai model này dùng số dưới thay cho giá bán thực tế 30 ngày. Đổi chương trình tháng thì sửa ở đây (cách tính: docs/module-kmdoithu.md).
 const HY_TAM_TINH = {
   Accent:    {ln: '0%', pb: [['1.5 MT', 439, 60], ['1.5 AT', 489, 63], ['1.5 AT ĐẶC BIỆT', 529, 65], ['1.5 AT CAO CẤP', 569, 67]]},
+  Tucson:    {ln: '1%', pb: [['2.0 XĂNG TIÊU CHUẨN 2024', 769, 74], ['2.0 XĂNG ĐẶC BIỆT 2024', 859, 86], ['1.6 TURBO 2024', 979, 82], ['N LINE', 989, 83]]},
   Stargazer: {ln: '1,5%', pb: [['TIÊU CHUẨN', 489, 36], ['ĐẶC BIỆT FL 2026', 569, 49], ['CAO CẤP FL 2026', 615, 40]]}
 };
 // Lăn bánh khi không có KM: niêm yết + trước bạ đủ + phí cố định
