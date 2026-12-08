@@ -3073,7 +3073,7 @@ function renderMonthlyByModel(){
     s+='<text x="'+((x+bw/2).toFixed(1))+'" y="'+(H-6)+'" text-anchor="middle" fill="#6b7a9e" font-size="9">'+ml+'</text>';
     if(yr!==prevYear){s+='<text x="'+((x+bw/2).toFixed(1))+'" y="'+(H-18)+'" text-anchor="middle" fill="#1e8449" font-size="8" font-weight="700">'+yr+'</text>';prevYear=yr;}
   });
-  el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('width',W);el.setAttribute('height',H);el.innerHTML=s;
+  el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('width',W>containerW?W:'100%');el.setAttribute('height',H);el.innerHTML=s; // vừa khung thì co theo khung, không hiện thanh cuộn
 }
 
 // Ô KPI "Lợi nhuận gộp" (cạnh Bảo Lộc, tab 2): chỉ nhóm có quyền 'ln' (Admin, GĐ/PGĐ, Bán hàng, KTT); bấm mở danh sách
@@ -3212,7 +3212,7 @@ function renderMonthly(data){
     s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" fill="#6b7a9e" font-size="9">${ml}</text>`;
     if(yr!==prevYear){s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-18}" text-anchor="middle" fill="#1e8449" font-size="8" font-weight="700">${yr}</text>`;prevYear=yr;}
   });
-  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W);el.setAttribute('height',H);
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('width',W>containerW?W:'100%');el.setAttribute('height',H); // vừa khung thì co theo khung
   el.innerHTML=s;
 }
 
@@ -3278,7 +3278,7 @@ function renderMonthlyWithFilter(){
     s+='<text x="'+((x+bw/2).toFixed(1))+'" y="'+(H-6)+'" text-anchor="middle" fill="#6b7a9e" font-size="9">'+ml+'</text>';
     if(yr!==prevYear){s+='<text x="'+((x+bw/2).toFixed(1))+'" y="'+(H-18)+'" text-anchor="middle" fill="#1e8449" font-size="8" font-weight="700">'+yr+'</text>';prevYear=yr;}
   });
-  el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('width',W);el.setAttribute('height',H);el.innerHTML=s;
+  el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('width',W>containerW?W:'100%');el.setAttribute('height',H);el.innerHTML=s; // vừa khung thì co theo khung, không hiện thanh cuộn
   renderModelLegend();
   renderLegend();
   // Update card title
