@@ -2805,7 +2805,7 @@ function prepareBH(raw,fileDate){
       palisadeMap[m][r.branch]=(palisadeMap[m][r.branch]||0)+1;
     }
   }
-  const months=Object.keys(mmap).sort();
+  const months=Object.keys(mmap).sort().slice(-12); // chỉ 12 tháng gần nhất, không phải cuộn ngang (anh Khanh 08/12/2026)
 
   const wmap={};
   for(const r of rows){
@@ -4963,7 +4963,7 @@ function buildBHFromExport(coc, hh, fileDate){
     if(!mmap[m]){mmap[m]={};BRANCHES_BH.forEach(b=>mmap[m][b]=0);}
     mmap[m][r.branch]=(mmap[m][r.branch]||0)+1;
   });
-  var months=Object.keys(mmap).sort();
+  var months=Object.keys(mmap).sort().slice(-12); // 12 tháng gần nhất
 
   const wmap={};
   rows.forEach(function(r){
