@@ -39,6 +39,24 @@
   .formula{font-size:12.5px;line-height:1.7;}
   .formula code{background:var(--card2);padding:2px 6px;border-radius:5px;font-size:12px;}
   .cuon{overflow-x:auto;}
+  /* Biểu đồ lăn bánh đầu trang (08/12/2026): mỗi model một khối, thanh xếp từ thấp đến cao; Hyundai xanh, đối thủ xám */
+  .bd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;}
+  @media(max-width:520px){.bd-grid{grid-template-columns:1fr;}}
+  .bd{border:1px solid var(--border);border-radius:10px;padding:12px 14px;min-width:0;}
+  .bd h4{margin:0 0 4px;font-size:14px;font-weight:600;}
+  .bd .kl{margin:0 0 8px;font-size:12.5px;color:var(--muted);}
+  .bd .kl b{color:var(--blue);font-weight:600;}
+  .bd-row{display:grid;grid-template-columns:minmax(120px,42%) 1fr auto;align-items:center;gap:8px;padding:3px 0;font-size:12.5px;}
+  .bd-row .ten{min-width:0;line-height:1.3;}
+  .bd-row .ten small{display:block;color:var(--muted);font-size:11px;font-weight:400;}
+  .bd-row .ray{height:12px;background:var(--card2);border-radius:3px;overflow:hidden;}
+  .bd-row .thanh{height:100%;background:#c3c9d4;border-radius:3px;}
+  .bd-row.hy .ten{color:var(--blue);font-weight:600;}
+  .bd-row.hy .thanh{background:var(--blue);}
+  .bd-row .gt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .bd-row.hy .gt{color:var(--blue);font-weight:600;}
+  .bd-row .gt small{color:var(--muted);font-weight:400;font-size:11px;}
+  .bd .trong{font-size:12px;color:var(--muted);font-style:italic;padding:3px 0;}
   @media(max-width:900px){.kpi-row.c4{grid-template-columns:repeat(2,1fr);}}
 </style>
 <link rel="stylesheet" href="giao-dien-1.css"><!-- Giao diện 1 – tinh tế (21/11/2026): nạp sau cùng để ghi đè -->
@@ -53,8 +71,14 @@
   <div class="kpi-row c4" id="kpiRow"></div>
 
   <div class="panel">
-    <h3><span class="chart-num">1</span> Giá lăn bánh tạm tính: Hyundai và đối thủ theo model</h3>
-    <p class="desc">Dòng nền xanh nhạt là Hyundai: giá bán thực tế của Tín Thanh cho khách Nha Trang (ký hợp đồng 90 ngày gần nhất) từng phiên bản. Dòng còn lại là KM công bố của đối thủ tại Khánh Hòa. Giá trị KM ước lượng chỉ cộng khoản chắc chắn (giảm trực tiếp, hỗ trợ trước bạ, quà có ghi số tiền); thu cũ đổi mới, lãi suất không cộng. Số màu xanh dương là mức lăn bánh thấp nhất của đối thủ trong nhóm. "Chưa rõ" là chưa có giá niêm yết hoặc số tiền KM đáng tin. Nguồn: A hãng · B đại lý · C tư vấn bán hàng.</p>
+    <h3><span class="chart-num">1</span> So sánh giá lăn bánh theo model</h3>
+    <p class="desc">Thanh xanh: Hyundai, giá bán thực tế bình quân của Tín Thanh cho khách Nha Trang (ký hợp đồng 30 ngày gần nhất), từng phiên bản. Thanh xám: đối thủ tại Khánh Hòa theo KM công bố. Trong ngoặc: lăn bánh khi không có KM. Đơn vị: triệu đồng, tạm tính (cách tính ở mục 6).</p>
+    <div class="bd-grid" id="bieuDo"></div>
+  </div>
+
+  <div class="panel">
+    <h3><span class="chart-num">2</span> Giá lăn bánh tạm tính: Hyundai và đối thủ theo model</h3>
+    <p class="desc">Dòng nền xanh nhạt là Hyundai: giá bán thực tế của Tín Thanh cho khách Nha Trang (ký hợp đồng 30 ngày gần nhất) từng phiên bản. Dòng còn lại là KM công bố của đối thủ tại Khánh Hòa. Giá trị KM ước lượng chỉ cộng khoản chắc chắn (giảm trực tiếp, hỗ trợ trước bạ, quà có ghi số tiền); thu cũ đổi mới, lãi suất không cộng. Số màu xanh dương là mức lăn bánh thấp nhất của đối thủ trong nhóm. "Chưa rõ" là chưa có giá niêm yết hoặc số tiền KM đáng tin. Nguồn: A hãng · B đại lý · C tư vấn bán hàng.</p>
     <div class="filter-btns" id="chips" style="margin-bottom:12px"></div>
     <div class="table-wrap cuon">
       <table class="km">
@@ -69,19 +93,19 @@
   </div>
 
   <div class="panel">
-    <h3><span class="chart-num">2</span> Thay đổi gần đây</h3>
+    <h3><span class="chart-num">3</span> Thay đổi gần đây</h3>
     <p class="desc">KM mới, KM đổi, KM hết hạn so với lần kiểm tra trước.</p>
     <ul class="log" id="log"></ul>
   </div>
 
   <details class="panel">
-    <summary><span class="chart-num">3</span> Giá chào của tư vấn bán hàng</summary>
+    <summary><span class="chart-num">4</span> Giá chào của tư vấn bán hàng</summary>
     <p class="desc">Giá sát thực tế hơn niêm yết, lấy từ video TikTok của tư vấn bán hàng đối thủ tại Khánh Hòa (nguồn C), đăng từ đầu tháng; ghi nguyên văn chú thích, ảnh bìa. Con số trong lời nói của video chưa đọc.</p>
     <div id="tvbh"></div>
   </details>
 
   <details class="panel">
-    <summary><span class="chart-num">4</span> Tình trạng nguồn (<span id="srcCount">0</span>)</summary>
+    <summary><span class="chart-num">5</span> Tình trạng nguồn (<span id="srcCount">0</span>)</summary>
     <p class="desc">Nguồn không đọc được thì không kết luận "không có KM".</p>
     <div class="table-wrap cuon">
       <table class="bang-nhe">
@@ -92,7 +116,7 @@
   </details>
 
   <details class="panel">
-    <summary><span class="chart-num">5</span> Cách tính giá lăn bánh</summary>
+    <summary><span class="chart-num">6</span> Cách tính giá lăn bánh</summary>
     <div class="formula" id="formula"></div>
   </details>
 
@@ -137,10 +161,10 @@ function giaTriKM(r){
   return (r.giam_truc_tiep || 0) + ht + (r.qua_tien || 0);
 }
 
-// Hyundai: giá bán thực tế từ data.json (khách nguồn NT, ký hợp đồng 90 ngày gần nhất), từng phiên bản.
+// Hyundai: giá bán thực tế từ data.json (khách nguồn NT, ký hợp đồng 30 ngày gần nhất; anh Khanh chốt 08/12/2026, trước là 90), từng phiên bản.
 // Niêm yết lấy từ km_doi_thu.json → hyundai_niem_yet {"Model|PHIÊN BẢN data.json": triệu}.
 let HY = null;
-const HY_NGAY = 90;
+const HY_NGAY = 30;
 function tinhHyundai(records){
   const lim = new Date(Date.now() - HY_NGAY * 864e5).toISOString().slice(0, 10);
   const g = {};
@@ -176,6 +200,49 @@ function hyRow(h, cuoi){
     + '<td class="num">' + (h.lb != null ? '<div class="lb">' + fmt(h.lb) + '</div>' : '<span class="na">chưa rõ</span>') + '</td>'
     + '<td class="small muted">Tín Thanh Nha Trang<div>' + h.n + ' xe ký ' + HY_NGAY + ' ngày</div></td>'
     + '</tr>';
+}
+
+// Lăn bánh khi không có KM: niêm yết + trước bạ đủ + phí cố định
+function lanBanhGoc(r){
+  if(r.niem_yet == null) return null;
+  const c = DATA.cong_thuc;
+  return r.niem_yet * (1 + c.truoc_ba_pct / 100) + (r.cho >= 7 ? c.phi_7_cho : c.phi_5_cho);
+}
+function so0(v){ return Math.round(v).toLocaleString('vi-VN'); }
+// Biểu đồ đầu trang: mỗi model một khối, Hyundai và đối thủ xếp theo lăn bánh tăng dần
+function renderBieuDo(){
+  const models = [...new Set(DATA.km.map(r => r.model))];
+  document.getElementById('bieuDo').innerHTML = models.map(m => {
+    const hs = (HY || []).filter(h => h.model.toLowerCase() === m.toLowerCase());
+    const dong = [];
+    const chuaRo = [];
+    hs.forEach(h => { if(h.lb == null) chuaRo.push('Hyundai ' + esc(h.pb)); else dong.push({hy: true, ten: esc(h.pb), phu: 'giảm ~' + so0(h.niem - h.tb + h.cp) + ' · ' + h.n + ' xe', v: h.lb}); });
+    DATA.km.filter(r => r.model === m).forEach(r => {
+      const lb = lanBanh(r), kt = giaTriKM(r), goc = lanBanhGoc(r);
+            if(lb == null){ chuaRo.push(esc(r.doi_thu)); return; }
+      dong.push({hy: false, ten: esc(r.doi_thu), pv: esc(r.phien_ban || ''), phu: kt ? 'KM ~' + so0(kt) : 'không KM', v: lb, goc: goc != null && goc - lb >= 0.5 ? goc : null});
+    });
+    dong.sort((a, b) => a.v - b.v);
+    const vals = dong.map(d => d.v);
+    const max = Math.max(...vals), base = Math.min(...vals) * 0.8;
+    const rows = dong.map(d => '<div class="bd-row' + (d.hy ? ' hy' : '') + '" title="' + (d.hy ? 'Hyundai ' : '') + d.ten + '">'
+      + '<span class="ten">' + (d.hy ? 'Hyundai ' : '') + d.ten + '<small>' + (d.pv ? d.pv + ' · ' : '') + d.phu + '</small></span>'
+      + '<div class="ray"><div class="thanh" style="width:' + Math.max(4, (d.v - base) / (max - base) * 100) + '%"></div></div>'
+      + '<span class="gt">' + so0(d.v) + (d.goc ? ' <small>(' + so0(d.goc) + ')</small>' : '') + '</span></div>').join('');
+    // Kết luận: Hyundai thấp nhất so với đối thủ thấp nhất
+    const hyV = dong.filter(d => d.hy), dtV = dong.filter(d => !d.hy);
+    let kl;
+    if(!HY) kl = 'Đang tải giá Hyundai…';
+    else if(!hyV.length) kl = 'Chưa có xe Hyundai ' + esc(m) + ' ký cho khách Nha Trang trong ' + HY_NGAY + ' ngày gần nhất.';
+    else if(!dtV.length) kl = 'Hyundai từ <b>' + so0(hyV[0].v) + '</b>; chưa có giá đối thủ.';
+    else {
+      const a = hyV[0], b = dtV[0], ch = a.v - b.v;
+      kl = 'Hyundai từ <b>' + so0(a.v) + '</b>, ' + (Math.abs(ch) < 1 ? 'ngang' : (ch < 0 ? 'thấp hơn ' : 'cao hơn ') + so0(Math.abs(ch)) + ' tr so với')
+        + ' đối thủ thấp nhất (' + b.ten + ' ' + so0(b.v) + ').';
+    }
+    return '<div class="bd"><h4>' + esc(m) + '</h4><p class="kl">' + kl + '</p>' + rows
+      + (chuaRo.length ? '<div class="trong">Chưa rõ giá: ' + chuaRo.join(', ') + '</div>' : '') + '</div>';
+  }).join('');
 }
 
 function renderKpi(){
@@ -271,7 +338,7 @@ function renderFormula(){
 
 function render(){
   document.getElementById('updatedText').textContent = 'Cập nhật lúc ' + DATA.updated_vn + ' · Khánh Hòa · 4 model chủ lực Hyundai';
-  renderKpi(); renderChips(); renderTable(); renderLog(); renderTvbh(); renderSrc(); renderFormula();
+  renderKpi(); renderBieuDo(); renderChips(); renderTable(); renderLog(); renderTvbh(); renderSrc(); renderFormula();
 }
 
 fetch('km_doi_thu.json', {cache:'no-store'})
@@ -280,7 +347,7 @@ fetch('km_doi_thu.json', {cache:'no-store'})
     DATA = d; render();
     // Dòng Hyundai: tải data.json sau, lỗi thì bảng vẫn hiện đối thủ
     return fetch('data.json', {cache:'no-store'}).then(r => r.ok ? r.json() : null)
-      .then(x => { if(x && x.records){ HY = tinhHyundai(x.records); renderTable(); } })
+      .then(x => { if(x && x.records){ HY = tinhHyundai(x.records); renderBieuDo(); renderTable(); } })
       .catch(() => {});
   })
   .catch(e => { document.getElementById('updatedText').textContent = 'Không tải được dữ liệu: ' + e; });
