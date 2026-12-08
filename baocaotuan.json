@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-07T17:37:03+07:00",
+ "updated_at": "2026-12-08T09:37:03+07:00",
  "nguon": "sheet",
  "branches": [
   {
    "chiNhanh": "Nha Trang",
    "file": "Bao cao tuan Nha Trang",
    "ngayBaoCao": "2026-12-05",
-   "ngayDuLieu": "2026-12-07",
+   "ngayDuLieu": "2026-12-08",
    "canhBao": [],
    "viec": [
     {
@@ -3165,7 +3165,7 @@
    "chiNhanh": "Phú Yên",
    "file": "Bao cao tuan Phu Yen",
    "ngayBaoCao": "2026-12-05",
-   "ngayDuLieu": "2026-12-07",
+   "ngayDuLieu": "2026-12-08",
    "canhBao": [],
    "viec": [
     {
@@ -3460,9 +3460,9 @@
      "han": "2026-12-31",
      "hanRaw": "",
      "trangThai": "Kế hoạch",
-     "capNhat": "",
+     "capNhat": "- Kí mới 2 xe. báo bán lẻ 01 xe",
      "tuanCN": 49,
-     "vuongMac": "",
+     "vuongMac": "thị trường chậm đều,",
      "deXuat": "",
      "keHoach": "",
      "ngayHT": "",
@@ -7067,7 +7067,7 @@
    "chiNhanh": "Đà Lạt",
    "file": "Bao cao tuan - Da Lat",
    "ngayBaoCao": "2026-12-05",
-   "ngayDuLieu": "2026-12-07",
+   "ngayDuLieu": "2026-12-08",
    "canhBao": [],
    "viec": [
     {
