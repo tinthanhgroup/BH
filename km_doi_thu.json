@@ -1,5 +1,5 @@
 {
-  "updated_vn": "08/12/2026 09:30",
+  "updated_vn": "09/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -140,7 +140,7 @@
       "nguon_loai": "C",
       "nguon": "https://www.tiktok.com/@trungvinastnhatrang/video/7716375210173189396",
       "ngay": "2026-12-07",
-      "ghi_chu": "TVBH Quang Trung VinFast Nha Trang (VinFast Phan Trọng Tuệ, 769 đường 23/10), tài khoản chưa duyệt (đề xuất 07/12); video 07/12 nêu rõ bản Eco, không nêu điều kiện, hạn. TVBH Trí Thuận (02/12): \"Giảm ngay 9% tiền mặt vào giá niêm yết\", \"Giá lăn bánh : 5xx triệu\", 2 năm BH thân vỏ, voucher tiền mặt. Niêm yết hãng vẫn chưa đọc được (vinfastauto.com 403, tra 07/12); báo Tinxe 02/10/2026 ghi Eco 646 tr, Plus 699 tr, giảm 9% là \"58,14 triệu đồng\" (Eco) và \"62,91 triệu đồng\" (Plus), còn \"gần 588 triệu đồng\" và \"hơn 636 triệu đồng\" → 587 tr của TVBH khớp mức 9% bản Eco, không phải chiết khấu riêng. Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\" cho khách chuyển đổi xe, đến 19/12/2026; thêm 2 năm BH vật chất (quy đổi 12 tr) đến 31/12/2026. Báo Soha 04/12/2026: VF 6 bản cũ tại đại lý còn \"khoảng 515,86 triệu đồng\" (Eco) và \"564,09 triệu đồng\" (Plus) khi cộng 9% + BH 12 tr + đại lý giảm thêm 60 tr — nguồn báo toàn quốc, chưa xác nhận tại Khánh Hòa. VF 6 bản mới (2027): Comfort 646 tr, Premium 715 tr, giao sau Tết 2027"
+      "ghi_chu": "TVBH Quang Trung VinFast Nha Trang (VinFast Phan Trọng Tuệ, 769 đường 23/10), tài khoản chưa duyệt (đề xuất 07/12); video 07/12 nêu rõ bản Eco, không nêu điều kiện, hạn. TVBH Trí Thuận (02/12): \"Giảm ngay 9% tiền mặt vào giá niêm yết\", \"Giá lăn bánh : 5xx triệu\", 2 năm BH thân vỏ, voucher tiền mặt. Niêm yết hãng vẫn chưa đọc được (vinfastauto.com 403, tra 07/12); báo Tinxe 02/10/2026 ghi Eco 646 tr, Plus 699 tr, giảm 9% là \"58,14 triệu đồng\" (Eco) và \"62,91 triệu đồng\" (Plus), còn \"gần 588 triệu đồng\" và \"hơn 636 triệu đồng\" → 587 tr của TVBH khớp mức 9% bản Eco, không phải chiết khấu riêng. Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\" cho khách chuyển đổi xe, đến 19/12/2026; thêm 2 năm BH vật chất (quy đổi 12 tr) đến 31/12/2026. Báo Soha 04/12/2026: VF 6 bản cũ tại đại lý còn \"khoảng 515,86 triệu đồng\" (Eco) và \"564,09 triệu đồng\" (Plus) khi cộng 9% + BH 12 tr + đại lý giảm thêm 60 tr — nguồn báo toàn quốc, chưa xác nhận tại Khánh Hòa. VF 6 bản mới (2027): Comfort 646 tr, Premium 715 tr, giao sau Tết 2027. TVBH Khúc Anh Vinfast (08/12, chưa duyệt): \"Vf6 plus lăn bánh Nha Trang chưa tới 600 củ\" (giá lăn bánh bản Plus, không nêu điều kiện)"
     },
     {
       "model": "Accent",
@@ -246,6 +246,10 @@
     }
   ],
   "thay_doi": [
+    {
+      "ngay": "2026-12-09",
+      "noi_dung": "Không có KM mới, đổi hay hết hạn. VF 6: thêm giá chào TVBH Khúc Anh (08/12) \"Vf6 plus lăn bánh Nha Trang chưa tới 600 củ\" (ghi chú, dòng Eco 587 tr giữ nguyên)."
+    },
     {
       "ngay": "2026-12-08",
       "noi_dung": "Không có KM mới, đổi hay hết hạn. VF 6: TVBH Quang Trung (07/12) nêu rõ giá chào 587 tr là bản Eco, mức không đổi."
@@ -361,10 +365,6 @@
     {
       "ngay": "2026-11-05",
       "noi_dung": "Không có KM mới, đổi hay hết hạn"
-    },
-    {
-      "ngay": "2026-11-04",
-      "noi_dung": "Mitsubishi (hãng) có KM tháng 11, mức như T10: Destinator Premium 100% trước bạ (~78 tr), Ultimate 50% (~43 tr) + nhiên liệu ~25 tr; Xforce 100% (GLX ~60 tr); Xpander MT 100% (~57 tr) + nhiên liệu ~10 tr. Mới: thu cũ đổi mới 01/11–31/12, Destinator 20/15 tr, dòng khác 10/5 tr. Đại lý khác không đổi."
     }
   ],
   "nguon": [
@@ -373,49 +373,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-08"
+      "ngay": "2026-12-09"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-08"
+      "ngay": "2026-12-09"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-08"
+      "ngay": "2026-12-09"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-08"
+      "ngay": "2026-12-09"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-08"
+      "ngay": "2026-12-09"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-08"
+      "ngay": "2026-12-09"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-08"
+      "ngay": "2026-12-09"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -436,7 +436,7 @@
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-08"
+      "ngay": "2026-12-09"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
@@ -447,6 +447,30 @@
     }
   ],
   "tvbh": [
+    {
+      "ten": "Khúc Anh Vinfast (@khucanhvinfast)",
+      "xe": "VinFast – VF 6 Plus",
+      "gia": "Vf6 plus lăn bánh Nha Trang chưa tới 600 củ",
+      "noi_dung": "Giá lăn bánh VF6 Plus Nha Trang \"chưa tới 600 củ\" (chú thích), ảnh bìa \"giá VF 6\"; VinFast Phan Trọng Tuệ; tài khoản chưa duyệt",
+      "ngay": "2026-12-08",
+      "link": "https://www.tiktok.com/@khucanhvinfast/video/7716914524162379016"
+    },
+    {
+      "ten": "Tài Mitsubishi NhaTrang (@taimitsubishinhatrang)",
+      "xe": "Mitsubishi – Xpander Cross",
+      "gia": "XPANDER CROSS : 699 triệu (chưa rõ loại giá)",
+      "noi_dung": "Góc bàn giao xe tại Mitsubishi Bitcar Khánh Hòa, 777-779 đường 23/10 Nha Trang; khung hình không thêm số",
+      "ngay": "2026-12-08",
+      "link": "https://www.tiktok.com/@taimitsubishinhatrang/video/7716763226414796039"
+    },
+    {
+      "ten": "DIỆU LINH _ Nha Trang Ford (@linhfordnhatrang.2000)",
+      "xe": "Ford – Territory Titanium",
+      "gia": "không nêu số",
+      "noi_dung": "\"FORD TERRITORY TITANIUM - màu trắng thật sự chưa bao giờ ngừng hot\"; khung hình: poster \"CÙNG FORD RỘN RÀNG GIÁNG SINH\", số không đọc rõ",
+      "ngay": "2026-12-08",
+      "link": "https://www.tiktok.com/@linhfordnhatrang.2000/video/7716833522836704513"
+    },
     {
       "ten": "Quang Trung VinFast Nha Trang (@trungvinastnhatrang)",
       "xe": "VinFast – VF 6 Eco",
