@@ -1,5 +1,5 @@
 {
-  "updated_vn": "09/12/2026 09:30",
+  "updated_vn": "10/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -247,6 +247,10 @@
   ],
   "thay_doi": [
     {
+      "ngay": "2026-12-10",
+      "noi_dung": "Không có KM mới, đổi hay hết hạn"
+    },
+    {
       "ngay": "2026-12-09",
       "noi_dung": "Không có KM mới, đổi hay hết hạn. VF 6: thêm giá chào TVBH Khúc Anh (08/12) \"Vf6 plus lăn bánh Nha Trang chưa tới 600 củ\" (ghi chú, dòng Eco 587 tr giữ nguyên)."
     },
@@ -361,10 +365,6 @@
     {
       "ngay": "2026-11-06",
       "noi_dung": "Không có KM mới, đổi hay hết hạn"
-    },
-    {
-      "ngay": "2026-11-05",
-      "noi_dung": "Không có KM mới, đổi hay hết hạn"
     }
   ],
   "nguon": [
@@ -373,49 +373,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-09"
+      "ngay": "2026-12-10"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-09"
+      "ngay": "2026-12-10"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-09"
+      "ngay": "2026-12-10"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-09"
+      "ngay": "2026-12-10"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-09"
+      "ngay": "2026-12-10"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-09"
+      "ngay": "2026-12-10"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-09"
+      "ngay": "2026-12-10"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -436,7 +436,7 @@
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-09"
+      "ngay": "2026-12-10"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
@@ -447,6 +447,38 @@
     }
   ],
   "tvbh": [
+    {
+      "ten": "Trọng Bán Vinfast Nha Trang (@trongbanvinfastnhatrang)",
+      "xe": "VinFast – VF 6 Plus",
+      "gia": "không nêu số",
+      "noi_dung": "Bàn giao VF6 Plus trắng cho khách Nha Trang tại VinFast Nam Thái Khánh Hòa; khung hình không có giá VF 6",
+      "ngay": "2026-12-09",
+      "link": "https://www.tiktok.com/@trongbanvinfastnhatrang/video/7717289020597800198"
+    },
+    {
+      "ten": "Tài Mitsubishi NhaTrang (@taimitsubishinhatrang)",
+      "xe": "Mitsubishi – Xpander",
+      "gia": "không nêu số",
+      "noi_dung": "Giới thiệu Xpander, Xpander Cross tại Mitsubishi Bitcar Khánh Hòa (777-779 đường 23/10); khung hình không có giá",
+      "ngay": "2026-12-09",
+      "link": "https://www.tiktok.com/@taimitsubishinhatrang/video/7717284822787345684"
+    },
+    {
+      "ten": "Như Quỳnh Kia Mazda Nha Trang (@nuqynt261_)",
+      "xe": "Mazda – CX-5",
+      "gia": "không nêu số",
+      "noi_dung": "\"Bạn có thích màu xám xi măng này của Mazda CX-5?\" (#mazdanhatrang #thacoauto); tài khoản chưa duyệt",
+      "ngay": "2026-12-09",
+      "link": "https://www.tiktok.com/@nuqynt261_/video/7717279760245673222"
+    },
+    {
+      "ten": "Thuý Lập Kia Mazda Nha Trang (@kiamazdanhatrang)",
+      "xe": "Mazda – CX-5",
+      "gia": "không nêu số",
+      "noi_dung": "Giao CX-5 đỏ tại Mazda Nha Trang, \"Khách bấm ra biển đầu 9 là vui vui trong lòng\"",
+      "ngay": "2026-12-09",
+      "link": "https://www.tiktok.com/@kiamazdanhatrang/video/7717142968871800116"
+    },
     {
       "ten": "Khúc Anh Vinfast (@khucanhvinfast)",
       "xe": "VinFast – VF 6 Plus",
@@ -470,6 +502,14 @@
       "noi_dung": "\"FORD TERRITORY TITANIUM - màu trắng thật sự chưa bao giờ ngừng hot\"; khung hình: poster \"CÙNG FORD RỘN RÀNG GIÁNG SINH\", số không đọc rõ",
       "ngay": "2026-12-08",
       "link": "https://www.tiktok.com/@linhfordnhatrang.2000/video/7716833522836704513"
+    },
+    {
+      "ten": "DIỆU LINH _ Nha Trang Ford (@linhfordnhatrang.2000)",
+      "xe": "Ford – Territory Titanium",
+      "gia": "không nêu số",
+      "noi_dung": "Không chú thích; khung hình: Territory Titanium tại showroom, poster \"…FORD RỘN RÀNG GI… KHÁCH HÀNG … QUÀ CHẤT … 12.12.2026\"",
+      "ngay": "2026-12-07",
+      "link": "https://www.tiktok.com/@linhfordnhatrang.2000/video/7716544488751009025"
     },
     {
       "ten": "Quang Trung VinFast Nha Trang (@trungvinastnhatrang)",
