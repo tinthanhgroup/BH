@@ -1806,19 +1806,15 @@ function renderChuaGiao(){
 // `orders` là số liệu CỐ ĐỊNH của đợt đặt hàng này — sửa tay khi có đợt đặt mới,
 // không tự suy ra từ đâu khác.
 var DAT_HANG_ORDERS = [
-  // Đợt KẾ HOẠCH THÁNG 12/2026 (thay đợt bổ sung T11, 04/12/2026): folder Drive "36. Dat hang/Don hang/T12/",
-  // sheet "ĐƠN ĐẶT HÀNG" (cột U..AG): VC048 = Đà Lạt 5 xe, VC079 = Phú Yên 7 xe.
-  // Nha Trang không đặt (người dùng báo 04/12). Tổng 12 xe: NT 0 · ĐL 5 · PY 7.
-  {model:'Creta', phienBan:'1.5 ĐẶC BIỆT', label:'Creta 1.5 Đặc Biệt',
-    orders:{NT:[], PY:[{mau:'Đỏ',sl:1},{mau:'Trắng',sl:1}], 'ĐL':[]}},
-  {model:'Creta', phienBan:'1.5 N LINE', label:'Creta 1.5 N Line',
-    orders:{NT:[], PY:[{mau:'Trắng',sl:2}], 'ĐL':[]}},
+  // Đợt BỔ SUNG THÁNG 12/2026 – PHƯƠNG ÁN đang trình (11/12/2026, thay kế hoạch T12 chi nhánh 04/12):
+  // HTV (thư Hà 11/12) yêu cầu đặt bổ sung 74 xe theo CV157; chị Đào chỉ đạo 05/12 không đặt xe thường.
+  // Người dùng: đặt ít Tucson thể hiện thiện chí, ưu tiên 2.0 Xăng Đặc biệt (HTV có thể trả xe SX 2027),
+  // vừa đủ ~1,6 tháng bán: PY 2 (Tucson PY chỉ còn ~1 tháng), NT 1; ĐL N Line 1 là tùy chọn.
+  // Màu tạm Trắng (theo đề xuất chi nhánh 04/12), chưa chốt. Hồ sơ: Drive "36. Dat hang/".
   {model:'Tucson', phienBan:'2.0 XĂNG ĐẶC BIỆT 2024', label:'Tucson 2.0 Xăng Đặc Biệt',
-    orders:{NT:[], PY:[{mau:'Trắng',sl:2}], 'ĐL':[{mau:'Trắng',sl:2}]}},
-  {model:'Tucson', phienBan:'1.6 TURBO 2024', label:'Tucson 1.6 Turbo',
-    orders:{NT:[], PY:[{mau:'Trắng',sl:1}], 'ĐL':[{mau:'Trắng',sl:1}]}},
+    orders:{NT:[{mau:'Trắng',sl:1}], PY:[{mau:'Trắng',sl:2}], 'ĐL':[]}},
   {model:'Tucson', phienBan:'N LINE', label:'Tucson N Line',
-    orders:{NT:[], PY:[], 'ĐL':[{mau:'Trắng',sl:2}]}}
+    orders:{NT:[], PY:[], 'ĐL':[{mau:'Trắng',sl:1,note:'tùy chọn'}]}}
 ];
 // Mốc DH_KY_DAYS ngày gần nhất tính đến ref (mặc định fileLastModified/hôm nay) — dùng cho
 // cột 14 "SL hợp đồng TB/tháng" trong renderDatHang(): đổi 06/10/2026 từ "tổng 30 ngày" sang
@@ -1911,7 +1907,7 @@ function _renderDatHangKeHoach(){
   // Bảng 1 "Tốc độ bán hàng" + bảng 2 = đợt đặt hàng đang xét (DAT_HANG_ORDERS). Các phương
   // án cũ của đợt T10 đã xoá 04/11/2026; giãn cách margin-top 40px giữa các bảng.
   return renderTocDoBanHang()
-    +'<details open style="margin-top:40px"><summary class="sec-title" style="cursor:pointer;border-bottom:none">2. Giả định đặt hàng — Kế hoạch T12/2026 (đề xuất của chi nhánh, 04/12/2026: NT 0 · ĐL 5 · PY 7)</summary>'
+    +'<details open style="margin-top:40px"><summary class="sec-title" style="cursor:pointer;border-bottom:none">2. Giả định đặt hàng — Bổ sung T12/2026, phương án đang trình (11/12/2026: Tucson NT 1 · PY 2 · ĐL 1 tùy chọn)</summary>'
     +'<div style="font-size:12px;color:#4b5563;line-height:1.6;margin:6px 0 8px">Đặt bổ sung để HTV trả Palisade (phần còn lại của tồn kho tối thiểu CV157 đã xin hoãn): <b>18 xe: NT 9 · ĐL 7 · PY 2</b>. Đợt kế hoạch T11 (NT 5 · ĐL 7) đã đặt 07/11. Bấm "Hiện cột phụ" để xem Tồn / BO / LXX.</div>'
     +'<div id="dh-tbl-main">'+_datHangTableHtml(DAT_HANG_ORDERS,'')+'</div>'
     +'</details>'
