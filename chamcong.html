@@ -317,6 +317,14 @@ function gioVaoChieu(r, cfg){
   const d = ngayDate(r.ngay);
   return d && d >= GIO_VAO_CHIEU_MOI.tu ? timeToMin(GIO_VAO_CHIEU_MOI.gio) : cfg.vaoChieu;
 }
+// Giờ ra cuối ngày cùng mốc giờ làm mới: 17:00, thứ Bảy 15:45 (HCNS NT xác nhận 11/12/2026).
+// Ô cấu hình "Giờ ra buổi chiều" chỉ áp dụng cho các ngày trước mốc.
+const GIO_RA_MOI = { tu: GIO_VAO_CHIEU_MOI.tu, gio: '17:00', thu7: '15:45' };
+function gioRaChieu(r, cfg){
+  const d = ngayDate(r.ngay);
+  if(!d || d < GIO_RA_MOI.tu) return cfg.raChieu;
+  return timeToMin(d.getDay() === 6 ? GIO_RA_MOI.thu7 : GIO_RA_MOI.gio);
+}
 
 function nguongCuaNguoi(ten, cfg){
   const ex = PERSON_EXCEPTIONS[ten];
@@ -339,7 +347,7 @@ function computeDerived(rows, cfg){
     const vaoChieuChuan = gioVaoChieu(r, cfg);
     const trechieu = r.co_chieu && vaoChieuMin!==null && vaoChieuMin > vaoChieuChuan + nguong;
     const ditre = tresang || trechieu;
-    const vesom = r.giora_cuoi && raCuoiMin!==null && raCuoiMin < cfg.raChieu - cfg.nguong;
+    const vesom = r.giora_cuoi && raCuoiMin!==null && raCuoiMin < gioRaChieu(r, cfg) - cfg.nguong;
     const phutTreSang = tresang ? (vaoSangMin - cfg.vaoSang) : 0;
     const phutTreChieu = trechieu ? (vaoChieuMin - vaoChieuChuan) : 0;
     return Object.assign({}, r, {ditre, tresang, trechieu, vesom, phutTreSang, phutTreChieu, quenChamCong, phong: r.phong_hr, to: r.to_hr || '–', ngoaiLe: !!PERSON_EXCEPTIONS[r.ten_hr]});
@@ -633,7 +641,7 @@ function renderToday(rows){
   const exNames = Object.keys(PERSON_EXCEPTIONS);
   const tu = GIO_VAO_CHIEU_MOI.tu;
   document.getElementById('exceptionNote').textContent =
-    `* Từ ${String(tu.getDate()).padStart(2,'0')}/${String(tu.getMonth()+1).padStart(2,'0')}/${tu.getFullYear()} giờ vào buổi chiều là ${GIO_VAO_CHIEU_MOI.gio} (ô cấu hình chỉ áp dụng cho các ngày trước đó).`
+    `* Từ ${String(tu.getDate()).padStart(2,'0')}/${String(tu.getMonth()+1).padStart(2,'0')}/${tu.getFullYear()} giờ vào buổi chiều là ${GIO_VAO_CHIEU_MOI.gio}, giờ ra ${GIO_RA_MOI.gio} (thứ Bảy ${GIO_RA_MOI.thu7}) (ô cấu hình chỉ áp dụng cho các ngày trước đó).`
     + (exNames.length ? ' Chế độ riêng: ' + exNames.map(n=>`${n} (${PERSON_EXCEPTIONS[n].lyDo}, được trễ thêm ${PERSON_EXCEPTIONS[n].extraPhut} phút)`).join('; ') : '');
 }
 
