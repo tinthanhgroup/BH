@@ -11,71 +11,22 @@
   input[type=time],input[type=number]{height:30px;padding:0 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--text);background:#fff;}
   select:disabled{opacity:.45;cursor:not-allowed;}
   .panel h3 .accent, .panel summary .accent{color:inherit;}
-
-  /* Ô chi nhánh đầu trang (lưới, không phải bảng) */
-  .branch-grid{display:grid;grid-template-columns:170px repeat(4,1fr);align-items:stretch;padding:4px 0 6px;}
-  .bg-blank{font-size:11px;color:var(--muted);display:flex;align-items:flex-end;padding:0 4px 16px 12px;}
-  .branch-pill{border-radius:8px;padding:12px 10px;margin:0 6px 12px;cursor:pointer;border:1px solid var(--border);text-align:center;background:var(--card);}
-  .branch-pill:hover{border-color:var(--accent);}
-  .branch-pill.active{border-color:var(--accent);background:var(--accent-soft);}
-  .branch-pill.disabled{cursor:not-allowed;opacity:.5;}
-  .branch-pill .bp-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px;}
-  .branch-pill .bp-num{font-size:26px;font-weight:500 !important;color:var(--text);line-height:1.2;}
-  .branch-pill .bp-sub{font-size:11px;color:var(--muted);}
-  .branch-pill .bp-pending{font-size:12px;color:var(--muted);font-weight:600;padding:14px 0 8px;}
-  .bg-label{font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;padding:9px 8px 9px 12px;}
-  .bg-value{text-align:center;font-weight:600;color:var(--text);border-left:1px solid var(--border);padding:9px 6px;font-size:13px;font-variant-numeric:tabular-nums;}
-  .bg-value .pct{color:var(--muted);font-weight:500;font-size:11.5px;}
-  .bg-value .pct.t-canh{color:var(--amber);font-weight:600;} .bg-value .pct.t-xau{color:var(--red);font-weight:600;}
-  .bg-value.empty{color:var(--muted);font-weight:400;font-size:11px;}
-  .bg-full-divider{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin:10px 0 6px;}
-  .bg-full-divider::before, .bg-full-divider::after{content:'';flex:1;height:0;border-top:1px dashed var(--border);}
-  .bg-full-divider span{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;}
-  .bg-updated .bg-label, .bg-updated .bg-value{color:var(--muted);font-weight:500;font-size:11.5px;}
-
-  /* KPI trang này: số trên, nhãn dưới (.num/.lbl) */
-  .kpi .num{font-size:30px;font-weight:800;font-family:var(--mono);color:var(--text);line-height:1;}
-  .kpi .lbl{font-size:10px;color:var(--muted);margin-top:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
-  .kpi .sub2{font-size:11px;color:var(--muted);margin-top:2px;}
-  .kpi.c-warn .num{color:var(--amber);} .kpi.c-bad .num{color:var(--red);}
-
-  .config-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
-  .config-item{display:flex;flex-direction:column;gap:4px;}
-  .config-item label{font-size:11px;color:var(--muted);font-weight:600;}
-  .config-item input{width:100px;text-align:center;}
-  .config-note{font-size:11px;color:var(--muted);margin-top:8px;}
-
-  /* Bảng sắp xếp được: bấm tiêu đề cột */
-  th{cursor:pointer;user-select:none;}
-  thead th:hover{background:var(--blue-mid);}
-  th.sorted::after{content:' \25BE';}
-  tr.row-muted td{color:var(--muted);font-style:italic;}
-  .badge.neutral{background:var(--card2);color:var(--muted);}
-  .bar-cell{display:flex;align-items:center;gap:8px;}
-  .bar-track{flex:1;height:8px;background:var(--card2);border-radius:4px;overflow:hidden;min-width:60px;}
-  .bar-fill{height:100%;background:#c5cdf0;border-radius:4px;}
-
-  .chart-box{position:relative;height:260px;}
-  .chart-box.small{height:200px;}
-  .search-box{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;}
-  .search-box input[type=text]{flex:1;min-width:180px;}
-  .checkbox-lbl{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;}
-  .table-wrap{max-height:520px;overflow:auto;border:none;border-radius:0;}
-  .table-wrap thead th{position:sticky;top:0;}
-  .table-wrap.ngan{max-height:330px;}
   /* Thanh ngữ cảnh: chi nhánh + ngày đang xem (28/10/2026) */
   .ctx-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--text);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);}
   .ctx-bar .sub{font-size:12px;color:var(--muted);}
   .ctx-sep{color:var(--muted);}
   .ctx-bar select{margin-left:4px;}
-  .bg-note{font-size:11px;color:var(--muted);margin-top:6px;}
-  .hang-ngay .panel{display:flex;flex-direction:column;}
-  .hang-ngay .chart-box{flex:1;min-height:240px;}
-  .kt-block{margin-top:16px;padding-top:12px;border-top:1px solid var(--border);}
-  .kt-block:first-of-type{border-top:none;padding-top:0;}
   /* 22/11/2026: số đếm cạnh tiêu đề là chữ phụ (13px, xám) */
   .panel h3 .dem,.panel summary .dem{font-size:13px;color:var(--muted);font-weight:400 !important;}
-  .hang-ngay td:first-child{white-space:nowrap;}
+  /* Nút chọn chi nhánh, phòng ban (11/12/2026): kèm số người trong tháng đang xem */
+  .nut-nhom{display:flex;flex-wrap:wrap;gap:6px;}
+  #phongNut{margin-bottom:14px;}
+  .nut{height:28px;padding:0 12px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--text);font-size:12.5px;cursor:pointer;white-space:nowrap;}
+  .nut:hover{border-color:var(--accent);}
+  .nut.chon{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600;}
+  .nut .sl{color:var(--muted);font-weight:400;}
+  .nut.chon .sl{color:inherit;}
+  .nut:disabled{opacity:.45;cursor:not-allowed;}
   /* Bảng công tháng (11/12/2026) */
   .thang-nav{display:inline-flex;align-items:center;gap:6px;}
   .thang-nav button{height:26px;min-width:26px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);cursor:pointer;font-size:14px;line-height:1;}
@@ -127,14 +78,16 @@
 
   <div class="panel">
     <div class="ctx-bar">
-      <label>Chi nhánh <select id="cnSelect"></select></label>
+      <div class="nut-nhom" id="cnNut"></div>
       <span class="ctx-sep">·</span>
       <span class="thang-nav"><button type="button" id="thangTruoc" title="Tháng trước">‹</button><b id="thangLabel">…</b><button type="button" id="thangSau" title="Tháng sau">›</button></span>
       <span class="ctx-sep">·</span>
       <span class="sub" id="subtitle"></span>
     </div>
-    <h3><span class="chart-num">1</span> Bảng công tháng <span id="bcTieuDe" class="dem"></span></h3>
-    <p class="desc">Theo máy chấm công (chưa gồm nghỉ phép, công tác do HCNS ghi nhận). Bấm vào ô để xem giờ chấm.</p>
+    <div class="nut-nhom" id="phongNut"></div>
+    <h3>Bảng công tháng <span id="bcTieuDe" class="dem"></span></h3>
+    <p class="desc">Theo máy chấm công (chưa gồm nghỉ phép, công tác do HCNS ghi nhận). Bấm vào ô để xem giờ chấm. <span id="gioChuan"></span></p>
+
     <div class="bc-cong-cu">
       <input type="text" id="bcTim" placeholder="Tìm tên…">
       <span class="bc-chu-giai"><span class="s-X">X</span> đủ công <span class="s-T">T</span> đi trễ <span class="s-S">S</span> về sớm <span class="s-1">1</span> chấm 1 lần <span class="s-H">½</span> nửa ngày <span class="s-V">V</span> vắng <span class="o-cn"></span> Chủ nhật</span>
@@ -143,141 +96,20 @@
     <div class="bc-chi-tiet" id="bcChiTiet"></div>
   </div>
 
-  <div class="panel">
-    <div class="ctx-bar">
-      <b>Trong ngày</b>
-      <label>Ngày <select id="todaySelect"></select></label>
-    </div>
-    <h3><span class="chart-num">2</span> So sánh chi nhánh</h3>
-    <div class="branch-grid" id="branchGrid">
-      <div class="bg-blank"></div>
-      <div class="branch-pill disabled"><div class="bp-name">Đang tải…</div></div>
-    </div>
-    <div class="bg-note" id="branchNote"></div>
-  </div>
-
-  <div class="grid2 hang-ngay">
-    <div class="panel">
-      <h3><span class="chart-num">2</span> Đi trễ <span id="todayTreCount" class="dem"></span></h3>
-      <div class="table-wrap ngan">
-        <table id="todayTreTable">
-          <thead><tr><th>Nhân viên</th><th>Phòng ban</th><th>Buổi</th><th class="num">Giờ vào</th><th class="num">Trễ</th></tr></thead>
-          <tbody id="todayTreTbody"></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="panel">
-      <h3><span class="chart-num">3</span> Nghỉ / vắng <span id="todayVangCount" class="dem"></span></h3>
-      <div class="table-wrap ngan">
-        <table id="todayVangTable">
-          <thead><tr><th>Nhân viên</th><th>Phòng ban</th><th>Tổ/Nhóm</th></tr></thead>
-          <tbody id="todayVangTbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <details class="panel" id="kiemTraPanel">
-    <summary>Kiểm tra dữ liệu &amp; thiết lập giờ chuẩn <span id="kiemTraDem"></span></summary>
-    <div class="kt-block" id="chuaKhopPanel">
-      <div class="sub-title" id="chuaKhopSummary">Nhân sự chưa khớp với dữ liệu Nhân sự</div>
-    <p class="desc" title="Danh sách nhân viên xuất hiện trong file chấm công nhưng không khớp được với sheet Nhân sự (theo Mã NV hoặc tên+chi nhánh). Thường do lệch tên/thiếu dấu giữa 2 nguồn, hoặc người đó chưa được thêm vào sheet Nhân sự. Sửa lại tên hoặc bổ sung Mã NV trong sheet Nhân sự rồi chạy lại đồng bộ để hết cảnh báo.">Có trong file chấm công nhưng chưa khớp với sheet Nhân sự (lệch tên, thiếu Mã NV); sửa sheet Nhân sự rồi chạy lại đồng bộ.</p>
-    <div class="table-wrap">
-    <table id="chuaKhopTable">
-      <thead><tr>
-        <th>Tên (theo máy chấm công)</th>
-        <th>Mã NV (máy chấm công)</th>
-        <th>Chi nhánh</th>
-        <th class="num">Số ngày có dữ liệu</th>
-      </tr></thead>
-      <tbody id="chuaKhopTbody"></tbody>
-    </table>
-    </div>
-    </div>
-    <div class="kt-block" id="trungVanTayPanel">
-      <div class="sub-title" id="trungVanTaySummary">Cần kiểm tra thủ công</div>
-    <p class="desc" title="Hệ thống tự động phát hiện và gộp các trường hợp 1 người có nhiều Mã NV (do đăng ký nhiều dấu vân tay) — dựa vào cùng tên + chi nhánh, mã nào có ít ngày công hẳn so với mã còn lại sẽ tự gộp vào mã có nhiều công nhất, không cần chỉnh sửa gì trong sheet Nhân sự. Danh sách dưới đây chỉ hiện những trường hợp không tự gộp được — tức cả 2 (hoặc nhiều) mã đều có nhiều ngày công gần nhau — nhiều khả năng là 2 người khác nhau trùng tên trong cùng chi nhánh, cần bạn xác nhận lại thủ công (nếu đúng là 1 người, hãy sửa tên trong sheet Nhân sự cho hơi khác nhau, ví dụ thêm số thứ tự, để hệ thống không nhầm lẫn).">Nhiều Mã NV cùng tên, cùng chi nhánh, số công gần nhau nên không tự gộp được; cần xác nhận là 1 người hay 2 người.</p>
-    <div class="table-wrap">
-    <table id="trungVanTayTable">
-      <thead><tr>
-        <th>Tên</th>
-        <th>Chi nhánh</th>
-        <th>Các Mã NV có nhiều công gần nhau</th>
-      </tr></thead>
-      <tbody id="trungVanTayTbody"></tbody>
-    </table>
-    </div>
-    </div>
-    <div class="kt-block" id="thieuChamCongPanel">
-      <div class="sub-title" id="thieuChamCongSummary">Nhân sự đang làm nhưng chưa có dữ liệu chấm công</div>
-    <p class="desc" title="Danh sách người đang làm việc theo sheet Nhân sự (đúng chi nhánh đang xem) nhưng không xuất hiện dù chỉ 1 dòng trong file chấm công. Lý do thường gặp: nhân viên mới chưa đăng ký vân tay trên máy, nhân sự văn phòng/quản lý không bắt buộc chấm công máy, hoặc admin chưa upload đủ dữ liệu tháng.">Đang làm việc theo sheet Nhân sự nhưng chưa có dòng nào trong file chấm công.</p>
-    <div class="table-wrap">
-    <table id="thieuChamCongTable">
-      <thead><tr>
-        <th>Tên</th>
-        <th>Phòng</th>
-        <th>Tổ/Nhóm</th>
-        <th>Chức vụ</th>
-        <th>Ghi chú</th>
-      </tr></thead>
-      <tbody id="thieuChamCongTbody"></tbody>
-    </table>
-    </div>
-    </div>
-    <div class="kt-block">
-      <div class="sub-title">Thiết lập giờ chuẩn</div>
-    <div style="margin-top:14px;">
-      <div class="config-row">
-        <div class="config-item"><label>Giờ vào buổi sáng</label><input type="text" class="time-input" id="cfgGioVaoSang" value="07:30" placeholder="HH:MM" maxlength="5" inputmode="numeric" pattern="^([01]\d|2[0-3]):[0-5]\d$" title="Định dạng 24h, VD: 07:30"></div>
-        <div class="config-item"><label>Giờ ra buổi sáng</label><input type="text" class="time-input" id="cfgGioRaSang" value="11:45" placeholder="HH:MM" maxlength="5" inputmode="numeric" pattern="^([01]\d|2[0-3]):[0-5]\d$" title="Định dạng 24h, VD: 11:45"></div>
-        <div class="config-item" style="margin-left:14px;"><label>Giờ vào buổi chiều</label><input type="text" class="time-input" id="cfgGioVaoChieu" value="13:30" placeholder="HH:MM" maxlength="5" inputmode="numeric" pattern="^([01]\d|2[0-3]):[0-5]\d$" title="Định dạng 24h, VD: 13:30"></div>
-        <div class="config-item"><label>Giờ ra buổi chiều</label><input type="text" class="time-input" id="cfgGioRaChieu" value="17:15" placeholder="HH:MM" maxlength="5" inputmode="numeric" pattern="^([01]\d|2[0-3]):[0-5]\d$" title="Định dạng 24h, VD: 17:15"></div>
-        <div class="config-item" style="margin-left:14px;"><label>Ngưỡng trễ/sớm (phút)</label><input type="number" id="cfgNguong" value="5" min="0" max="60"></div>
-      </div>
-      <p class="config-note" id="exceptionNote"></p>
-    </div>
-    </div>
-  </details>
-
 </div>
 
 
 <script>
 let ATT = [];
 const CHAMCONG_JSON_URL = 'https://raw.githubusercontent.com/tinthanhgroup/BH/main/chamcong.json';
-let NHANSU_ACTIVE = []; // toàn bộ nhân sự đang làm việc, dùng để đối chiếu ngược (ai không có dữ liệu chấm công)
-const NHANSU_JSON_URL_CHECK = 'https://raw.githubusercontent.com/tinthanhgroup/BH/main/nhansu.json';
 
 // Ngoại lệ cá nhân: cộng thêm số phút được phép trễ ngoài ngưỡng chung
 const PERSON_EXCEPTIONS = {
   'Nguyễn Thị Yến Thư': { extraPhut: 60, lyDo: 'Thai sản' },
 };
 
-// Chức vụ/phòng ban không bắt buộc chấm công máy, theo từng chi nhánh (quyết định
-// của quản lý, không phải lỗi thiếu dữ liệu) — chỉ dùng để chú thích trong mục
-// "chưa có dữ liệu chấm công", KHÔNG loại các nhân sự này khỏi danh sách.
-const KHONG_CAN_CHAMCONG = {
-  'Nha Trang': { chucvu: ['TVBH', 'Giám đốc bán hàng', 'Giám đốc dịch vụ'], phong: ['Ban Giám đốc NT'] },
-  'Phú Yên': { chucvu: ['Kế toán trưởng', 'Giám đốc bán hàng', 'Giám đốc dịch vụ'], phong: ['Ban Giám đốc PY'] },
-};
-// Ưu tiên cá nhân, không theo chức vụ/phòng (VD: trường hợp đặc thù được quản lý duyệt riêng)
-const NHANVIEN_KHONG_CAN_CHAMCONG = ['Phạm Ngọc Phan Huy', 'Lê Văn Thanh'];
-
-function ghiChuKhongCanChamCong(e){
-  // Địa điểm làm việc Phan Rang: mặc định không bắt buộc chấm công, không xét thêm điều kiện nào khác
-  if(e.diadiem === 'Phan Rang') return 'Miễn — Phan Rang';
-  if(NHANVIEN_KHONG_CAN_CHAMCONG.includes(e.ten)) return 'Miễn — ưu tiên cá nhân';
-  const rule = KHONG_CAN_CHAMCONG[e.chinhanh];
-  if(!rule) return '';
-  if(rule.chucvu && rule.chucvu.includes(e.chucvu)) return 'Miễn — chức vụ';
-  if(rule.phong && rule.phong.includes(e.phong)) return 'Miễn — Ban Giám đốc';
-  return '';
-}
-
-let selectedDate = null;
 let selectedChinhanh = 'Nha Trang';
 const BRANCHES = ['Nha Trang', 'Phú Yên', 'Đà Lạt', 'Bảo Lộc'];
-let BRANCHES_CO_DATA = new Set(ATT.map(r=>r.chinhanh));
 
 function timeToMin(str){
   if(!str) return null;
@@ -285,15 +117,8 @@ function timeToMin(str){
   return h*60+m;
 }
 
-function getConfig(){
-  return {
-    vaoSang: timeToMin(document.getElementById('cfgGioVaoSang').value) ?? 450,
-    vaoChieu: timeToMin(document.getElementById('cfgGioVaoChieu').value) ?? 810,
-    raSang: timeToMin(document.getElementById('cfgGioRaSang').value) ?? 705,
-    raChieu: timeToMin(document.getElementById('cfgGioRaChieu').value) ?? 1035,
-    nguong: parseInt(document.getElementById('cfgNguong').value) || 0,
-  };
-}
+// Giờ chuẩn (bỏ ô thiết lập 11/12/2026): sáng vào 07:30; chiều, giờ ra theo mốc giờ làm mới bên dưới; lệch quá 5 phút
+function getConfig(){ return { vaoSang: 450, vaoChieu: 810, raSang: 705, raChieu: 1035, nguong: 5 }; }
 
 // Giờ vào chiều đổi theo thông báo giờ làm mới: từ tuần 40/2026 (T2 28/09/2026) là 13:15.
 // Ô cấu hình "Giờ vào buổi chiều" chỉ áp dụng cho các ngày TRƯỚC mốc này.
@@ -372,225 +197,6 @@ function computeDerived(rows, cfg){
     const phutTreSang = tresang ? (vaoSangMin - cfg.vaoSang) : 0;
     const phutTreChieu = trechieu ? (vaoChieuMin - vaoChieuChuan) : 0;
     return Object.assign({}, r, {ditre, tresang, trechieu, vesom, phutTreSang, phutTreChieu, quenChamCong, phong: r.phong_hr, to: r.to_hr || '–', ngoaiLe: !!PERSON_EXCEPTIONS[r.ten_hr]});
-  });
-}
-
-
-
-function renderThieuChamCong(rows, chinhanh){
-  // Tập tên (chuẩn hoá) những người ĐÃ CÓ ít nhất 1 dòng trong chấm công của chi nhánh này
-  const coChamCong = new Set(rows.map(r=>(r.ten_hr||r.ten||'').trim().toLowerCase()));
-
-  const activeHR = NHANSU_ACTIVE.filter(e=>e.chinhanh===chinhanh);
-  const missing = activeHR
-    .filter(e=>!coChamCong.has((e.ten||'').trim().toLowerCase()))
-    .map(e=>Object.assign({}, e, {ghiChu: ghiChuKhongCanChamCong(e)}));
-  missing.sort((a,b)=>(a.ten||'').localeCompare(b.ten||''));
-  const canChuY = missing.filter(e=>!e.ghiChu).length;
-
-  const summaryEl = document.getElementById('thieuChamCongSummary');
-  const panelEl = document.getElementById('thieuChamCongPanel');
-  summaryEl.textContent = canChuY
-    ? `Nhân sự đang làm nhưng chưa có dữ liệu chấm công (${canChuY} người)`
-    : missing.length
-      ? `Nhân sự đang làm nhưng chưa có dữ liệu chấm công — không có, ${missing.length} người còn lại thuộc diện không bắt buộc chấm công`
-      : 'Nhân sự đang làm nhưng chưa có dữ liệu chấm công — không có, mọi người đã có dữ liệu';
-  panelEl.style.display = missing.length ? '' : 'none';
-
-  document.getElementById('thieuChamCongTbody').innerHTML = missing.length ? missing.map(e=>`
-    <tr${e.ghiChu ? ' class="row-muted"' : ''}>
-      <td>${e.ten||''}</td>
-      <td>${e.phong||''}</td>
-      <td>${e.to||''}</td>
-      <td>${e.chucvu||''}</td>
-      <td>${e.ghiChu||''}</td>
-    </tr>`).join('') : '';
-}
-
-function renderTrungVanTay(){
-  const list = lastAmbiguousTrungTen.slice().sort((a,b)=>a.ten.localeCompare(b.ten));
-
-  const summaryEl = document.getElementById('trungVanTaySummary');
-  const panelEl = document.getElementById('trungVanTayPanel');
-  summaryEl.textContent = list.length
-    ? `Cần kiểm tra thủ công (${list.length} người)`
-    : 'Nghi vấn trùng vân tay — không có, mọi trường hợp đã tự gộp hoặc rõ ràng';
-  panelEl.style.display = list.length ? '' : 'none';
-
-  document.getElementById('trungVanTayTbody').innerHTML = list.length ? list.map(g=>{
-    const codes = g.codes.map(([manv,songay])=>`<b>${manv}</b> (${songay} ngày công)`).join(', ');
-    return `<tr><td>${g.ten}</td><td>${g.chinhanh}</td><td>${codes}</td></tr>`;
-  }).join('') : '';
-}
-
-function renderChuaKhop(rows){
-  const map = {};
-  rows.forEach(r=>{
-    if(r.daNghiViec !== null) return; // chỉ lấy người KHÔNG khớp được (null)
-    const key = r.manv + '|' + r.ten;
-    if(!map[key]) map[key] = {ten:r.ten, manv:r.manv, chinhanh:r.chinhanh, songay:0};
-    map[key].songay++;
-  });
-  const list = Object.values(map).sort((a,b)=>b.songay-a.songay);
-  const summaryEl = document.getElementById('chuaKhopSummary');
-  const panelEl = document.getElementById('chuaKhopPanel');
-  summaryEl.textContent = list.length
-    ? `Nhân sự chưa khớp với dữ liệu Nhân sự (${list.length} người)`
-    : 'Nhân sự chưa khớp với dữ liệu Nhân sự — không có, mọi người đã khớp';
-  panelEl.style.display = list.length ? '' : 'none';
-  document.getElementById('chuaKhopTbody').innerHTML = list.length ? list.map(v=>`
-    <tr>
-      <td>${v.ten}</td>
-      <td>${v.manv||'–'}</td>
-      <td>${v.chinhanh}</td>
-      <td class="num">${v.songay}</td>
-    </tr>`).join('') : '';
-}
-
-function populateTodaySelect(rows){
-  const ngayList = [...new Set(rows.map(r=>r.ngay))].sort(soSanhNgay);
-  const ngayCoDuLieu = ngayList.filter(d => rows.some(r => r.ngay===d && r.cocong));
-  const sel = document.getElementById('todaySelect');
-  if(!selectedDate || !ngayList.includes(selectedDate)){
-    selectedDate = (ngayCoDuLieu.length ? ngayCoDuLieu[ngayCoDuLieu.length-1] : ngayList[ngayList.length-1]) || null;
-  }
-  sel.innerHTML = ngayList.map(d=>{
-    const rong = !rows.some(r=>r.ngay===d && r.cocong);
-    return `<option value="${d}" ${d===selectedDate?'selected':''}>${fmtNgay(d)}${rong?' (chưa có dữ liệu)':''}</option>`;
-  }).join('');
-}
-
-function renderToday(rows){
-  const dayRows = rows.filter(r=>r.ngay===selectedDate);
-  document.querySelectorAll('.ngay-chon').forEach(el=>{ el.textContent = selectedDate ? fmtNgay(selectedDate) : '–'; }); // .ngay-chon không còn trong tiêu đề 2–3 (ngày đã có ở thanh ngữ cảnh, 22/11/2026)
-
-  const treList = [];
-  dayRows.forEach(r=>{
-    if(r.tresang) treList.push({ten:r.ten_hr, phong:r.phong, buoi:'Sáng', gio:r.giovao_sang, phut:r.phutTreSang, ngoaiLe:r.ngoaiLe});
-    if(r.trechieu) treList.push({ten:r.ten_hr, phong:r.phong, buoi:'Chiều', gio:r.giovao_chieu, phut:r.phutTreChieu, ngoaiLe:r.ngoaiLe});
-  });
-  treList.sort((a,b)=>b.phut-a.phut);
-  document.getElementById('todayTreCount').textContent = treList.length ? `· ${treList.length} lượt` : '';
-  document.getElementById('todayTreTbody').innerHTML = treList.length ? treList.map(t=>`
-    <tr>
-      <td>${t.ten}${t.ngoaiLe?' <span class="badge neutral">chế độ riêng</span>':''}</td>
-      <td>${t.phong}</td>
-      <td>${t.buoi}</td>
-      <td class="num">${t.gio}</td>
-      <td class="num">${t.phut>=30?`<span class="badge bad">${t.phut}p</span>`:`${t.phut}p`}</td>
-    </tr>`).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--ink-soft);padding:12px;">Không có ai đi trễ</td></tr>`;
-
-  const laChuNhat = dayRows.some(r=>r.thu==='CN');
-  const vangList = laChuNhat ? [] : dayRows.filter(r=>!r.cocong).map(r=>({ten:r.ten_hr, phong:r.phong, to:r.to}));
-  vangList.sort((a,b)=>a.ten.localeCompare(b.ten));
-  document.getElementById('todayVangCount').textContent = vangList.length ? `· ${vangList.length} người` : '';
-  document.getElementById('todayVangTbody').innerHTML = laChuNhat
-    ? `<tr><td colspan="3" style="text-align:center;color:var(--ink-soft);padding:12px;">Chủ nhật - ngày nghỉ theo lịch, không tính vắng</td></tr>`
-    : (vangList.length ? vangList.map(v=>`
-    <tr><td>${v.ten}</td><td>${v.phong}</td><td>${v.to}</td></tr>`).join('')
-    : `<tr><td colspan="3" style="text-align:center;color:var(--ink-soft);padding:12px;">Không có ai vắng</td></tr>`);
-
-  const exNames = Object.keys(PERSON_EXCEPTIONS);
-  const tu = GIO_VAO_CHIEU_MOI.tu;
-  document.getElementById('exceptionNote').textContent =
-    `* Từ ${String(tu.getDate()).padStart(2,'0')}/${String(tu.getMonth()+1).padStart(2,'0')}/${tu.getFullYear()} giờ vào buổi chiều là ${GIO_VAO_CHIEU_MOI.gio}, giờ ra ${GIO_RA_MOI.gio} (thứ Bảy ${GIO_RA_MOI.thu7}) (ô cấu hình chỉ áp dụng cho các ngày trước đó).`
-    + (exNames.length ? ' Chế độ riêng: ' + exNames.map(n=>`${n} (${PERSON_EXCEPTIONS[n].lyDo}, được trễ thêm ${PERSON_EXCEPTIONS[n].extraPhut} phút)`).join('; ') : '');
-}
-
-function branchOverview(chinhanh){
-  const cfg = getConfig();
-  const rows = computeDerived(ATT.filter(r=>r.chinhanh===chinhanh && thangCua(r.ngay)===selectedMonth), cfg);
-  if(rows.length===0) return null;
-
-  const nvSet = new Set(rows.map(r=>r.manv));
-  const workingRows = rows.filter(r=>r.thu !== 'CN');
-  const nghiRows = workingRows.filter(r=>!r.cocong);
-  const tongCong = rows.filter(r=>r.cocong).length;
-  const soTre = rows.filter(r=>r.tresang).length + rows.filter(r=>r.trechieu).length;
-  const nvTreSet = new Set(rows.filter(r=>r.tresang || r.trechieu).map(r=>r.manv));
-  const ngayList = [...new Set(rows.map(r=>r.ngay))].sort(soSanhNgay);
-  const ngayCoDuLieu = ngayList.filter(d => rows.some(r => r.ngay===d && r.cocong));
-  const ngayCapNhat = ngayCoDuLieu.length ? ngayCoDuLieu[ngayCoDuLieu.length-1] : (ngayList.length ? ngayList[ngayList.length-1] : null);
-
-  const rowsHomNay = rows.filter(r=>r.ngay===ngayCapNhat);
-  const laChuNhat = rowsHomNay.some(r=>r.thu==='CN');
-  const nghiHomNay = laChuNhat ? 0 : rowsHomNay.filter(r=>!r.cocong).length;
-  const treHomNay = rowsHomNay.filter(r=>r.tresang).length + rowsHomNay.filter(r=>r.trechieu).length;
-
-  return {
-    chinhanh,
-    tongNV: nvSet.size,
-    nghiHomNay, treHomNay,
-    soNghi: nghiRows.length,
-    tongCongCanCham: workingRows.length,
-    tyLeNghi: workingRows.length ? nghiRows.length/workingRows.length*100 : 0,
-    soNVTre: nvTreSet.size,
-    tyLeNVTre: nvSet.size ? nvTreSet.size/nvSet.size*100 : 0,
-    soLuotTre: soTre,
-    tongCongThucTe: tongCong,
-    tyLeTreNgayCong: tongCong ? soTre/tongCong*100 : 0,
-    ngayCapNhat,
-  };
-}
-
-function renderBranchKPI(){
-  const cells = [];
-  BRANCHES_CO_DATA = new Set(ATT.filter(r=>thangCua(r.ngay)===selectedMonth).map(r=>r.chinhanh)); // chi nhánh có dữ liệu trong tháng đang xem
-
-  // Hang 1: pill chon chi nhanh
-  const COT = BRANCHES.filter(b=>BRANCHES_CO_DATA.has(b));
-  const chuaCo = BRANCHES.filter(b=>!BRANCHES_CO_DATA.has(b));
-  cells.push(`<div class="bg-blank">Bấm ô để chọn chi nhánh</div>`);
-  COT.forEach(b=>{
-    const active = b === selectedChinhanh;
-    if(!BRANCHES_CO_DATA.has(b)){
-      cells.push(`<div class="branch-pill disabled">
-        <div class="bp-name">${b}</div>
-        <div class="bp-pending">(đang cập nhật)</div>
-      </div>`);
-    } else {
-      const o = branchOverview(b);
-      cells.push(`<div class="branch-pill ${active?'active':''}" data-branch="${b}">
-        <div class="bp-name">${b}</div>
-        <div class="bp-num">${o.tongNV}</div>
-        <div class="bp-sub">nhân viên</div>
-      </div>`);
-    }
-  });
-
-  function metricRow(label, rowClass, getValueHtml){
-    cells.push(`<div class="bg-label ${rowClass||''}">${label}</div>`);
-    COT.forEach(b=>{
-      if(!BRANCHES_CO_DATA.has(b)){
-        cells.push(`<div class="bg-value empty ${rowClass||''}">–</div>`);
-      } else {
-        cells.push(`<div class="bg-value ${rowClass||''}">${getValueHtml(branchOverview(b))}</div>`);
-      }
-    });
-  }
-
-  // % chỉ tô màu khi vượt ngưỡng chú ý (canh) / xấu (xau) — ngưỡng hiển thị, đặt 28/10/2026
-  const pctNguong = (v, so, canh, xau) => `<span class="pct ${v>=xau?'t-xau':v>=canh?'t-canh':''}">(${v.toLocaleString('vi-VN',{maximumFractionDigits:0})}%)</span>`; // 22/11/2026: mọi tỷ lệ 0 chữ số thập phân
-  metricRow('Nghỉ/vắng trong ngày', '', o=>`${o.nghiHomNay}`);
-  metricRow('Đi trễ trong ngày', '', o=>`${o.treHomNay}`);
-
-  cells.push(`<div class="bg-full-divider"><span>Lũy kế tháng ${thangHienThi(selectedMonth)}</span></div>`);
-
-  metricRow('Ngày nghỉ / Tổng công', '', o=>`${o.soNghi}/${o.tongCongCanCham} ${pctNguong(o.tyLeNghi, 0, 10, 20)}`);
-  metricRow('NV đi trễ (%)', '', o=>`${o.soNVTre} ${pctNguong(o.tyLeNVTre, 0, 20, 40)}`);
-  metricRow('Trễ / tổng ngày làm', '', o=>`${o.soLuotTre}/${o.tongCongThucTe} ${pctNguong(o.tyLeTreNgayCong, 1, 10, 20)}`);
-  metricRow('Cập nhật', 'bg-updated', o=>`${o.ngayCapNhat ? fmtNgay(o.ngayCapNhat) : '–'}`);
-
-  const grid = document.getElementById('branchGrid');
-  grid.style.gridTemplateColumns = `170px repeat(${Math.max(COT.length,1)},1fr)`;
-  grid.innerHTML = cells.join('');
-  document.getElementById('branchNote').textContent = chuaCo.length ? `${chuaCo.join(', ')}: chưa có dữ liệu chấm công.` : '';
-
-  document.querySelectorAll('.branch-pill[data-branch]').forEach(card=>{
-    card.addEventListener('click', ()=>{
-      selectedChinhanh = card.dataset.branch;
-      renderAll();
-    });
   });
 }
 
@@ -753,73 +359,68 @@ function mergeDuplicateManv_(rows){
   return {rows: mergedRows, ambiguous};
 }
 
+// ── Nút chi nhánh / phòng ban + bảng (11/12/2026) ──
+let selectedPhong = '', DS_CN = [];
+const soNguoi = rows => new Set(rows.map(r=>r.manv)).size;
+function rowsCua(cn){
+  return mergeDuplicateManv_(computeDerived(ATT.filter(r=>r.chinhanh===cn && thangCua(r.ngay)===selectedMonth), getConfig())).rows;
+}
 function renderAll(){
-  const cfg = getConfig();
-  const chinhanh = selectedChinhanh;
   if(selectedMonth && !THANG_LIST.includes(selectedMonth)) selectedMonth = THANG_LIST[THANG_LIST.length-1];
-  const base = ATT.filter(r=>r.chinhanh===chinhanh && thangCua(r.ngay)===selectedMonth);
-  const rowsRaw = computeDerived(base, cfg);
-  const merged = mergeDuplicateManv_(rowsRaw);
-  const rows = merged.rows;
-  lastAmbiguousTrungTen = merged.ambiguous;
+  const theoCN = {};
+  DS_CN.forEach(b=>{ theoCN[b] = rowsCua(b); });
+  if(!(theoCN[selectedChinhanh] || []).length){ const co = DS_CN.find(b=>theoCN[b].length); if(co) selectedChinhanh = co; }
+  document.getElementById('cnNut').innerHTML = DS_CN.map(b=>
+    `<button type="button" class="nut${b===selectedChinhanh?' chon':''}" data-cn="${b}"${theoCN[b].length?'':' disabled'}>${b} <span class="sl">(${soNguoi(theoCN[b])})</span></button>`).join('');
 
-  renderBranchKPI();
+  const rowsCN = theoCN[selectedChinhanh] || [];
+  const phongNV = {};   // mã → phòng (như cách bảng nhóm: dòng đầu tiên của người đó)
+  rowsCN.forEach(r=>{ if(!(r.manv in phongNV)) phongNV[r.manv] = r.phong || 'Chưa khớp nhân sự'; });
+  const dem = {};
+  Object.values(phongNV).forEach(ph=>{ dem[ph] = (dem[ph] || 0) + 1; });
+  const dsPhong = Object.keys(dem).sort((a,b)=>(a==='Chưa khớp nhân sự') - (b==='Chưa khớp nhân sự') || a.localeCompare(b, 'vi'));
+  if(selectedPhong && !dem[selectedPhong]) selectedPhong = '';
+  document.getElementById('phongNut').innerHTML = rowsCN.length
+    ? [`<button type="button" class="nut${selectedPhong?'':' chon'}" data-phong="">Tất cả <span class="sl">(${Object.keys(phongNV).length})</span></button>`]
+      .concat(dsPhong.map(ph=>`<button type="button" class="nut${ph===selectedPhong?' chon':''}" data-phong="${ph}">${ph} <span class="sl">(${dem[ph]})</span></button>`)).join('')
+    : '';
 
-  const ngayList = [...new Set(rows.map(r=>r.ngay))].sort(soSanhNgay);
-  document.getElementById('subtitle').textContent = rows.length
+  const ngayList = [...new Set(rowsCN.map(r=>r.ngay))].sort(soSanhNgay);
+  document.getElementById('subtitle').textContent = rowsCN.length
     ? `Dữ liệu từ ${fmtNgay(ngayList[0])} đến ${fmtNgay(ngayList[ngayList.length-1])}`
     : 'Chưa có dữ liệu';
-  document.getElementById('cnSelect').value = chinhanh;
   const iT = THANG_LIST.indexOf(selectedMonth);
   document.getElementById('thangLabel').textContent = selectedMonth ? 'Tháng ' + thangHienThi(selectedMonth) : '–';
   document.getElementById('thangTruoc').disabled = iT <= 0;
   document.getElementById('thangSau').disabled = iT < 0 || iT >= THANG_LIST.length-1;
 
-  renderBangCong(rows);
-  populateTodaySelect(rows);
-  renderToday(rows);
-  renderChuaKhop(rows);
-  renderTrungVanTay();
-  renderThieuChamCong(rows, chinhanh);
-  demKiemTra();
-  danhSoMuc();
+  renderBangCong(selectedPhong ? rowsCN.filter(r=>phongNV[r.manv]===selectedPhong) : rowsCN);
 }
 
-// Nhóm "Kiểm tra dữ liệu": đếm số danh sách đang có người cần xem, ghi lên tiêu đề nhóm
-function demKiemTra(){
-  const n = ['chuaKhopPanel','trungVanTayPanel','thieuChamCongPanel']
-    .filter(id=>document.getElementById(id).style.display !== 'none').length;
-  document.getElementById('kiemTraDem').innerHTML = n ? `<span class="dem">· ${n} danh sách cần xem</span>` : '';
-}
-
-// Đánh lại số mục theo thứ tự các mục đang hiện (mục chưa khớp / trùng vân tay / thiếu chấm công tự ẩn khi không có gì)
-function danhSoMuc(){
-  let so = 0;
-  document.querySelectorAll('.wrap .chart-num').forEach(el=>{
-    const panel = el.closest('.panel');
-    if(panel && panel.style.display === 'none') return;
-    el.textContent = ++so;
-  });
-}
-
-
-['cfgGioVaoSang','cfgGioVaoChieu','cfgGioRaSang','cfgGioRaChieu','cfgNguong'].forEach(id=>{
-  document.getElementById(id).addEventListener('change', renderAll);
+document.getElementById('cnNut').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-cn]'); if(!b || b.disabled) return;
+  selectedChinhanh = b.dataset.cn; selectedPhong = ''; BC_CHON = null; renderAll();
 });
-document.getElementById('cnSelect').addEventListener('change', e=>{ selectedChinhanh = e.target.value; selectedDate = null; renderAll(); });
+document.getElementById('phongNut').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-phong]'); if(!b) return;
+  selectedPhong = b.dataset.phong; BC_CHON = null; renderAll();
+});
 document.getElementById('thangTruoc').addEventListener('click', ()=>doiThang(-1));
 document.getElementById('thangSau').addEventListener('click', ()=>doiThang(1));
 function doiThang(b){
   const i = THANG_LIST.indexOf(selectedMonth) + b;
   if(i < 0 || i >= THANG_LIST.length) return;
-  selectedMonth = THANG_LIST[i]; selectedDate = null; BC_CHON = null;
+  selectedMonth = THANG_LIST[i]; BC_CHON = null;
   renderAll();
 }
 document.getElementById('bcTim').addEventListener('input', ()=>renderAll());
-document.getElementById('todaySelect').addEventListener('change', (e)=>{
-  selectedDate = e.target.value;
-  renderAll();
-});
+
+(function(){
+  const tu = GIO_VAO_CHIEU_MOI.tu, ex = Object.keys(PERSON_EXCEPTIONS);
+  document.getElementById('gioChuan').textContent =
+    `Giờ chuẩn: vào 07:30, chiều ${GIO_VAO_CHIEU_MOI.gio}, về ${GIO_RA_MOI.gio} (thứ Bảy ${GIO_RA_MOI.thu7}); lệch quá ${getConfig().nguong} phút tính trễ/sớm.`
+    + (ex.length ? ' Chế độ riêng: ' + ex.map(n=>`${n} (${PERSON_EXCEPTIONS[n].lyDo}, trễ thêm ${PERSON_EXCEPTIONS[n].extraPhut} phút)`).join('; ') + '.' : '');
+})();
 
 async function loadAttendanceData(){
   try{
@@ -832,26 +433,12 @@ async function loadAttendanceData(){
   }catch(e){
     console.error('Lỗi tải chamcong.json:', e);
     ATT = [];
-    const sub = document.getElementById('subtitle');
-    if(sub) sub.textContent = 'Không tải được dữ liệu chấm công. Vui lòng thử lại sau.';
+    document.getElementById('subtitle').textContent = 'Không tải được dữ liệu chấm công. Vui lòng thử lại sau.';
   }
-  try{
-    const res2 = await fetch(NHANSU_JSON_URL_CHECK+'?t='+Date.now());
-    if(res2.ok){
-      const payload2 = await res2.json();
-      NHANSU_ACTIVE = (payload2.records && payload2.records.data) || [];
-    }
-  }catch(e){
-    console.error('Lỗi tải nhansu.json (chỉ ảnh hưởng mục đối chiếu ngược, không ảnh hưởng số liệu chính):', e);
-    NHANSU_ACTIVE = [];
-  }
-  BRANCHES_CO_DATA = new Set(ATT.map(r=>r.chinhanh));
+  const coDL = new Set(ATT.map(r=>r.chinhanh));
+  DS_CN = BRANCHES.filter(b=>coDL.has(b)).concat([...coDL].filter(b=>!BRANCHES.includes(b)));
   THANG_LIST = [...new Set(ATT.map(r=>thangCua(r.ngay)).filter(t=>/^\d{4}-\d{2}$/.test(t)))].sort();
   selectedMonth = THANG_LIST[THANG_LIST.length-1] || null;
-  const cs = document.getElementById('cnSelect');
-  const dsCN = BRANCHES.filter(b=>BRANCHES_CO_DATA.has(b)).concat([...BRANCHES_CO_DATA].filter(b=>!BRANCHES.includes(b)));
-  if(dsCN.length && !dsCN.includes(selectedChinhanh)) selectedChinhanh = dsCN[0];
-  cs.innerHTML = dsCN.map(b=>`<option value="${b}">${b}</option>`).join('');
   renderAll();
 }
 loadAttendanceData();
