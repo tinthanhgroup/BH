@@ -60,6 +60,10 @@
   .table-wrap.cao{max-height:420px;overflow:auto;border:none;border-radius:0;}
   .table-wrap.cao thead th{position:sticky;top:0;}
   .hang-2 .risk-grid{grid-template-columns:1fr;gap:8px;}
+  /* 11/12/2026: cột chi nhánh rộng bằng nhau (cột nhãn cố định, còn lại chia đều) */
+  #diaDiemTable{table-layout:fixed;width:100%;}
+  #diaDiemTable thead th:first-child{width:230px;}
+  #diaDiemTable td:first-child{white-space:nowrap;}
   #diaDiemTable td.vr{cursor:help;}
   #diaDiemTable .so-lon{font-family:var(--mono);font-size:18px;color:var(--navy);}
   tr.dong-tong td{border-top:1.5px solid var(--border);}
