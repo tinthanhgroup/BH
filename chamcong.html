@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <title>Chấm công Tín Thanh Group</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <link rel="stylesheet" href="chung.css">
 <style>
   /* Riêng trang Chấm công — phần chung ở chung.css (chuyển 28/10/2026) */
@@ -77,6 +76,46 @@
   /* 22/11/2026: số đếm cạnh tiêu đề là chữ phụ (13px, xám) */
   .panel h3 .dem,.panel summary .dem{font-size:13px;color:var(--muted);font-weight:400 !important;}
   .hang-ngay td:first-child{white-space:nowrap;}
+  /* Bảng công tháng (11/12/2026) */
+  .thang-nav{display:inline-flex;align-items:center;gap:6px;}
+  .thang-nav button{height:26px;min-width:26px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);cursor:pointer;font-size:14px;line-height:1;}
+  .thang-nav button:disabled{opacity:.35;cursor:not-allowed;}
+  .bc-cong-cu{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px;}
+  .bc-cong-cu input{height:30px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;width:200px;}
+  .bc-chu-giai{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .bc-chu-giai span[class^="s-"],.bc-chu-giai .o-cn{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:4px;margin-left:8px;}
+  .bc-chu-giai .o-cn{background:#eef0f3;}
+  .bc-wrap{overflow:auto;max-height:72vh;border:1px solid var(--border);border-radius:8px;}
+  table.bc{border-collapse:separate;border-spacing:0;font-size:12px;width:max-content;min-width:100%;}
+  .bc th,.bc td{padding:0;height:26px;min-width:27px;text-align:center;border-bottom:1px solid var(--border);border-right:1px solid #f1f2f5;font-variant-numeric:tabular-nums;}
+  .bc thead th{position:sticky;top:0;background:var(--head);z-index:2;cursor:default;font-weight:600;color:var(--muted);line-height:1.15;height:34px;}
+  .bc thead th:hover{background:var(--head);}
+  .bc thead th small{display:block;font-weight:400;font-size:10px;}
+  .bc td:empty::after{content:none;}
+  .bc .stt{position:sticky;left:0;z-index:1;background:#fff;min-width:34px;width:34px;color:var(--muted);}
+  .bc thead .stt{z-index:3;background:var(--head);}
+  .bc tr.nhom td.stt{background:var(--card2);}
+  .bc .ten{position:sticky;left:34px;background:#fff;text-align:left;padding:0 10px;min-width:180px;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1;border-right:1px solid var(--border);}
+  .bc thead .ten{z-index:3;background:var(--head);}
+  .bc tr.nhom td{background:var(--card2);color:var(--text);font-weight:600;text-align:left;padding:0 10px;height:24px;}
+  .bc tr.nhom td.ten{background:var(--card2);}
+  .bc th.cn,.bc td.cn{background:#eef0f3;}
+  .bc td.o{cursor:pointer;}
+  .bc td.o:hover{outline:2px solid var(--accent);outline-offset:-2px;}
+  .bc td.o.chon{outline:2px solid var(--accent);outline-offset:-2px;}
+  .bc td.tl{background:repeating-linear-gradient(135deg,#fff,#fff 4px,#f6f7f9 4px,#f6f7f9 8px);}
+  .bc .tong{min-width:46px;font-weight:600;background:var(--card2);color:var(--text);}
+  .bc thead th.tong{background:var(--head);}
+  .bc .tong.dau{border-left:1px solid var(--border);}
+  .s-X{color:#a3a9b4;}
+  .s-T{color:var(--amber);background:var(--amber-bg);font-weight:600;}
+  .s-S{color:var(--amber);font-weight:600;}
+  .s-1{color:var(--amber);background:var(--amber-bg);}
+  .s-H{color:var(--accent);background:var(--accent-soft);font-weight:600;}
+  .s-V{color:var(--red);background:var(--red-bg);font-weight:600;}
+  .bc .tong .xau{color:var(--red);} .bc .tong .canh{color:var(--amber);} .bc .tong .khong{color:var(--hint);font-weight:400;}
+  .bc-chi-tiet{font-size:12.5px;color:var(--text);margin-top:8px;min-height:18px;}
+  .bc-chi-tiet .sub{color:var(--muted);}
 </style>
 <link rel="stylesheet" href="giao-dien-1.css"><!-- Giao diện 1 – tinh tế (21/11/2026): nạp sau cùng để ghi đè -->
 </head>
@@ -85,13 +124,28 @@
 
   <div class="panel">
     <div class="ctx-bar">
-      <span>Đang xem <b id="ctxChiNhanh">…</b></span>
+      <label>Chi nhánh <select id="cnSelect"></select></label>
       <span class="ctx-sep">·</span>
-      <label>Ngày <select id="todaySelect"></select></label>
+      <span class="thang-nav"><button type="button" id="thangTruoc" title="Tháng trước">‹</button><b id="thangLabel">…</b><button type="button" id="thangSau" title="Tháng sau">›</button></span>
       <span class="ctx-sep">·</span>
       <span class="sub" id="subtitle"></span>
     </div>
-    <h3><span class="chart-num">1</span> So sánh chi nhánh</h3>
+    <h3><span class="chart-num">1</span> Bảng công tháng <span id="bcTieuDe" class="dem"></span></h3>
+    <p class="desc">Theo máy chấm công (chưa gồm nghỉ phép, công tác do HCNS ghi nhận). Bấm vào ô để xem giờ chấm.</p>
+    <div class="bc-cong-cu">
+      <input type="text" id="bcTim" placeholder="Tìm tên…">
+      <span class="bc-chu-giai"><span class="s-X">X</span> đủ công <span class="s-T">T</span> đi trễ <span class="s-S">S</span> về sớm <span class="s-1">1</span> chấm 1 lần <span class="s-H">½</span> nửa ngày <span class="s-V">V</span> vắng <span class="o-cn"></span> Chủ nhật</span>
+    </div>
+    <div class="bc-wrap"><table class="bc khong-stt" id="bcTable"></table></div>
+    <div class="bc-chi-tiet" id="bcChiTiet"></div>
+  </div>
+
+  <div class="panel">
+    <div class="ctx-bar">
+      <b>Trong ngày</b>
+      <label>Ngày <select id="todaySelect"></select></label>
+    </div>
+    <h3><span class="chart-num">2</span> So sánh chi nhánh</h3>
     <div class="branch-grid" id="branchGrid">
       <div class="bg-blank"></div>
       <div class="branch-pill disabled"><div class="bp-name">Đang tải…</div></div>
@@ -119,58 +173,6 @@
       </div>
     </div>
   </div>
-
-  <div class="panel">
-    <h3><span class="chart-num">4</span> Xu hướng 10 ngày gần nhất</h3>
-    <p class="desc">Lượt đi trễ và số người nghỉ mỗi ngày, toàn chi nhánh</p>
-    <div class="chart-box" style="height:240px;"><canvas id="chartTreTheoNgay"></canvas></div>
-  </div>
-
-  <div class="panel">
-    <h3><span class="chart-num">5</span> Theo phòng ban — lũy kế từ đầu tháng</h3>
-    <p class="desc">Phòng ban lấy theo file Tổng hợp nhân sự. Bấm tiêu đề cột để sắp xếp; mặc định theo số lượt trễ giảm dần.</p>
-    <table id="phongTable">
-      <thead><tr>
-        <th data-key="phong">Phòng ban</th>
-        <th data-key="sonv" class="num">Số NV</th>
-        <th data-key="tongcong" class="num">Ngày công</th>
-        <th data-key="sotresang" class="num">Trễ sáng</th>
-        <th data-key="sotrechieu" class="num">Trễ chiều</th>
-        <th data-key="sotre" class="num">Tổng lượt trễ</th>
-        <th data-key="tyle" class="num">Tỷ lệ trễ</th>
-        <th data-key="giotb" class="num">Giờ TB/công</th>
-        <th data-key="sosom" class="num">Về sớm</th>
-        <th data-key="sothieu" class="num">Thiếu chấm</th>
-      </tr></thead>
-      <tbody id="phongTbody"></tbody>
-    </table>
-  </div>
-
-  <details class="panel">
-    <summary><span class="chart-num">6</span> Nhân viên đi trễ — chi tiết</summary>
-    <p class="desc">Bấm tiêu đề cột để sắp xếp. Mặc định chỉ hiện người có ít nhất 1 lần đi trễ.</p>
-    <div class="search-box">
-      <input type="text" id="searchNV" placeholder="Tìm theo tên nhân viên...">
-      <select id="filterPhong"><option value="">Tất cả phòng ban</option></select>
-      <label class="checkbox-lbl"><input type="checkbox" id="onlyTre" checked> Chỉ hiện người có đi trễ</label>
-    </div>
-    <div class="table-wrap">
-    <table id="nvTable">
-      <thead><tr>
-        <th data-key="ten">Nhân viên</th>
-        <th data-key="phong">Phòng ban</th>
-        <th data-key="sotresang" class="num">Trễ sáng</th>
-        <th data-key="sotrechieu" class="num">Trễ chiều</th>
-        <th data-key="sotre" class="num">Tổng lượt trễ</th>
-        <th data-key="tyletre" class="num">Tỷ lệ trễ</th>
-        <th data-key="socong" class="num">Ngày công</th>
-        <th data-key="sosom" class="num">Về sớm</th>
-        <th data-key="sothieu" class="num">Thiếu chấm</th>
-      </tr></thead>
-      <tbody id="nvTbody"></tbody>
-    </table>
-    </div>
-  </details>
 
   <details class="panel" id="kiemTraPanel">
     <summary>Kiểm tra dữ liệu &amp; thiết lập giờ chuẩn <span id="kiemTraDem"></span></summary>
@@ -238,7 +240,6 @@
 
 
 <script>
-if(window.Chart){ Chart.defaults.font.family = "Inter, system-ui, sans-serif"; Chart.defaults.color = '#6b7280'; }
 let ATT = [];
 const CHAMCONG_JSON_URL = 'https://raw.githubusercontent.com/tinthanhgroup/BH/main/chamcong.json';
 let NHANSU_ACTIVE = []; // toàn bộ nhân sự đang làm việc, dùng để đối chiếu ngược (ai không có dữ liệu chấm công)
@@ -270,7 +271,6 @@ function ghiChuKhongCanChamCong(e){
   return '';
 }
 
-let sortState = { phong: {key:'sotre', dir:-1}, nv: {key:'sotre', dir:-1} };
 let selectedDate = null;
 let selectedChinhanh = 'Nha Trang';
 const BRANCHES = ['Nha Trang', 'Phú Yên', 'Đà Lạt', 'Bảo Lộc'];
@@ -295,12 +295,30 @@ function getConfig(){
 // Giờ vào chiều đổi theo thông báo giờ làm mới: từ tuần 40/2026 (T2 28/09/2026) là 13:15.
 // Ô cấu hình "Giờ vào buổi chiều" chỉ áp dụng cho các ngày TRƯỚC mốc này.
 const GIO_VAO_CHIEU_MOI = { tu: new Date(2026, 8, 28), gio: '13:15' };
-// chamcong.json đang ghi "ngay" dạng năm-NGÀY-tháng ("2026-21-09") — tự nhận lúc tải (phần giữa có số > 12)
-let NGAY_YDM = false;
+// "ngay" trong chamcong.json từng bị ghi năm-NGÀY-tháng ("2026-01-12" = 01/12) tùy file của chi nhánh
+// (Apps Script sửa 11/12/2026). Lúc tải, chuanHoaNgay_() tự nhận định dạng THEO TỪNG CHI NHÁNH rồi đổi về
+// yyyy-mm-dd; từ đó mọi nơi đọc thẳng ISO.
 function ngayDate(s){
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); if(!m) return null;
-  return NGAY_YDM ? new Date(+m[1], +m[3]-1, +m[2]) : new Date(+m[1], +m[2]-1, +m[3]);
+  return new Date(+m[1], +m[2]-1, +m[3]);
 }
+function chuanHoaNgay_(records){
+  const homNay = new Date(); homNay.setHours(23,59,59,0);
+  const theoCN = {};
+  records.forEach(r=>{ (theoCN[r.chinhanh] = theoCN[r.chinhanh] || []).push(r); });
+  Object.values(theoCN).forEach(ds=>{
+    const p = ds.map(r=>/^(\d{4})-(\d{2})-(\d{2})/.exec(r.ngay || ''));
+    const ok = p.filter(Boolean);
+    const isoHopLe = ok.every(m=>+m[2] <= 12), ydmHopLe = ok.every(m=>+m[3] <= 12);
+    const moiNhat = f => Math.max(...ok.map(f).filter(d=>d <= homNay).map(Number), 0);
+    let ydm = !isoHopLe && ydmHopLe;
+    if(isoHopLe && ydmHopLe) ydm = moiNhat(m=>new Date(+m[1], +m[3]-1, +m[2])) > moiNhat(m=>new Date(+m[1], +m[2]-1, +m[3]));
+    if(ydm) ds.forEach((r,i)=>{ const m = p[i]; if(m) r.ngay = m[1] + '-' + m[3] + '-' + m[2]; });
+  });
+  return records;
+}
+const thangCua = s => (s || '').slice(0, 7);   // "yyyy-mm" (sau chuanHoaNgay_)
+let THANG_LIST = [], selectedMonth = null;
 // Khoá sắp xếp yyyy-mm-dd (sắp chuỗi gốc năm-ngày-tháng sẽ sai thứ tự khi có nhiều tháng)
 function ngayKey(s){
   const d = ngayDate(s); if(!d) return s || '';
@@ -355,98 +373,6 @@ function computeDerived(rows, cfg){
 }
 
 
-
-function populateFilterOptions(rows){
-  const sel = document.getElementById('filterPhong');
-  const cur = sel.value;
-  const phongs = [...new Set(rows.map(r=>r.phong))].sort();
-  sel.innerHTML = '<option value="">Tất cả phòng ban</option>' + phongs.map(p=>`<option value="${p}">${p}</option>`).join('');
-  if(phongs.includes(cur)) sel.value = cur;
-}
-
-
-
-function aggByPhong(rows){
-  const map = {};
-  rows.forEach(r=>{
-    if(!map[r.phong]) map[r.phong] = {phong:r.phong, nvSet:new Set(), tongcong:0, tonggio:0, gioN:0, sotresang:0, sotrechieu:0, sosom:0, sothieu:0};
-    const g = map[r.phong];
-    g.nvSet.add(r.manv);
-    if(r.cocong) g.tongcong++;
-    if(r.sogiolam!==null){ g.tonggio+=r.sogiolam; g.gioN++; }
-    if(r.tresang) g.sotresang++;
-    if(r.trechieu) g.sotrechieu++;
-    if(r.vesom) g.sosom++;
-    if(r.thieucham) g.sothieu++;
-  });
-  return Object.values(map).map(g=>({
-    phong: g.phong, sonv: g.nvSet.size, tongcong: g.tongcong,
-    giotb: g.gioN ? g.tonggio/g.gioN : 0,
-    sotresang: g.sotresang, sotrechieu: g.sotrechieu, sotre: g.sotresang+g.sotrechieu,
-    sosom: g.sosom, sothieu: g.sothieu,
-    tyle: g.tongcong ? (g.sotresang+g.sotrechieu)/g.tongcong*100 : 0,
-  }));
-}
-
-function aggByNV(rows){
-  const map = {};
-  rows.forEach(r=>{
-    if(!map[r.manv]) map[r.manv] = {manv:r.manv, ten:r.ten_hr, phong:r.phong, to:r.to, socong:0, tonggio:0, gioN:0, sotresang:0, sotrechieu:0, sosom:0, sothieu:0, songay:0, chuaKhopNS: r.daNghiViec===null};
-    const g = map[r.manv];
-    g.songay++;
-    if(r.cocong) g.socong++;
-    if(r.sogiolam!==null){ g.tonggio+=r.sogiolam; g.gioN++; }
-    if(r.tresang) g.sotresang++;
-    if(r.trechieu) g.sotrechieu++;
-    if(r.vesom) g.sosom++;
-    if(r.thieucham) g.sothieu++;
-  });
-  return Object.values(map).map(g=>({
-    manv:g.manv, ten:g.ten, phong:g.phong, to:g.to, socong:g.socong,
-    tonggio: g.tonggio, giotb: g.gioN ? g.tonggio/g.gioN : 0,
-    sotresang: g.sotresang, sotrechieu: g.sotrechieu, sotre: g.sotresang+g.sotrechieu,
-    sosom:g.sosom, sothieu:g.sothieu,
-    tyletre: g.socong ? (g.sotresang+g.sotrechieu)/g.socong*100 : 0,
-    songayvang: g.songay - g.socong,
-    chuaKhopNS: g.chuaKhopNS,
-  }));
-}
-
-function sortRows(rows, key, dir){
-  return [...rows].sort((a,b)=>{
-    let va=a[key], vb=b[key];
-    if(typeof va==='string') return dir*va.localeCompare(vb);
-    return dir*((va??0)-(vb??0));
-  });
-}
-
-function renderPhongTable(rows){
-  let agg = aggByPhong(rows);
-  const maxTre = Math.max(1, ...agg.map(g=>g.sotre));
-  const st = sortState.phong;
-  agg = sortRows(agg, st.key, st.dir);
-  document.getElementById('phongTbody').innerHTML = agg.map(g=>`
-    <tr>
-      <td>${g.phong}</td>
-      <td class="num">${g.sonv}</td>
-      <td class="num">${g.tongcong}</td>
-      <td class="num">${g.sotresang}</td>
-      <td class="num">${g.sotrechieu}</td>
-      <td class="num">
-        <div class="bar-cell">
-          <span style="min-width:20px;text-align:right;color:${g.sotre>0?'var(--text)':'var(--muted)'}">${g.sotre}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${(g.sotre/maxTre*100).toFixed(0)}%"></div></div>
-        </div>
-      </td>
-      <td class="num">${g.tyle.toFixed(0)}%</td>
-      <td class="num">${g.giotb.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})}h</td>
-      <td class="num">${g.sosom}</td>
-      <td class="num">${g.sothieu}</td>
-    </tr>`).join('');
-  document.querySelectorAll('#phongTable th').forEach(th=>{
-    th.classList.toggle('sorted', th.dataset.key===st.key);
-  });
-}
 
 function renderThieuChamCong(rows, chinhanh){
   // Tập tên (chuẩn hoá) những người ĐÃ CÓ ít nhất 1 dòng trong chấm công của chi nhánh này
@@ -518,83 +444,6 @@ function renderChuaKhop(rows){
     </tr>`).join('') : '';
 }
 
-// Bảng nhân viên đi trễ: chỉ tô nhãn đỏ khi tổng lượt trễ từ mức này trở lên
-const NGUONG_TRE_NHIEU = 5;
-function renderNVTable(rows){
-  const search = document.getElementById('searchNV').value.trim().toLowerCase();
-  const filterPhong = document.getElementById('filterPhong').value;
-  const onlyTre = document.getElementById('onlyTre').checked;
-  let agg = aggByNV(rows);
-  if(search) agg = agg.filter(g=>g.ten.toLowerCase().includes(search));
-  if(filterPhong) agg = agg.filter(g=>g.phong===filterPhong);
-  if(onlyTre) agg = agg.filter(g=>g.sotre>0);
-  const st = sortState.nv;
-  agg = sortRows(agg, st.key, st.dir);
-  document.getElementById('nvTbody').innerHTML = agg.length ? agg.map(g=>`
-    <tr>
-      <td>${g.ten}</td>
-      <td>${g.phong}</td>
-      <td class="num">${g.sotresang}</td>
-      <td class="num">${g.sotrechieu}</td>
-      <td class="num">${g.sotre>=NGUONG_TRE_NHIEU?`<span class="badge bad">${g.sotre}</span>`:`<b>${g.sotre}</b>`}</td>
-      <td class="num">${g.tyletre.toFixed(0)}%</td>
-      <td class="num">${g.socong}</td>
-      <td class="num">${g.sosom}</td>
-      <td class="num">${g.sothieu}</td>
-    </tr>`).join('') : `<tr><td colspan="9" style="text-align:center;color:var(--ink-soft);padding:16px;">Không có ai khớp bộ lọc hiện tại</td></tr>`;
-  document.querySelectorAll('#nvTable th').forEach(th=>{
-    th.classList.toggle('sorted', th.dataset.key===st.key);
-  });
-}
-
-let chartTre;
-const barValueLabelPlugin = {
-  id: 'barValueLabelPlugin',
-  afterDatasetsDraw(chart) {
-    const {ctx} = chart;
-    chart.data.datasets.forEach((dataset, i) => {
-      const meta = chart.getDatasetMeta(i);
-      if(meta.hidden) return;
-      meta.data.forEach((bar, index) => {
-        const value = dataset.data[index];
-        if(value === null || value === undefined) return;
-        ctx.save();
-        ctx.fillStyle = dataset.labelColor || dataset.borderColor || dataset.backgroundColor;
-        ctx.font = "500 11px Inter, system-ui, sans-serif";
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText(value, bar.x, bar.y - 3);
-        ctx.restore();
-      });
-    });
-  }
-};
-
-function renderCharts(rows){
-  const ngayListDay = [...new Set(rows.map(r=>r.ngay))].sort(soSanhNgay).slice(-10);
-  const treTheoNgay = ngayListDay.map(d=> rows.filter(r=>r.ngay===d && r.ditre).length);
-  const nghiTheoNgay = ngayListDay.map(d=> rows.some(r=>r.ngay===d && r.thu==='CN') ? 0 : rows.filter(r=>r.ngay===d && !r.cocong).length);
-
-  if(chartTre) chartTre.destroy();
-  chartTre = new Chart(document.getElementById('chartTreTheoNgay'), {
-    type:'bar',
-    data:{
-      labels: ngayListDay.map(fmtNgayNgan),
-      datasets:[
-        { label:'Trễ', data:treTheoNgay, backgroundColor:'#3b5bdb', labelColor:'#6b7280', borderRadius:4, maxBarThickness:24 },
-        { label:'Nghỉ', data:nghiTheoNgay, backgroundColor:'#c5cdf0', labelColor:'#6b7280', borderRadius:4, maxBarThickness:24 },
-      ]
-    },
-    options: {
-      maintainAspectRatio:false,
-      plugins:{ legend:{display:true, position:'top', align:'end', labels:{boxWidth:10, font:{size:12}}} },
-      scales:{ y:{beginAtZero:true, ticks:{precision:0}, grid:{color:'#eef0f4'}}, x:{grid:{display:false}} },
-      layout:{ padding:{top:16} },
-    },
-    plugins:[barValueLabelPlugin],
-  });
-}
-
 function populateTodaySelect(rows){
   const ngayList = [...new Set(rows.map(r=>r.ngay))].sort(soSanhNgay);
   const ngayCoDuLieu = ngayList.filter(d => rows.some(r => r.ngay===d && r.cocong));
@@ -647,7 +496,7 @@ function renderToday(rows){
 
 function branchOverview(chinhanh){
   const cfg = getConfig();
-  const rows = computeDerived(ATT.filter(r=>r.chinhanh===chinhanh), cfg);
+  const rows = computeDerived(ATT.filter(r=>r.chinhanh===chinhanh && thangCua(r.ngay)===selectedMonth), cfg);
   if(rows.length===0) return null;
 
   const nvSet = new Set(rows.map(r=>r.manv));
@@ -683,6 +532,7 @@ function branchOverview(chinhanh){
 
 function renderBranchKPI(){
   const cells = [];
+  BRANCHES_CO_DATA = new Set(ATT.filter(r=>thangCua(r.ngay)===selectedMonth).map(r=>r.chinhanh)); // chi nhánh có dữ liệu trong tháng đang xem
 
   // Hang 1: pill chon chi nhanh
   const COT = BRANCHES.filter(b=>BRANCHES_CO_DATA.has(b));
@@ -721,7 +571,7 @@ function renderBranchKPI(){
   metricRow('Nghỉ/vắng trong ngày', '', o=>`${o.nghiHomNay}`);
   metricRow('Đi trễ trong ngày', '', o=>`${o.treHomNay}`);
 
-  cells.push(`<div class="bg-full-divider"><span>Lũy kế từ đầu tháng</span></div>`);
+  cells.push(`<div class="bg-full-divider"><span>Lũy kế tháng ${thangHienThi(selectedMonth)}</span></div>`);
 
   metricRow('Ngày nghỉ / Tổng công', '', o=>`${o.soNghi}/${o.tongCongCanCham} ${pctNguong(o.tyLeNghi, 0, 10, 20)}`);
   metricRow('NV đi trễ (%)', '', o=>`${o.soNVTre} ${pctNguong(o.tyLeNVTre, 0, 20, 40)}`);
@@ -740,6 +590,112 @@ function renderBranchKPI(){
     });
   });
 }
+
+// ── Bảng công tháng (11/12/2026): mỗi dòng 1 người (nhóm theo phòng ban), mỗi cột 1 ngày ──
+// Ký hiệu theo máy chấm công, ưu tiên: V vắng > ½ nửa ngày > 1 chấm 1 lần > T trễ > S về sớm > X đủ công.
+const THU_NGAN = ['CN','T2','T3','T4','T5','T6','T7'];
+const NGUONG_NUA_NGAY = '12:30';   // như bảng công HCNS (cham_cong_hcns.py): lần cuối < 12:30 → làm sáng; lần đầu ≥ 12:30 → làm chiều
+let BC_CHON = null, BC_DATA = {};
+// TVBH chỉ cần chấm 1 lần/ngày (như khối TVBH trong bảng công HCNS) → chấm 1 lần vẫn là đủ công, không xét về sớm
+const CHUC_VU_CHAM_1_LAN = ['TVBH', 'Trưởng nhóm Bán hàng'];
+// Lần đồng bộ gần nhất (updated_vn "dd/mm/yyyy HH:mm"): ngày đó chưa hết giờ làm thì chỉ xét vắng, trễ
+let DL_DEN = {ngay:'', gio:''};
+function ngayChuaXong(r){ return r && r.ngay === DL_DEN.ngay && DL_DEN.gio < '17:30'; }
+function thangHienThi(t){ return t ? t.slice(5,7) + '/' + t.slice(0,4) : '–'; }
+function kyHieuNgay(r, laCN){
+  if(!r) return '';
+  if(!r.cocong) return laCN ? '' : 'V';
+  if(ngayChuaXong(r)) return r.ditre ? 'T' : 'X';
+  const motLan = CHUC_VU_CHAM_1_LAN.includes(r.chucvu_hr);
+  if(motLan) return r.ditre ? 'T' : 'X';
+  const p = r.punches || [];
+  if(!laCN && p.length >= 2 && (p[p.length-1] < NGUONG_NUA_NGAY || p[0] >= NGUONG_NUA_NGAY)) return 'H';
+  if(r.thieucham) return '1';
+  if(r.ditre) return 'T';
+  if(r.vesom) return 'S';
+  return 'X';
+}
+function moTaNgay(r, kh){
+  if(!r) return 'Không có dòng chấm công';
+  const p = (r.punches || []).join(', ') || 'không chấm';
+  const v = [];
+  const xet = !ngayChuaXong(r) && !CHUC_VU_CHAM_1_LAN.includes(r.chucvu_hr);
+  if(kh === 'V') v.push('vắng, chưa có lý do');
+  if(kh === 'H') v.push('chỉ làm nửa ngày');
+  if(r.thieucham && xet) v.push('chỉ chấm 1 lần');
+  if(r.tresang) v.push('trễ sáng ' + r.phutTreSang + 'p');
+  if(r.trechieu) v.push('trễ chiều ' + r.phutTreChieu + 'p');
+  if(r.vesom && xet) v.push('về sớm');
+  return p + (v.length ? ' — ' + v.join(', ') : '') + (ngayChuaXong(r) ? ` <span class="sub">(dữ liệu đến ${DL_DEN.gio}, chưa hết ngày)</span>` : '');
+}
+function renderBangCong(rows){
+  const tb = document.getElementById('bcTable');
+  if(!selectedMonth || !rows.length){
+    tb.innerHTML = '<tr><td style="padding:16px;color:var(--muted);">Chưa có dữ liệu tháng này</td></tr>';
+    document.getElementById('bcTieuDe').textContent = '';
+    document.getElementById('bcChiTiet').textContent = '';
+    return;
+  }
+  const y = +selectedMonth.slice(0,4), m = +selectedMonth.slice(5,7);
+  const soNgay = new Date(y, m, 0).getDate();
+  const ngayCoDL = rows.filter(r=>r.cocong).map(r=>ngayDate(r.ngay).getDate());
+  const ngayCuoi = ngayCoDL.length ? Math.max(...ngayCoDL) : 0;
+  const tim = document.getElementById('bcTim').value.trim().toLowerCase();
+
+  const nguoi = {};
+  rows.forEach(r=>{
+    const k = r.manv;
+    if(!nguoi[k]) nguoi[k] = {manv:k, ten:r.ten_hr || r.ten, phong:r.phong || '', ngay:{}};
+    // 1 người nhiều mã (đã gộp ở mergeDuplicateManv_): cùng ngày có thể có 2 dòng → giữ dòng có công, nhiều lượt chấm hơn
+    const d = ngayDate(r.ngay).getDate(), cu = nguoi[k].ngay[d];
+    if(!cu || (r.cocong && !cu.cocong) || (r.cocong === cu.cocong && (r.sopunch||0) > (cu.sopunch||0))) nguoi[k].ngay[d] = r;
+  });
+  let ds = Object.values(nguoi);
+  if(tim) ds = ds.filter(n=>(n.ten || '').toLowerCase().includes(tim));
+  const tenPhong = n => n.phong || 'Chưa khớp nhân sự';
+  ds.sort((a,b)=>(a.phong ? 0 : 1) - (b.phong ? 0 : 1) || tenPhong(a).localeCompare(tenPhong(b), 'vi') || (a.ten || '').localeCompare(b.ten || '', 'vi'));
+
+  const laCN = d => new Date(y, m-1, d).getDay() === 0;
+  let h = '<thead><tr><th class="stt">STT</th><th class="ten">Nhân viên</th>';
+  for(let d=1; d<=soNgay; d++) h += `<th class="${laCN(d)?'cn':''}">${d}<small>${THU_NGAN[new Date(y, m-1, d).getDay()]}</small></th>`;
+  h += '<th class="tong dau" title="Ngày có công (nửa ngày tính 0,5)">Công</th><th class="tong" title="Số lượt đi trễ (sáng + chiều)">Trễ</th><th class="tong" title="Số ngày về sớm">Sớm</th><th class="tong" title="Số ngày chỉ chấm 1 lần">1 lần</th><th class="tong" title="Số ngày vắng (không tính Chủ nhật)">Vắng</th></tr></thead><tbody>';
+  const so = (v, canh, xau) => v ? `<span class="${v>=xau?'xau':v>=canh?'canh':''}">${String(v).replace('.', ',')}</span>` : '<span class="khong">–</span>';
+  BC_DATA = {};
+  let phongTruoc = null, stt = 0;
+  ds.forEach(n=>{
+    if(tenPhong(n) !== phongTruoc){ phongTruoc = tenPhong(n); h += `<tr class="nhom"><td class="stt"></td><td class="ten">${phongTruoc}</td><td colspan="${soNgay+5}"></td></tr>`; }
+    let cong = 0, tre = 0, som = 0, mot = 0, vang = 0;
+    h += `<tr><td class="stt">${++stt}</td><td class="ten" title="${n.ten} · ${n.manv}">${n.ten}</td>`;
+    for(let d=1; d<=soNgay; d++){
+      const r = n.ngay[d], cn = laCN(d);
+      if(d > ngayCuoi){ h += `<td class="tl${cn?' cn':''}"></td>`; continue; }
+      const kh = kyHieuNgay(r, cn);
+      if(r && r.cocong) cong += kh === 'H' ? 0.5 : 1;
+      if(r){ tre += (r.tresang?1:0) + (r.trechieu?1:0); if(r.vesom && !ngayChuaXong(r) && !CHUC_VU_CHAM_1_LAN.includes(r.chucvu_hr)) som++; if(kh === '1') mot++; }
+      if(kh === 'V') vang++;
+      const id = n.manv + '|' + d;
+      BC_DATA[id] = {n, d, r, kh};
+      h += `<td class="o${cn?' cn':''}${kh?' s-'+kh:''}${BC_CHON===id?' chon':''}" data-id="${id}">${kh === 'H' ? '½' : kh}</td>`;
+    }
+    h += `<td class="tong dau">${so(cong, 1e9, 1e9)}</td><td class="tong">${so(tre, 3, 5)}</td><td class="tong">${so(som, 3, 5)}</td><td class="tong">${so(mot, 2, 4)}</td><td class="tong">${so(vang, 1, 3)}</td></tr>`;
+  });
+  tb.innerHTML = h + '</tbody>';
+  document.getElementById('bcTieuDe').textContent = `· ${ds.length} người · dữ liệu đến ${String(ngayCuoi).padStart(2,'0')}/${thangHienThi(selectedMonth)}`;
+  hienChiTiet();
+}
+function hienChiTiet(){
+  const el = document.getElementById('bcChiTiet'), o = BC_CHON && BC_DATA[BC_CHON];
+  if(!o){ el.innerHTML = '<span class="sub">Bấm vào một ô để xem giờ chấm của ngày đó.</span>'; return; }
+  const y = +selectedMonth.slice(0,4), m = +selectedMonth.slice(5,7);
+  el.innerHTML = `<b>${o.n.ten}</b> <span class="sub">· ${THU_NGAN[new Date(y, m-1, o.d).getDay()]} ${String(o.d).padStart(2,'0')}/${thangHienThi(selectedMonth)} ·</span> ${moTaNgay(o.r, o.kh)}`;
+}
+document.getElementById('bcTable').addEventListener('click', e=>{
+  const td = e.target.closest('td.o'); if(!td) return;
+  BC_CHON = td.dataset.id;
+  document.querySelectorAll('#bcTable td.chon').forEach(x=>x.classList.remove('chon'));
+  td.classList.add('chon');
+  hienChiTiet();
+});
 
 let lastAmbiguousTrungTen = [];
 
@@ -797,7 +753,8 @@ function mergeDuplicateManv_(rows){
 function renderAll(){
   const cfg = getConfig();
   const chinhanh = selectedChinhanh;
-  const base = ATT.filter(r=>r.chinhanh===chinhanh);
+  if(selectedMonth && !THANG_LIST.includes(selectedMonth)) selectedMonth = THANG_LIST[THANG_LIST.length-1];
+  const base = ATT.filter(r=>r.chinhanh===chinhanh && thangCua(r.ngay)===selectedMonth);
   const rowsRaw = computeDerived(base, cfg);
   const merged = mergeDuplicateManv_(rowsRaw);
   const rows = merged.rows;
@@ -809,17 +766,18 @@ function renderAll(){
   document.getElementById('subtitle').textContent = rows.length
     ? `Dữ liệu từ ${fmtNgay(ngayList[0])} đến ${fmtNgay(ngayList[ngayList.length-1])}`
     : 'Chưa có dữ liệu';
-  document.getElementById('ctxChiNhanh').textContent = chinhanh;
+  document.getElementById('cnSelect').value = chinhanh;
+  const iT = THANG_LIST.indexOf(selectedMonth);
+  document.getElementById('thangLabel').textContent = selectedMonth ? 'Tháng ' + thangHienThi(selectedMonth) : '–';
+  document.getElementById('thangTruoc').disabled = iT <= 0;
+  document.getElementById('thangSau').disabled = iT < 0 || iT >= THANG_LIST.length-1;
 
-  populateFilterOptions(rows);
+  renderBangCong(rows);
   populateTodaySelect(rows);
   renderToday(rows);
-  renderPhongTable(rows);
-  renderNVTable(rows);
   renderChuaKhop(rows);
   renderTrungVanTay();
   renderThieuChamCong(rows, chinhanh);
-  renderCharts(rows);
   demKiemTra();
   danhSoMuc();
 }
@@ -842,29 +800,19 @@ function danhSoMuc(){
 }
 
 
-document.querySelectorAll('#phongTable th').forEach(th=>{
-  th.addEventListener('click', ()=>{
-    const key = th.dataset.key;
-    const st = sortState.phong;
-    st.dir = (st.key===key) ? -st.dir : -1;
-    st.key = key;
-    renderAll();
-  });
-});
-document.querySelectorAll('#nvTable th').forEach(th=>{
-  th.addEventListener('click', ()=>{
-    const key = th.dataset.key;
-    const st = sortState.nv;
-    st.dir = (st.key===key) ? -st.dir : -1;
-    st.key = key;
-    renderAll();
-  });
-});
-
-['cfgGioVaoSang','cfgGioVaoChieu','cfgGioRaSang','cfgGioRaChieu','cfgNguong','filterPhong','onlyTre'].forEach(id=>{
+['cfgGioVaoSang','cfgGioVaoChieu','cfgGioRaSang','cfgGioRaChieu','cfgNguong'].forEach(id=>{
   document.getElementById(id).addEventListener('change', renderAll);
 });
-document.getElementById('searchNV').addEventListener('input', renderAll);
+document.getElementById('cnSelect').addEventListener('change', e=>{ selectedChinhanh = e.target.value; selectedDate = null; renderAll(); });
+document.getElementById('thangTruoc').addEventListener('click', ()=>doiThang(-1));
+document.getElementById('thangSau').addEventListener('click', ()=>doiThang(1));
+function doiThang(b){
+  const i = THANG_LIST.indexOf(selectedMonth) + b;
+  if(i < 0 || i >= THANG_LIST.length) return;
+  selectedMonth = THANG_LIST[i]; selectedDate = null; BC_CHON = null;
+  renderAll();
+}
+document.getElementById('bcTim').addEventListener('input', ()=>renderAll());
 document.getElementById('todaySelect').addEventListener('change', (e)=>{
   selectedDate = e.target.value;
   renderAll();
@@ -875,8 +823,9 @@ async function loadAttendanceData(){
     const res = await fetch(CHAMCONG_JSON_URL+'?t='+Date.now());
     if(!res.ok) throw new Error('chamcong.json: HTTP '+res.status);
     const payload = await res.json();
-    ATT = payload.records || [];
-    NGAY_YDM = ATT.some(r => { const m = /^\d{4}-(\d{2})-/.exec(r.ngay || ''); return m && +m[1] > 12; });
+    ATT = chuanHoaNgay_(payload.records || []);
+    const mu = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})/.exec(payload.updated_vn || '');
+    if(mu) DL_DEN = {ngay: mu[3] + '-' + mu[2] + '-' + mu[1], gio: mu[4]};
   }catch(e){
     console.error('Lỗi tải chamcong.json:', e);
     ATT = [];
@@ -894,6 +843,12 @@ async function loadAttendanceData(){
     NHANSU_ACTIVE = [];
   }
   BRANCHES_CO_DATA = new Set(ATT.map(r=>r.chinhanh));
+  THANG_LIST = [...new Set(ATT.map(r=>thangCua(r.ngay)).filter(t=>/^\d{4}-\d{2}$/.test(t)))].sort();
+  selectedMonth = THANG_LIST[THANG_LIST.length-1] || null;
+  const cs = document.getElementById('cnSelect');
+  const dsCN = BRANCHES.filter(b=>BRANCHES_CO_DATA.has(b)).concat([...BRANCHES_CO_DATA].filter(b=>!BRANCHES.includes(b)));
+  if(dsCN.length && !dsCN.includes(selectedChinhanh)) selectedChinhanh = dsCN[0];
+  cs.innerHTML = dsCN.map(b=>`<option value="${b}">${b}</option>`).join('');
   renderAll();
 }
 loadAttendanceData();

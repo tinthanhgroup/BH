@@ -33,6 +33,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 11/12/2026 | Chấm công: bảng công tháng (người × ngày, chuyển tháng theo lịch), giữ khối Trong ngày, bỏ xu hướng/phòng ban/NV; `.gs` giữ 2 tháng + sửa ngày đảo (docs/module-chamcong.md). Chờ dán `.gs` vào Apps Script |
 | 09/12/2026 | Chuyển `2. Dat hang/` (33 file) và `docs/quy-tac-dat-hang.md` sang project Drive `36. Dat hang` (README = quy tắc đặt hàng); việc đặt hàng, CV 04 chuyển STATUS sang đó |
 | 07/12/2026 | Bỏ việc "Đặt bổ sung T10 (23 xe)": T10, T11 không đặt bổ sung (anh Khanh xác nhận, rà soát 07/12 #8) |
 | 05/12/2026 | Chính sách HTV: thêm CV 165/2026 (thúc đẩy bán hàng T12, 01–31/12), đánh dấu quan trọng; `POLICY_LATEST_UPDATE` = 04/12 |
@@ -52,4 +53,3 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 | 23/11/2026 | KQKD (tab 9) chuyển sang Giao diện 1 sau chấm điểm 5,2/10: `kqkd.html` (font Inter, màu, khung mật khẩu) + khối ghi đè trong `dash_kqkd_khung.html`, STT bảng Xếp hạng, màu sơ đồ dòng tiền; chờ chạy lại `bh_kqkd.py` với mật khẩu thật rồi push; xem `docs/module-kqkd.md` |
 | 22/11/2026 | Nhân sự: bỏ dòng cảnh báo hợp đồng đầu trang |
 | 22/11/2026 | Nhân sự (4.1): bỏ mục "Điểm nóng nhân sự" (trùng bảng 1), các mục sau đánh lại số; danh sách HĐ không tô đỏ dòng đã hết hạn; xem `docs/module-nhansu.md` |
-| 22/11/2026 | Tab 4–9: thêm lại cột STT cho mọi bảng danh sách (người dùng chốt, thay quyết định bỏ STT 21/11), tự đánh bằng CSS trong `giao-dien-1.css`; sửa chung sau chấm điểm (ô trống "–", bỏ kẻ dọc/chữ nghiêng, chữ SVG 12px, 4 nhãn lệch màu); xem `docs/giao-dien-va-phan-quyen.md` |
