@@ -791,12 +791,117 @@
      "gtTuan": 21409920,
      "gtThang": 167735981
     }
+   },
+   "2026-12-12": {
+    "trongHan": 277309695,
+    "qh30": 96718139,
+    "qhTren30": 13042080,
+    "qhTren3t": 8479876,
+    "donVi": [
+     {
+      "ten": "BẢO HIỂM MIC PHÚ YÊN",
+      "trongHan": 10266156,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM PJICO PHÚ YÊN",
+      "trongHan": 26383320,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO MINH PHÚ YÊN",
+      "trongHan": 110522534,
+      "qh30": 10897848,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO VIỆT PHÚ YÊN",
+      "trongHan": 46485408,
+      "qh30": 18059352,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM BẢO LONG- CÔNG TY BẢO HIỂM BẢO LONG PHÚ YÊN",
+      "trongHan": 13547533,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM NGÂN HÀNG NÔNG NGHIỆP - CHI NHÁNH BÌNH ĐỊNH",
+      "trongHan": 18198000,
+      "qh30": 17485200,
+      "qhTren30": 13042080,
+      "qhTren3t": 4756536
+     },
+     {
+      "ten": "BẢO HIỂM DBV - CHI NHÁNH TRUNG TRUNG BỘ",
+      "trongHan": 22042044,
+      "qh30": 50275739,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM DBV-CHI NHÁNH BÌNH ĐỊNH",
+      "trongHan": 9368460,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM TASCO",
+      "trongHan": 13979520,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM PVI - CHI NHÁNH BẢO HIỂM PVI GIA LAI",
+      "trongHan": 0,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 3723340
+     },
+     {
+      "ten": "BẢO HIỂM AAA - CHI NHÁNH KHÁNH HÒA",
+      "trongHan": 2419200,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM HÙNG VƯƠNG - CHI NHÁNH BÌNH ĐỊNH",
+      "trongHan": 1559520,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM LPBANK - CHI NHÁNH NAM TRUNG BỘ",
+      "trongHan": 2538000,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     }
+    ],
+    "xuatHS": {
+     "slTuan": 12,
+     "slThang": 12,
+     "gtTuan": 98251815,
+     "gtThang": 118240095
+    }
    }
   },
   "nguongMienPhi": 90000000
  },
- "updated_at": "2026-12-01T08:49:28.055Z",
- "updated_vn": "01/12/2026 15:49",
+ "updated_at": "2026-12-12T07:49:26.962Z",
+ "updated_vn": "12/12/2026 14:49",
  "nguon_file": "Cong no bao hiem  .xlsx",
- "nguon_cap_nhat": "01/12/2026 14:53"
+ "nguon_cap_nhat": "12/12/2026 14:21"
 }
