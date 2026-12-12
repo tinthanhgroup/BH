@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T08:37:03+07:00",
+ "updated_at": "2026-12-12T11:37:03+07:00",
  "nguon": "sheet",
  "branches": [
   {
@@ -5201,7 +5201,7 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "2. Phát sinh không thường xuyên",
      "maTCT": "",
      "nguoiCapNhat": "",
      "nhom": "CSKH"
@@ -5230,7 +5230,7 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "2. Phát sinh không thường xuyên",
      "maTCT": "",
      "nguoiCapNhat": "",
      "nhom": "CSKH"
@@ -5259,7 +5259,36 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "2. Phát sinh không thường xuyên",
+     "maTCT": "",
+     "nguoiCapNhat": "",
+     "nhom": "CSKH"
+    },
+    {
+     "boPhan": "VP",
+     "dong": 44,
+     "ma": "CSKH-036",
+     "nguon": "Bộ phận bổ sung",
+     "thang": 12,
+     "linhVuc": "",
+     "noiDung": "Đối chiếu KPI CSKH cùng HTV ( Chỉ tiêu hoàn thành 100%)",
+     "phuTrach": "Hưởng",
+     "han": "",
+     "hanRaw": "",
+     "trangThai": "Hoàn thành",
+     "capNhat": "",
+     "tuanCN": 50,
+     "vuongMac": "",
+     "deXuat": "",
+     "keHoach": "",
+     "ngayHT": "",
+     "ngayHTRaw": "",
+     "ketQua": "",
+     "trongTamTuan": "",
+     "ghiChuGD": "",
+     "gdXuLy": "",
+     "duyetTT": "",
+     "loaiHD": "2. Phát sinh không thường xuyên",
      "maTCT": "",
      "nguoiCapNhat": "",
      "nhom": "CSKH"
