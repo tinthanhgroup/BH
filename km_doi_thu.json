@@ -1,5 +1,5 @@
 {
-  "updated_vn": "13/12/2026 09:30",
+  "updated_vn": "14/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -247,6 +247,10 @@
   ],
   "thay_doi": [
     {
+      "ngay": "2026-12-14",
+      "noi_dung": "Không có KM mới, đổi hay hết hạn. VinFast \"Vì tương lai xanh\" lần 2 (VF 6 ưu đãi tới 9%) hết 19/12/2026, chưa thấy tin gia hạn. TikTok bị chặn cả 16 từ khóa, không có video mới."
+    },
+    {
       "ngay": "2026-12-13",
       "noi_dung": "Không có KM mới, đổi hay hết hạn về mức tiền. Ford: phần quà Giáng sinh (bốc thăm, 03–12/12/2026) đã hết hạn; KM Territory chính vẫn đến 31/12/2026. TikTok bị chặn cả 16 từ khóa, không có video mới."
     },
@@ -361,10 +365,6 @@
     {
       "ngay": "2026-11-09",
       "noi_dung": "Không có KM mới, đổi hay hết hạn"
-    },
-    {
-      "ngay": "2026-11-08",
-      "noi_dung": "Không có KM mới, đổi hay hết hạn"
     }
   ],
   "nguon": [
@@ -373,49 +373,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-13"
+      "ngay": "2026-12-14"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-13"
+      "ngay": "2026-12-14"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-13"
+      "ngay": "2026-12-14"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-13"
+      "ngay": "2026-12-14"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-13"
+      "ngay": "2026-12-14"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-13"
+      "ngay": "2026-12-14"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-13"
+      "ngay": "2026-12-14"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -436,7 +436,7 @@
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-13"
+      "ngay": "2026-12-14"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
