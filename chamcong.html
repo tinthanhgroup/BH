@@ -24,14 +24,13 @@
   /* 15/12/2026: cao 25px (người dùng chốt), bo 6px như nút lọc chung */
   .nut{height:25px;padding:0 10px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);font-size:12px;cursor:pointer;white-space:nowrap;}
   .nut:hover{border-color:var(--accent);}
-  .nut.chon{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:500 !important;}
+  /* 15/12/2026: nút đang chọn tô đặc như .filter-btn.active (trang 4.3, 4.4) */
+  .nut.chon{background:var(--accent);border-color:var(--accent);color:#fff;}
   .nut .sl{color:var(--muted);font-weight:400;}
-  .nut.chon .sl{color:inherit;}
+  .nut.chon .sl{color:rgba(255,255,255,.8);}
+  .vach{width:1px;height:18px;background:var(--border);margin:0 4px;}
   .nut:disabled{opacity:.45;cursor:not-allowed;}
   /* Bảng công tháng (11/12/2026) */
-  .thang-nav{display:inline-flex;align-items:center;gap:6px;}
-  .thang-nav button{height:25px;min-width:25px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);cursor:pointer;font-size:13px;line-height:1;}
-  .thang-nav button:disabled{opacity:.35;cursor:not-allowed;}
   .bc-cong-cu{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px;}
   .bc-cong-cu input{height:30px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;width:200px;}
   .bc-chu-giai{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
@@ -82,9 +81,9 @@
   <div class="panel">
     <div class="ctx-bar">
       <div class="nut-nhom" id="cnNut"></div>
-      <span class="ctx-sep">·</span>
-      <span class="thang-nav"><button type="button" id="thangTruoc" title="Tháng trước">‹</button><b id="thangLabel">…</b><button type="button" id="thangSau" title="Tháng sau">›</button></span>
-      <span class="ctx-sep">·</span>
+      <span class="vach"></span>
+      <div class="nut-nhom" id="thangNut"></div>
+      <span class="vach"></span>
       <span class="sub" id="subtitle"></span>
     </div>
     <div class="nut-nhom" id="phongNut"></div>
@@ -393,10 +392,8 @@ function renderAll(){
   document.getElementById('subtitle').textContent = rowsCN.length
     ? `Dữ liệu đến ${fmtNgay(ngayList[ngayList.length-1])}`
     : 'Chưa có dữ liệu';
-  const iT = THANG_LIST.indexOf(selectedMonth);
-  document.getElementById('thangLabel').textContent = selectedMonth ? 'Tháng ' + thangHienThi(selectedMonth) : '–';
-  document.getElementById('thangTruoc').disabled = iT <= 0;
-  document.getElementById('thangSau').disabled = iT < 0 || iT >= THANG_LIST.length-1;
+  document.getElementById('thangNut').innerHTML = THANG_LIST.map(t=>
+    `<button type="button" class="nut${t===selectedMonth?' chon':''}" data-thang="${t}">Tháng ${thangHienThi(t)}</button>`).join('');
 
   renderBangCong(selectedPhong ? rowsCN.filter(r=>phongNV[r.manv]===selectedPhong) : rowsCN);
 }
@@ -409,14 +406,10 @@ document.getElementById('phongNut').addEventListener('click', e=>{
   const b = e.target.closest('button[data-phong]'); if(!b) return;
   selectedPhong = b.dataset.phong; BC_CHON = null; renderAll();
 });
-document.getElementById('thangTruoc').addEventListener('click', ()=>doiThang(-1));
-document.getElementById('thangSau').addEventListener('click', ()=>doiThang(1));
-function doiThang(b){
-  const i = THANG_LIST.indexOf(selectedMonth) + b;
-  if(i < 0 || i >= THANG_LIST.length) return;
-  selectedMonth = THANG_LIST[i]; BC_CHON = null;
-  renderAll();
-}
+document.getElementById('thangNut').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-thang]'); if(!b) return;
+  selectedMonth = b.dataset.thang; BC_CHON = null; renderAll();
+});
 document.getElementById('bcTim').addEventListener('input', ()=>renderAll());
 
 (function(){
