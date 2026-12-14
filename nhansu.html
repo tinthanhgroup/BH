@@ -59,6 +59,7 @@
   .khoi-sau{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);}
   .table-wrap.cao{max-height:420px;overflow:auto;border:none;border-radius:0;}
   .table-wrap.cao thead th{position:sticky;top:0;}
+  #bienDongWrap{max-height:276px;} /* 15/12/2026: hiện 6 dòng, còn lại cuộn (JS khopSauDong chỉnh theo chiều cao thật) */
   .hang-2 .risk-grid{grid-template-columns:1fr;gap:8px;}
   /* 11/12/2026: cột chi nhánh rộng bằng nhau (cột nhãn cố định, còn lại chia đều) */
   #diaDiemTable{table-layout:fixed;width:100%;}
@@ -180,7 +181,7 @@
     <div class="panel">
       <h3><span class="chart-num">2</span> Biến động 45 ngày gần nhất</h3>
       <p class="desc">Nhận việc / nghỉ việc trên toàn hệ thống</p>
-      <div class="table-wrap cao">
+      <div class="table-wrap cao" id="bienDongWrap">
         <table>
           <thead><tr><th>Ngày</th><th>Loại</th><th>Nhân sự</th><th>Địa điểm</th><th>Khối</th><th>Chức vụ</th></tr></thead>
           <tbody id="bienDongTable"></tbody>
@@ -923,7 +924,21 @@ function renderBienDong(){
       <td>${e.khoi}</td>
       <td>${e.ghichu}</td>
     </tr>`).join('');
+  khopSauDong();
 }
+
+// Khung cuộn bảng Biến động vừa đúng tiêu đề + 6 dòng đầu (khi tab đang ẩn thì giữ max-height trong CSS)
+function khopSauDong(){
+  requestAnimationFrame(()=>{
+    const wrap = document.getElementById('bienDongWrap'); if(!wrap) return;
+    const th = wrap.querySelector('thead'); const rows = wrap.querySelectorAll('tbody tr');
+    if(!th || !th.offsetHeight) return;
+    let h = th.offsetHeight;
+    for(let i=0;i<Math.min(6,rows.length);i++) h += rows[i].offsetHeight;
+    wrap.style.maxHeight = (h+1)+'px';
+  });
+}
+window.addEventListener('resize', khopSauDong);
 
 function renderDinhBien(){
   const locs = ['Nha Trang','Phú Yên','Đà Lạt','Bảo Lộc'];
