@@ -12,7 +12,7 @@
   select:disabled{opacity:.45;cursor:not-allowed;}
   .panel h3 .accent, .panel summary .accent{color:inherit;}
   /* Thanh ngữ cảnh: chi nhánh + ngày đang xem (28/10/2026) */
-  .ctx-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--text);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);}
+  .ctx-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--text);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);}
   .ctx-bar .sub{font-size:12px;color:var(--muted);}
   .ctx-sep{color:var(--muted);}
   .ctx-bar select{margin-left:4px;}
@@ -20,44 +20,46 @@
   .panel h3 .dem,.panel summary .dem{font-size:13px;color:var(--muted);font-weight:400 !important;}
   /* Nút chọn chi nhánh, phòng ban (11/12/2026): kèm số người trong tháng đang xem */
   .nut-nhom{display:flex;flex-wrap:wrap;gap:6px;}
-  #phongNut{margin-bottom:14px;}
-  .nut{height:28px;padding:0 12px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--text);font-size:12.5px;cursor:pointer;white-space:nowrap;}
+  #phongNut{margin-bottom:16px;}
+  /* 15/12/2026: cao 25px (người dùng chốt), bo 6px như nút lọc chung */
+  .nut{height:25px;padding:0 10px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);font-size:12px;cursor:pointer;white-space:nowrap;}
   .nut:hover{border-color:var(--accent);}
-  .nut.chon{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600;}
+  .nut.chon{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:500 !important;}
   .nut .sl{color:var(--muted);font-weight:400;}
   .nut.chon .sl{color:inherit;}
   .nut:disabled{opacity:.45;cursor:not-allowed;}
   /* Bảng công tháng (11/12/2026) */
   .thang-nav{display:inline-flex;align-items:center;gap:6px;}
-  .thang-nav button{height:26px;min-width:26px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);cursor:pointer;font-size:14px;line-height:1;}
+  .thang-nav button{height:25px;min-width:25px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);cursor:pointer;font-size:13px;line-height:1;}
   .thang-nav button:disabled{opacity:.35;cursor:not-allowed;}
-  .bc-cong-cu{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px;}
+  .bc-cong-cu{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px;}
   .bc-cong-cu input{height:30px;padding:0 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;width:200px;}
   .bc-chu-giai{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
   .bc-chu-giai span[class^="s-"],.bc-chu-giai .o-cn{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:4px;margin-left:8px;}
   .bc-chu-giai .o-cn{background:#eef0f3;}
+  #gioChuan{margin-left:8px;border-bottom:1px dotted var(--muted);cursor:help;}
   /* 11/12/2026: vừa khung, không cuộn ngang/dọc (người dùng chốt); tiêu đề dính khi kéo trang. Màn hình hẹp mới cuộn ngang. */
   .bc-wrap{border:1px solid var(--border);border-radius:8px;}
   @media (max-width:1100px){ .bc-wrap{overflow-x:auto;} table.bc{width:max-content;} }
-  table.bc{border-collapse:separate;border-spacing:0;font-size:12px;width:100%;table-layout:fixed;}
+  table.bc{border-collapse:separate;border-spacing:0;font-size:13px;width:100%;table-layout:fixed;}
   .bc th,.bc td{padding:0;height:26px;min-width:0;overflow:hidden;text-align:center;border-bottom:1px solid var(--border);border-right:1px solid #f1f2f5;font-variant-numeric:tabular-nums;}
   .bc thead th{position:sticky;top:0;background:var(--head);z-index:2;cursor:default;font-weight:600;color:var(--muted);line-height:1.15;height:34px;}
   .bc thead th:hover{background:var(--head);}
-  .bc thead th small{display:block;font-weight:400;font-size:9.5px;}
-  .bc thead th.tong{font-size:11px;}
+  .bc thead th small{display:block;font-weight:400;font-size:12px;}
+  .bc thead th{font-size:12px;}
   .bc td:empty::after{content:none;}
-  .bc .stt{position:sticky;left:0;z-index:1;background:#fff;width:32px;color:var(--muted);}
+  .bc .stt{position:sticky;left:0;z-index:1;background:#fff;width:32px;color:var(--muted);font-size:12px;text-align:right;padding-right:8px;box-sizing:border-box;}
   .bc thead .stt{z-index:3;background:var(--head);}
   .bc tr.nhom td.stt{background:var(--card2);}
-  .bc .ten{position:sticky;left:32px;background:#fff;text-align:left;padding:0 8px;width:172px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1;border-right:1px solid var(--border);}
+  .bc .ten{position:sticky;left:32px;background:#fff;text-align:left;padding:0 8px;width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1;border-right:1px solid var(--border);}
   .bc thead .ten{z-index:3;background:var(--head);}
-  .bc tr.nhom td{background:var(--card2);color:var(--text);font-weight:600;text-align:left;padding:0 10px;height:24px;}
+  .bc tr.nhom td{background:var(--card2);color:var(--text);font-weight:500 !important;text-align:left;padding:0 10px;height:24px;}
   .bc tr.nhom td.ten{background:var(--card2);}
   .bc th.cn,.bc td.cn{background:#eef0f3;}
   .bc td.o{cursor:pointer;}
   .bc td.o:hover{outline:2px solid var(--accent);outline-offset:-2px;}
   .bc td.o.chon{outline:2px solid var(--accent);outline-offset:-2px;}
-  .bc td.tl{background:repeating-linear-gradient(135deg,#fff,#fff 4px,#f6f7f9 4px,#f6f7f9 8px);}
+  .bc td.tl{background:#fafbfc;}
   .bc .tong{width:40px;font-weight:600;background:var(--card2);color:var(--text);}
   .bc thead th.tong{background:var(--head);}
   .bc .tong.dau{border-left:1px solid var(--border);}
@@ -65,10 +67,10 @@
   .s-T{color:var(--amber);background:var(--amber-bg);font-weight:600;}
   .s-S{color:var(--amber);font-weight:600;}
   .s-1{color:var(--amber);background:var(--amber-bg);}
-  .s-H{color:var(--accent);background:var(--accent-soft);font-weight:600;}
+  .s-H{color:#4b5563;background:#f2f3f5;}
   .s-V{color:var(--red);background:var(--red-bg);font-weight:600;}
   .bc .tong .xau{color:var(--red);} .bc .tong .canh{color:var(--amber);} .bc .tong .khong{color:var(--hint);font-weight:400;}
-  .bc-chi-tiet{font-size:12.5px;color:var(--text);margin-top:8px;min-height:18px;}
+  .bc-chi-tiet{font-size:13px;color:var(--text);margin-bottom:8px;min-height:20px;}
   .bc-chi-tiet .sub{color:var(--muted);}
 </style>
 <link rel="stylesheet" href="giao-dien-1.css"><!-- Giao diện 1 – tinh tế (21/11/2026): nạp sau cùng để ghi đè -->
@@ -85,15 +87,15 @@
       <span class="sub" id="subtitle"></span>
     </div>
     <div class="nut-nhom" id="phongNut"></div>
-    <h3>Bảng công tháng <span id="bcTieuDe" class="dem"></span></h3>
-    <p class="desc">Theo máy chấm công (chưa gồm nghỉ phép, công tác do HCNS ghi nhận). Bấm vào ô để xem giờ chấm. <span id="gioChuan"></span></p>
+    <h3>Bảng công tháng</h3>
+    <p class="desc">Theo máy chấm công, chưa gồm nghỉ phép và công tác.</p>
 
     <div class="bc-cong-cu">
       <input type="text" id="bcTim" placeholder="Tìm tên…">
-      <span class="bc-chu-giai"><span class="s-X">X</span> đủ công <span class="s-T">T</span> đi trễ <span class="s-S">S</span> về sớm <span class="s-1">1</span> chấm 1 lần <span class="s-H">½</span> nửa ngày <span class="s-V">V</span> vắng <span class="o-cn"></span> Chủ nhật</span>
+      <span class="bc-chu-giai"><span class="s-X">X</span> đủ công <span class="s-T">T</span> đi trễ <span class="s-S">S</span> về sớm <span class="s-1">1</span> chấm 1 lần <span class="s-H">½</span> nửa ngày <span class="s-V">V</span> vắng <span class="o-cn"></span> Chủ nhật <span id="gioChuan">Giờ chuẩn</span></span>
     </div>
-    <div class="bc-wrap"><table class="bc khong-stt" id="bcTable"></table></div>
     <div class="bc-chi-tiet" id="bcChiTiet"></div>
+    <div class="bc-wrap"><table class="bc khong-stt" id="bcTable"></table></div>
   </div>
 
 </div>
@@ -224,24 +226,25 @@ function kyHieuNgay(r, laCN){
   if(r.vesom) return 'S';
   return 'X';
 }
+// Mô tả 1 ngày, viết liền (15/12/2026): "chấm 07:36, 17:05, trễ sáng 6 phút"
 function moTaNgay(r, kh){
   if(!r) return 'Không có dòng chấm công';
-  const p = (r.punches || []).join(', ') || 'không chấm';
-  const v = [];
+  const p = (r.punches || []).join(', ');
+  const v = [p ? 'chấm ' + p : 'không chấm'];
   const xet = !ngayChuaXong(r) && !CHUC_VU_CHAM_1_LAN.includes(r.chucvu_hr);
   if(kh === 'V') v.push('vắng, chưa có lý do');
   if(kh === 'H') v.push('chỉ làm nửa ngày');
   if(r.thieucham && xet) v.push('chỉ chấm 1 lần');
-  if(r.tresang) v.push('trễ sáng ' + r.phutTreSang + 'p');
-  if(r.trechieu) v.push('trễ chiều ' + r.phutTreChieu + 'p');
+  if(r.tresang) v.push('trễ sáng ' + r.phutTreSang + ' phút');
+  if(r.trechieu) v.push('trễ chiều ' + r.phutTreChieu + ' phút');
   if(r.vesom && xet) v.push('về sớm');
-  return p + (v.length ? ' — ' + v.join(', ') : '') + (ngayChuaXong(r) ? ` <span class="sub">(dữ liệu đến ${DL_DEN.gio}, chưa hết ngày)</span>` : '');
+  if(ngayChuaXong(r)) v.push(`dữ liệu đến ${DL_DEN.gio}, chưa hết ngày`);
+  return v.join(', ');
 }
 function renderBangCong(rows){
   const tb = document.getElementById('bcTable');
   if(!selectedMonth || !rows.length){
     tb.innerHTML = '<tr><td style="padding:16px;color:var(--muted);">Chưa có dữ liệu tháng này</td></tr>';
-    document.getElementById('bcTieuDe').textContent = '';
     document.getElementById('bcChiTiet').textContent = '';
     return;
   }
@@ -274,7 +277,8 @@ function renderBangCong(rows){
   ds.forEach(n=>{
     if(tenPhong(n) !== phongTruoc){ phongTruoc = tenPhong(n); h += `<tr class="nhom"><td class="stt"></td><td class="ten">${phongTruoc}</td><td colspan="${soNgay+5}"></td></tr>`; }
     let cong = 0, tre = 0, som = 0, mot = 0, vang = 0;
-    h += `<tr><td class="stt">${++stt}</td><td class="ten" title="${n.ten} · ${n.manv}">${n.ten}</td>`;
+    const tenHT = n.phong ? n.ten : (n.ten || '').replace(/\s*\(chưa rõ\)$/, '');   // nhóm "Chưa khớp nhân sự" đã nói rõ, không lặp "(chưa rõ)"
+    h += `<tr><td class="stt">${++stt}</td><td class="ten" title="${n.ten}, mã ${n.manv}">${tenHT}</td>`;
     for(let d=1; d<=soNgay; d++){
       const r = n.ngay[d], cn = laCN(d);
       if(d > ngayCuoi){ h += `<td class="tl${cn?' cn':''}"></td>`; continue; }
@@ -284,19 +288,18 @@ function renderBangCong(rows){
       if(kh === 'V') vang++;
       const id = n.manv + '|' + d;
       BC_DATA[id] = {n, d, r, kh};
-      h += `<td class="o${cn?' cn':''}${kh?' s-'+kh:''}${BC_CHON===id?' chon':''}" data-id="${id}">${kh === 'H' ? '½' : kh}</td>`;
+      h += `<td class="o${cn?' cn':''}${kh?' s-'+kh:''}${BC_CHON===id?' chon':''}" data-id="${id}" title="${d}/${m}: ${moTaNgay(r, kh)}">${kh === 'H' ? '½' : kh}</td>`;
     }
-    h += `<td class="tong dau">${so(cong, 1e9, 1e9)}</td><td class="tong">${so(tre, 3, 5)}</td><td class="tong">${so(som, 3, 5)}</td><td class="tong">${so(mot, 2, 4)}</td><td class="tong">${so(vang, 1, 3)}</td></tr>`;
+    h += `<td class="tong dau">${so(cong, 1e9, 1e9)}</td><td class="tong">${so(tre, 3, 5)}</td><td class="tong">${so(som, 3, 5)}</td><td class="tong">${so(mot, 2, 4)}</td><td class="tong">${so(vang, 1e9, 1)}</td></tr>`;
   });
   tb.innerHTML = h + '</tbody>';
-  document.getElementById('bcTieuDe').textContent = `· ${ds.length} người · dữ liệu đến ${String(ngayCuoi).padStart(2,'0')}/${thangHienThi(selectedMonth)}`;
   hienChiTiet();
 }
 function hienChiTiet(){
   const el = document.getElementById('bcChiTiet'), o = BC_CHON && BC_DATA[BC_CHON];
   if(!o){ el.innerHTML = '<span class="sub">Bấm vào một ô để xem giờ chấm của ngày đó.</span>'; return; }
   const y = +selectedMonth.slice(0,4), m = +selectedMonth.slice(5,7);
-  el.innerHTML = `<b>${o.n.ten}</b> <span class="sub">· ${THU_NGAN[new Date(y, m-1, o.d).getDay()]} ${String(o.d).padStart(2,'0')}/${thangHienThi(selectedMonth)} ·</span> ${moTaNgay(o.r, o.kh)}`;
+  el.innerHTML = `<b>${o.n.ten}</b>, ${THU_NGAN[new Date(y, m-1, o.d).getDay()]} ${String(o.d).padStart(2,'0')}/${thangHienThi(selectedMonth).slice(0,2)}: ${moTaNgay(o.r, o.kh)}`;
 }
 document.getElementById('bcTable').addEventListener('click', e=>{
   const td = e.target.closest('td.o'); if(!td) return;
@@ -387,7 +390,7 @@ function renderAll(){
 
   const ngayList = [...new Set(rowsCN.map(r=>r.ngay))].sort(soSanhNgay);
   document.getElementById('subtitle').textContent = rowsCN.length
-    ? `Dữ liệu từ ${fmtNgay(ngayList[0])} đến ${fmtNgay(ngayList[ngayList.length-1])}`
+    ? `Dữ liệu đến ${fmtNgay(ngayList[ngayList.length-1])}`
     : 'Chưa có dữ liệu';
   const iT = THANG_LIST.indexOf(selectedMonth);
   document.getElementById('thangLabel').textContent = selectedMonth ? 'Tháng ' + thangHienThi(selectedMonth) : '–';
@@ -417,7 +420,7 @@ document.getElementById('bcTim').addEventListener('input', ()=>renderAll());
 
 (function(){
   const tu = GIO_VAO_CHIEU_MOI.tu, ex = Object.keys(PERSON_EXCEPTIONS);
-  document.getElementById('gioChuan').textContent =
+  document.getElementById('gioChuan').title =
     `Giờ chuẩn: vào 07:30, chiều ${GIO_VAO_CHIEU_MOI.gio}, về ${GIO_RA_MOI.gio} (thứ Bảy ${GIO_RA_MOI.thu7}); lệch quá ${getConfig().nguong} phút tính trễ/sớm.`
     + (ex.length ? ' Chế độ riêng: ' + ex.map(n=>`${n} (${PERSON_EXCEPTIONS[n].lyDo}, trễ thêm ${PERSON_EXCEPTIONS[n].extraPhut} phút)`).join('; ') + '.' : '');
 })();
