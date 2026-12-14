@@ -370,15 +370,19 @@ function renderOrgKpi(){
     if(loc==='Bảo Lộc'){
       const r1 = dinhBienRowMerged('Bảo Lộc', ['Đồng','SCC'], 'Đồng+SCC');
       const r2 = dinhBienRow('Bảo Lộc','Sơn');
-      [r1,r2].forEach(r=>{ if(r.trangthai!=='Đủ') items.push({t:r.trangthai, txt:`${r.trangthai} ${Math.abs(r.gap)} ${r.to}`}); });
+      [r1,r2].forEach(r=>{ if(r.trangthai!=='Đủ') items.push({t:r.trangthai, txt:`${Math.abs(r.gap)} ${r.to}`}); });
     } else {
       ['Đồng','Sơn','SCC'].forEach(to=>{
         const r = dinhBienRow(loc, to);
-        if(r.trangthai!=='Đủ') items.push({t:r.trangthai, txt:`${r.trangthai} ${Math.abs(r.gap)} ${to}`});
+        if(r.trangthai!=='Đủ') items.push({t:r.trangthai, txt:`${Math.abs(r.gap)} ${to}`});
       });
     }
     if(items.length===0) return '<span class="badge tot">Đủ</span>';
-    return items.map(i=>`<span class="badge ${i.t==='Thiếu'?'xau':''}">${i.txt}</span>`).join(' ');
+    // 15/12/2026: gom theo trạng thái thành 1 nhãn (vd. "Thiếu 1 Đồng · 4 SCC"); Thiếu và Dư cùng lúc thì mỗi nhãn một dòng
+    return ['Thiếu','Dư'].map(t=>{
+      const ds = items.filter(i=>i.t===t); if(!ds.length) return '';
+      return `<span class="badge ${t==='Thiếu'?'xau':''}" style="white-space:nowrap;">${t} ${ds.map(i=>i.txt).join(' · ')}</span>`;
+    }).filter(Boolean).join('<br>');
   }
   function vaoRa(loc){
     const tang = {}, giam = {};
