@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T09:37:03+07:00",
+ "updated_at": "2026-12-14T10:37:04+07:00",
  "nguon": "sheet",
  "branches": [
   {
@@ -3741,7 +3741,7 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "2. Phát sinh không thường xuyên",
      "maTCT": "",
      "nguoiCapNhat": ""
     },
@@ -3769,7 +3769,7 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "1. Vận hành thường xuyên",
      "maTCT": "",
      "nguoiCapNhat": ""
     },
@@ -3785,9 +3785,9 @@
      "han": "2026-12-19",
      "hanRaw": "",
      "trangThai": "Kế hoạch",
-     "capNhat": "",
-     "tuanCN": null,
-     "vuongMac": "",
+     "capNhat": "Mượn thêm xe lái thử Creta Và Palisade của NT",
+     "tuanCN": 50,
+     "vuongMac": "Thời tiết mưa",
      "deXuat": "",
      "keHoach": "",
      "ngayHT": "",
@@ -3797,7 +3797,7 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "2. Phát sinh không thường xuyên",
      "maTCT": "",
      "nguoiCapNhat": ""
     },
