@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T11:37:03+07:00",
+ "updated_at": "2026-12-15T14:37:03+07:00",
  "nguon": "sheet",
  "branches": [
   {
@@ -2243,7 +2243,7 @@
        "stt": 3,
        "nhan": "Mất deal",
        "cauHoi": "Mất bao nhiêu deal, lý do chính (giá, không có xe, đối thủ, tài chính…)?",
-       "traLoi": "ĐÁNH GIÁ: Chưa ghi nhận deal mất có số liệu trong tuần 50. Lý do: đối thủ giữ hỗ trợ 100% LPTB đến 31/12, giá lăn bánh Tucson của mình vẫn cao hơn; sẽ bổ sung khi TVBH báo."
+       "traLoi": ""
       },
       {
        "stt": 4,
@@ -2261,7 +2261,7 @@
        "stt": 6,
        "nhan": "Nguồn xe & tồn kho",
        "cauHoi": "Model nào thiếu hoặc thừa, xe tồn lâu, xe chờ HTV giao có làm mất doanh số không?",
-       "traLoi": "ĐÁNH GIÁ: Tồn kho vẫn thừa. Lý do: 10 xe tồn > 60 ngày (NT 7, PR 3), tăng 1 xe so tuần 49 do có xe mới vượt 60 ngày; chương trình giải kho chưa được duyệt. Palisade nợ khách 2 xe chưa có LXX."
+       "traLoi": "ĐÁNH GIÁ: Tồn kho vẫn thừa. Lý do: 10 xe tồn > 60 ngày (NT 7, PR 3), tăng 1 xe so tuần 49 do có xe mới vượt 60 ngày;. Palisade nợ khách 2 xe chưa có LXX."
       },
       {
        "stt": 7,
@@ -2273,19 +2273,19 @@
        "stt": 8,
        "nhan": "Đội ngũ TVBH",
        "cauHoi": "Năng suất, ai nổi bật, ai yếu, có người nghỉ hay dấu hiệu nghỉ không?",
-       "traLoi": "HĐ T12 đến 14/12: Tài 2, Hoàng 1, Giang 1 (NT); Tuấn (PR) 2 – hoạt động bán hàng tốt. Tiếp tục kèm cặp và bám sát KPIS tháng 12. Cần cải thiện: Vinh, Tuấn (NT), Tỵ, Nhân, Vũ (loại A–B T11) chưa có HĐ T12; Hùng, Quốc Duy (loại C) vẫn chưa có HĐ. Phan Rang tuần 50 cọc 2. KPIS T12 chưa chấm được (file còn ô chưa nhập số: phụ kiện, ngân hàng, kênh bán)."
+       "traLoi": "HĐ T12 đến 14/12: Tài 2, Hoàng 1, Giang 1 (NT); Tuấn (PR) 2 – TVBH có hoạt động bán hàng tốt. Tiếp tục kèm cặp và bám sát KPIS tháng 12. Cần cải thiện: Vinh, Tuấn (NT), Tỵ, Nhân, Vũ (loại A–B T11) chưa có HĐ T12; Hùng, Quốc Duy (loại C) vẫn chưa có HĐ. Phan Rang tuần 50 cọc 2."
       },
       {
        "stt": 9,
        "nhan": "MKT – sự kiện",
        "cauHoi": "Hoạt động MKT, lái thử, sự kiện tuần qua có hiệu quả không?",
-       "traLoi": "ĐÁNH GIÁ: Ngân sách đúng nhịp, nội dung thương hiệu còn yếu. Lý do: chi QC T12 đến 13/12: 16,16 tr / 34,85 tr (46%, tháng đã qua 42%). Đã tổ chức lái thử Cam Ranh 12/12 (QC 0,37 tr · 7 khách). Fanpage NT 0 bài thương hiệu tuần 49; video TVBH 10/14 hoàn thành, 2 video quá hạn (CV-006, CV-011)."
+       "traLoi": "ĐÁNH GIÁ: Ngân sách đúng nhịp, nội dung thương hiệu còn yếu. Đã tổ chức lái thử Cam Ranh 12/12 (QC 0,37 tr · 7 khách). Fanpage NT 0 bài thương hiệu tuần 49; video TVBH 10/14 hoàn thành, 2 video quá hạn (CV-006, CV-011)."
       },
       {
        "stt": 10,
        "nhan": "Dự báo & cần hỗ trợ",
        "cauHoi": "Tuần tới hay tháng này có đạt chỉ tiêu không, rủi ro lớn nhất, cần hỗ trợ gì?",
-       "traLoi": "ĐÁNH GIÁ: Tháng 12 rủi ro cao không đạt mốc 60% (35/58). Lý do: còn thiếu 24 xe so mốc 60% (sau khi báo bán hết 11 xe đã phân/chờ tiền) trong 17 ngày (~10 xe/tuần), tốc độ ký NT thấp; quý 4 mới 39/141 (28%). Cần hỗ trợ: BGĐ duyệt chương trình giải kho xe tồn > 60 ngày; MKT giữ/tăng Tucson & Flash sale, giảm CSC Accent/Pali, đăng bài Fanpage NT."
+       "traLoi": "ĐÁNH GIÁ: Tháng 12 rủi ro cao không đạt mốc 60% (35/58). Lý do: còn thiếu 24 xe so mốc 60% (sau khi báo bán hết 11 xe đã phân/chờ tiền) trong 17 ngày (~10 xe/tuần), tốc độ ký NT thấp; quý 4 mới 39/141 (28%). ; MKT giữ/tăng Tucson & Flash sale, giảm CSC Accent/Pali, đăng bài Fanpage NT."
       }
      ]
     },
