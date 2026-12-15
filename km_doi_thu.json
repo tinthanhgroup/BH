@@ -1,5 +1,5 @@
 {
-  "updated_vn": "14/12/2026 09:30",
+  "updated_vn": "15/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -140,7 +140,7 @@
       "nguon_loai": "C",
       "nguon": "https://www.tiktok.com/@trungvinastnhatrang/video/7716375210173189396",
       "ngay": "2026-12-07",
-      "ghi_chu": "TVBH Quang Trung VinFast Nha Trang (VinFast Phan Trọng Tuệ, 769 đường 23/10), tài khoản duyệt 10/12; video 07/12 nêu rõ bản Eco, không nêu điều kiện, hạn. TVBH Trí Thuận (02/12): \"Giảm ngay 9% tiền mặt vào giá niêm yết\", \"Giá lăn bánh : 5xx triệu\", 2 năm BH thân vỏ, voucher tiền mặt. Niêm yết hãng vẫn chưa đọc được (vinfastauto.com 403, tra 07/12); báo Tinxe 02/10/2026 ghi Eco 646 tr, Plus 699 tr, giảm 9% là \"58,14 triệu đồng\" (Eco) và \"62,91 triệu đồng\" (Plus), còn \"gần 588 triệu đồng\" và \"hơn 636 triệu đồng\" → 587 tr của TVBH khớp mức 9% bản Eco, không phải chiết khấu riêng. Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\" cho khách chuyển đổi xe, đến 19/12/2026; thêm 2 năm BH vật chất (quy đổi 12 tr) đến 31/12/2026. Báo Soha 04/12/2026: VF 6 bản cũ tại đại lý còn \"khoảng 515,86 triệu đồng\" (Eco) và \"564,09 triệu đồng\" (Plus) khi cộng 9% + BH 12 tr + đại lý giảm thêm 60 tr — nguồn báo toàn quốc, chưa xác nhận tại Khánh Hòa. VF 6 bản mới (2027): Comfort 646 tr, Premium 715 tr, giao sau Tết 2027. TVBH Khúc Anh Vinfast (08/12): \"Vf6 plus lăn bánh Nha Trang chưa tới 600 củ\" (giá lăn bánh bản Plus, không nêu điều kiện)"
+      "ghi_chu": "TVBH Quang Trung VinFast Nha Trang (VinFast Phan Trọng Tuệ, 769 đường 23/10), tài khoản duyệt 10/12; video 07/12 nêu rõ bản Eco, không nêu điều kiện, hạn. TVBH Trí Thuận (02/12): \"Giảm ngay 9% tiền mặt vào giá niêm yết\", \"Giá lăn bánh : 5xx triệu\", 2 năm BH thân vỏ, voucher tiền mặt. Niêm yết hãng vẫn chưa đọc được (vinfastauto.com 403, tra 07/12); báo Tinxe 02/10/2026 ghi Eco 646 tr, Plus 699 tr, giảm 9% là \"58,14 triệu đồng\" (Eco) và \"62,91 triệu đồng\" (Plus), còn \"gần 588 triệu đồng\" và \"hơn 636 triệu đồng\" → 587 tr của TVBH khớp mức 9% bản Eco, không phải chiết khấu riêng. Chương trình hãng \"Vì tương lai xanh\" lần 2: VF 6 \"ưu đãi tới 9%\" cho khách chuyển đổi xe, đến 19/12/2026; thêm 2 năm BH vật chất (quy đổi 12 tr) đến 31/12/2026. Báo Soha 04/12/2026: VF 6 bản cũ tại đại lý còn \"khoảng 515,86 triệu đồng\" (Eco) và \"564,09 triệu đồng\" (Plus) khi cộng 9% + BH 12 tr + đại lý giảm thêm 60 tr — nguồn báo toàn quốc, chưa xác nhận tại Khánh Hòa. VF 6 bản mới (2027): Comfort 646 tr, Premium 715 tr, giao sau Tết 2027. TVBH Khúc Anh Vinfast (08/12): \"Vf6 plus lăn bánh Nha Trang chưa tới 600 củ\" (giá lăn bánh bản Plus, không nêu điều kiện). Báo ANTD 12/12/2026 nhắc lại hạn 9% là 19/12/2026 (chưa gia hạn): Eco còn 587,86 tr, quy đổi thêm BH 12 tr thì \"hơn 575 triệu\""
     },
     {
       "model": "Accent",
@@ -246,6 +246,10 @@
     }
   ],
   "thay_doi": [
+    {
+      "ngay": "2026-12-15",
+      "noi_dung": "Không có KM mới, đổi hay hết hạn. VinFast \"Vì tương lai xanh\" lần 2 (VF 6 ưu đãi tới 9%) hết 19/12/2026, báo ANTD 12/12 nhắc lại hạn, chưa gia hạn. TikTok bị chặn cả 16 từ khóa ngày thứ 3 liên tiếp, không có video mới."
+    },
     {
       "ngay": "2026-12-14",
       "noi_dung": "Không có KM mới, đổi hay hết hạn. VinFast \"Vì tương lai xanh\" lần 2 (VF 6 ưu đãi tới 9%) hết 19/12/2026, chưa thấy tin gia hạn. TikTok bị chặn cả 16 từ khóa, không có video mới."
@@ -361,10 +365,6 @@
     {
       "ngay": "2026-11-10",
       "noi_dung": "Không có KM mới, đổi hay hết hạn"
-    },
-    {
-      "ngay": "2026-11-09",
-      "noi_dung": "Không có KM mới, đổi hay hết hạn"
     }
   ],
   "nguon": [
@@ -373,49 +373,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-14"
+      "ngay": "2026-12-15"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-14"
+      "ngay": "2026-12-15"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-14"
+      "ngay": "2026-12-15"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-14"
+      "ngay": "2026-12-15"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-14"
+      "ngay": "2026-12-15"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-14"
+      "ngay": "2026-12-15"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-14"
+      "ngay": "2026-12-15"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -436,7 +436,7 @@
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-14"
+      "ngay": "2026-12-15"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
