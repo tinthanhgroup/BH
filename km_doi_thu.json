@@ -1,5 +1,5 @@
 {
-  "updated_vn": "15/12/2026 09:30",
+  "updated_vn": "16/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -247,6 +247,10 @@
   ],
   "thay_doi": [
     {
+      "ngay": "2026-12-16",
+      "noi_dung": "Không có KM mới, đổi hay hết hạn. VinFast \"Vì tương lai xanh\" lần 2 (VF 6 ưu đãi tới 9%) hết 19/12/2026, chưa thấy tin gia hạn. TikTok bị chặn cả 16 từ khóa ngày thứ 4 liên tiếp, không có video mới."
+    },
+    {
       "ngay": "2026-12-15",
       "noi_dung": "Không có KM mới, đổi hay hết hạn. VinFast \"Vì tương lai xanh\" lần 2 (VF 6 ưu đãi tới 9%) hết 19/12/2026, báo ANTD 12/12 nhắc lại hạn, chưa gia hạn. TikTok bị chặn cả 16 từ khóa ngày thứ 3 liên tiếp, không có video mới."
     },
@@ -361,10 +365,6 @@
     {
       "ngay": "2026-11-11",
       "noi_dung": "Kia Nha Trang: bảng giá Carens đổi ưu đãi, Luxury 10 tr → \"lên đến 5 tr\" + tặng 1 năm BHVC, IVT 5 tr → không ưu đãi, Deluxe vẫn không. Bài KM tháng 11 mới (đăng 10/11): nhóm Sonet, Seltos, Carens, Carens Clavis \"giá sau ưu đãi từ 450 tr\", không số riêng Carens; bài T10 đã qua tháng. Đối thủ khác không đổi."
-    },
-    {
-      "ngay": "2026-11-10",
-      "noi_dung": "Không có KM mới, đổi hay hết hạn"
     }
   ],
   "nguon": [
@@ -373,49 +373,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-15"
+      "ngay": "2026-12-16"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-15"
+      "ngay": "2026-12-16"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-15"
+      "ngay": "2026-12-16"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-15"
+      "ngay": "2026-12-16"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-15"
+      "ngay": "2026-12-16"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-15"
+      "ngay": "2026-12-16"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-15"
+      "ngay": "2026-12-16"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -436,7 +436,7 @@
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-15"
+      "ngay": "2026-12-16"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
