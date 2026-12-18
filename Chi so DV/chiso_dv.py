@@ -21,14 +21,12 @@ BH = Path(r"C:\Data\BH")
 CN = ["NT", "PY", "ĐL", "BL"]
 CN_CT = {"NT": "NT", "PY": "PY", "ĐL": "LD", "BL": "LD"}  # chi nhánh → mã chỉ tiêu
 
-CHI_SO = [  # 7 trục radar (bỏ tỷ lệ xe quay lại 18/12/2026): id, tên, đơn vị, nhóm, cách tính, trần quy điểm (None = không chặn)
+CHI_SO = [  # 5 trục radar (18/12/2026 bỏ xe quay lại; tăng trưởng DT, tỷ trọng bảo dưỡng chuyển xuống Tham khảo): id, tên, đơn vị, nhóm, cách tính, trần quy điểm (None = không chặn)
     ("dat_ct", "% đạt chỉ tiêu DT", "%", "Hiệu quả", "Doanh thu thường xuyên ÷ chỉ tiêu nội bộ tháng. Chỉ tiêu Lâm Đồng chia cho ĐL, BL theo tỷ trọng doanh thu thường xuyên 12 tháng trước (ước tính). Quy điểm chặn ở 100%.", 100),
     ("dt_luot", "DT bình quân/lượt", "triệu đồng", "Hiệu quả", "Doanh thu thường xuyên ÷ số lệnh có doanh thu trong tháng.", None),
     ("ty_gtgt", "Tỷ lệ doanh thu GTGT", "%", "Hiệu quả", "Tiền công các mã GTGT (Quy uoc DV GTGT v3.xlsx, chuẩn trang Tra cứu GTGT) ÷ doanh thu thường xuyên, chưa VAT; chưa gồm phụ gia (vật tư).", None),
-    ("tt_dt", "Tăng trưởng doanh thu", "%", "Hiệu quả", "Doanh thu thường xuyên so cùng kỳ năm trước (tháng đang chạy: so cùng số ngày).", None),
     ("dt_cvdv", "DT bình quân/CVDV", "triệu đồng", "Năng suất", "Doanh thu thường xuyên ÷ số CVDV mở từ 20 lệnh trong tháng (danh sách sheet CVDV).", None),
     ("luot_cvdv", "Lượt xe/CVDV/ngày", "lượt", "Năng suất", "Số lệnh ÷ số CVDV mở từ 20 lệnh ÷ ngày làm việc.", None),
-    ("ty_bd", "Tỷ trọng bảo dưỡng", "%", "Khách hàng", "Lệnh bảo dưỡng định kỳ ÷ tổng lệnh.", None),
 ]
 THAM_KHAO = [  # chỉ hiện trong bảng, không vẽ radar (quy mô, cơ cấu: không phải tốt/xấu)
     ("luot", "Lượt xe/ngày", "lượt", "Lệnh không trùng theo ngày vào xưởng ÷ ngày làm việc (thứ Hai–thứ Bảy). Quy mô xưởng."),
@@ -36,6 +34,8 @@ THAM_KHAO = [  # chỉ hiện trong bảng, không vẽ radar (quy mô, cơ cấ
     ("dt_ngap", "Doanh thu xe ngập", "triệu đồng", "Lệnh trong danh sách xe ngập (Dropbox 2. DV/Data/12. Xe ngap nuoc), đã bỏ khỏi mọi chỉ số."),
     ("ty_scc", "Tỷ trọng SCC", "%", "Lệnh sửa chữa chung ÷ tổng lệnh. Cơ cấu, không phải tốt/xấu."),
     ("ty_ds", "Tỷ trọng đồng sơn", "%", "Lệnh Bảo hiểm + Đồng sơn tiền mặt ÷ tổng lệnh. Cơ cấu, không phải tốt/xấu."),
+    ("ty_bd", "Tỷ trọng bảo dưỡng", "%", "Lệnh bảo dưỡng định kỳ ÷ tổng lệnh. Cơ cấu, không phải tốt/xấu."),
+    ("tt_dt", "Tăng trưởng doanh thu", "%", "Doanh thu thường xuyên so cùng kỳ năm trước (tháng đang chạy: so cùng số ngày)."),
     ("tt_luot", "Tăng trưởng lượt xe", "%", "Số lệnh so cùng kỳ năm trước."),
     ("_so_lenh", "Số lệnh trong tháng", "lệnh", ""),
     ("_so_cvdv", "Số CVDV (từ 20 lệnh)", "người", ""),

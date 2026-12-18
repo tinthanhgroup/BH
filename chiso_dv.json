@@ -1,6 +1,6 @@
 {
  "nguon": "13. DV - Master Data: Master Data Tin Thanh 2.xlsx (PBI, CVDV), Doanh thu.xlsx (Data DT), QR-Chi tiet Ro.xlsx; chitieu_dv.json; danh sách lệnh xe ngập",
- "cap_nhat": "18/12/2026 20:00",
+ "cap_nhat": "18/12/2026 20:17",
  "du_lieu_den": "18/12/2026",
  "chi_nhanh": [
   "NT",
@@ -34,14 +34,6 @@
    "tran": null
   },
   {
-   "id": "tt_dt",
-   "ten": "Tăng trưởng doanh thu",
-   "don_vi": "%",
-   "nhom": "Hiệu quả",
-   "cach_tinh": "Doanh thu thường xuyên so cùng kỳ năm trước (tháng đang chạy: so cùng số ngày).",
-   "tran": null
-  },
-  {
    "id": "dt_cvdv",
    "ten": "DT bình quân/CVDV",
    "don_vi": "triệu đồng",
@@ -55,14 +47,6 @@
    "don_vi": "lượt",
    "nhom": "Năng suất",
    "cach_tinh": "Số lệnh ÷ số CVDV mở từ 20 lệnh ÷ ngày làm việc.",
-   "tran": null
-  },
-  {
-   "id": "ty_bd",
-   "ten": "Tỷ trọng bảo dưỡng",
-   "don_vi": "%",
-   "nhom": "Khách hàng",
-   "cach_tinh": "Lệnh bảo dưỡng định kỳ ÷ tổng lệnh.",
    "tran": null
   }
  ],
@@ -96,6 +80,18 @@
    "ten": "Tỷ trọng đồng sơn",
    "don_vi": "%",
    "cach_tinh": "Lệnh Bảo hiểm + Đồng sơn tiền mặt ÷ tổng lệnh. Cơ cấu, không phải tốt/xấu."
+  },
+  {
+   "id": "ty_bd",
+   "ten": "Tỷ trọng bảo dưỡng",
+   "don_vi": "%",
+   "cach_tinh": "Lệnh bảo dưỡng định kỳ ÷ tổng lệnh. Cơ cấu, không phải tốt/xấu."
+  },
+  {
+   "id": "tt_dt",
+   "ten": "Tăng trưởng doanh thu",
+   "don_vi": "%",
+   "cach_tinh": "Doanh thu thường xuyên so cùng kỳ năm trước (tháng đang chạy: so cùng số ngày)."
   },
   {
    "id": "tt_luot",

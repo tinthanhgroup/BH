@@ -57,9 +57,9 @@
   </div>
   <div class="bo-cuc">
     <div class="panel">
-      <h3>Điểm so sánh 7 chỉ số hiệu quả (chi nhánh tốt nhất = 100)</h3>
+      <h3>Điểm so sánh 5 chỉ số hiệu quả (chi nhánh tốt nhất = 100)</h3>
       <p class="it-cn" id="it-cn" hidden>Chọn từ 2 chi nhánh trở lên để so sánh: với 1 chi nhánh, mọi chỉ số đều được 100 điểm.</p>
-      <div class="khung-bd"><canvas id="radar" aria-label="Biểu đồ radar 7 chỉ số dịch vụ theo chi nhánh" role="img"></canvas></div>
+      <div class="khung-bd"><canvas id="radar" aria-label="Biểu đồ radar 5 chỉ số dịch vụ theo chi nhánh" role="img"></canvas></div>
       <ul class="ghi-chu" id="ghi-chu"></ul>
     </div>
     <div class="panel">
@@ -175,9 +175,9 @@
     var g=[];
     (T.canh_bao||[]).forEach(function(x){ g.push('<span class="canh-bao">'+x+'</span>'); });
     g.push('Mỗi chỉ số: chi nhánh cao nhất trong các chi nhánh đang chọn được 100 điểm, các chi nhánh khác tính theo tỷ lệ; % đạt chỉ tiêu chặn ở 100% trước khi quy điểm. Chênh dưới khoảng 5 điểm coi như tương đương.');
-    g.push('Mọi chỉ số đã bỏ lệnh xe ngập (danh sách lệnh xe ngập, như báo cáo KQKD); doanh thu xe ngập xem ở bảng Tham khảo. Lượt xe, doanh thu (quy mô) và tỷ trọng SCC, đồng sơn (cơ cấu) chỉ để tham khảo, không vẽ.');
+    g.push('Mọi chỉ số đã bỏ lệnh xe ngập (danh sách lệnh xe ngập, như báo cáo KQKD); doanh thu xe ngập xem ở bảng Tham khảo. Lượt xe, doanh thu (quy mô), tỷ trọng SCC, đồng sơn, bảo dưỡng (cơ cấu) và tăng trưởng chỉ để tham khảo, không vẽ.');
     g.push('* Chỉ tiêu chỉ giao chung Lâm Đồng: chia cho ĐL, BL theo tỷ trọng doanh thu thường xuyên 12 tháng trước (ước tính).');
-    g.push('Tăng trưởng doanh thu (4) có thể âm nên điểm tính theo (100% + tăng trưởng). Doanh thu GTGT (3) tính như trang Tra cứu GTGT: tiền công các mã GTGT, chưa gồm phụ gia (vật tư), nên thấp hơn tỷ lệ thực tế.');
+    g.push('Doanh thu GTGT (3) tính như trang Tra cứu GTGT: tiền công các mã GTGT, chưa gồm phụ gia (vật tư), nên thấp hơn tỷ lệ thực tế.');
     if(T.den_ngay){ var p=T.den_ngay.split('-'); g.push('Tháng '+th.slice(5)+'/'+th.slice(0,4)+' đang chạy, số liệu đến '+p[2]+'/'+p[1]+' ('+T.ngay_lam_viec+' ngày làm việc): % đạt chỉ tiêu so với chỉ tiêu chia theo ngày làm việc đã qua; tăng trưởng so cùng số ngày năm trước.'); }
     var thieu=[];
     D.chi_nhanh.forEach(function(c){ var t=T.chi_nhanh[c]._thieu_cung_ky||[]; if(t.length) thieu.push(c+' ('+t.map(function(x){return x==='tt_luot'?'lượt xe':'doanh thu';}).join(', ')+')'); });
