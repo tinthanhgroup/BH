@@ -70,7 +70,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
 .subtab-panel{display:none;flex:1;min-height:0;}
 .subtab-panel.active{display:block;}
 #tab-ns.tab-panel.active{display:flex;flex-direction:column;}
-#tab-mkt.tab-panel.active,#tab-dv.tab-panel.active,#tab-policy.tab-panel.active{display:flex;flex-direction:column;}
+#tab-mkt.tab-panel.active,#tab-dv.tab-panel.active,#tab-policy.tab-panel.active,#tab-crm.tab-panel.active{display:flex;flex-direction:column;}
 
 /* ── CONTENT AREAS ── */
 .tab-panel{display:none;}
@@ -312,7 +312,6 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
     <div class="tab" id="tab-ns-btn" onclick="switchTab('ns')">4. HCNS 🔒</div>
     <div class="tab" id="tab-mkt-btn" onclick="switchTab('mkt')">5. MKT 🔒</div>
     <div class="tab" id="tab-policy-btn" onclick="switchTab('policy')">6. Tra cứu văn bản</div>
-    <div class="tab" id="tab-crm-btn" style="display:none" onclick="switchTab('crm')">7. CRM 🔒</div>
     <div class="tab" id="tab-bct-btn" style="display:none" onclick="switchTab('bct')">8. BC tuần 🔒</div>
     <div class="tab" id="tab-kqkd-btn" style="display:none" onclick="switchTab('kqkd')">9. KQKD 🔒</div>
     <div class="tab" id="tab-admin-btn" style="display:none" onclick="switchTab('admin')">Admin</div>
@@ -335,6 +334,11 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
 
   <!-- TAB BÁN HÀNG -->
   <div id="tab-bh" class="tab-panel">
+    <!-- 2.1 / 2.2: CRM gom vào tab 2 ngày 18/12/2026 (anh Khanh); thanh chỉ hiện với quyền 'crm' (KTT không có) -->
+    <div class="subtabs bh-crm-sub" style="display:none">
+      <div class="subtab active">2.1. Báo cáo bán hàng</div>
+      <div class="subtab" onclick="switchTab('crm')">2.2. CRM</div>
+    </div>
     <div class="bh-layout">
       <div class="kpi-row" id="kpi-row"></div>
       <div class="card chart-monthly">
@@ -464,7 +468,13 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
     </div>
   </div>
   <div id="tab-crm" class="tab-panel" style="padding:0;">
+    <div class="subtabs bh-crm-sub" style="display:none">
+      <div class="subtab" onclick="switchTab('bh')">2.1. Báo cáo bán hàng</div>
+      <div class="subtab active">2.2. CRM</div>
+    </div>
+    <div style="flex:1;min-height:0;">
     <iframe id="crm-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
+    </div>
   </div>
   <div id="tab-bct" class="tab-panel" style="padding:0;">
     <iframe id="bct-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
@@ -1217,8 +1227,8 @@ function _applyAuthSession(pass, res){
     if(adminBtn) adminBtn.style.display='';
   }
   if(_allowedTabs.has('crm')){
-    var crmBtn=document.getElementById('tab-crm-btn');
-    if(crmBtn) crmBtn.style.display='';
+    // CRM là sub-tab 2.2 của tab 2 (18/12/2026): hiện thanh 2.1/2.2 ở cả hai panel
+    document.querySelectorAll('.bh-crm-sub').forEach(function(el){ el.style.display=''; });
   }
   if(_allowedTabs.has('bct')){
     var bctBtn=document.getElementById('tab-bct-btn');
@@ -1342,9 +1352,9 @@ function _doSwitchTab(t){
   window.scrollTo(0,0);
   _fixEmbedPanelHeights();
   document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
-  const tabOrder=['hh','bh','dv','ns','mkt','policy','crm','bct','kqkd','admin'];
+  const tabOrder=['hh','bh','dv','ns','mkt','policy','bct','kqkd','admin'];   // 'crm' không còn nút riêng: tô nút tab 2
   const tabEls=document.querySelectorAll('.tab');
-  var idx=tabOrder.indexOf(t);
+  var idx=tabOrder.indexOf(t==='crm'?'bh':t);
   if(idx>=0 && tabEls[idx]) tabEls[idx].classList.add('active');
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('tab-'+t).classList.add('active');
@@ -5177,12 +5187,12 @@ function _permMatrixHTML(){
   var cols=[
     {lbl:'1. Hàng hóa', f:function(){ return FREE; }},
     {lbl:'2. BC Bán hàng', f:function(s){ return s.has('bh'); }},
+    {lbl:'2.2 CRM', f:function(s){ return s.has('crm'); }},
     {lbl:'3. BC Dịch vụ', f:function(s){ return s.has('dv'); }},
     {lbl:'3.5 Power BI<br>(cũ)', f:function(s){ return s.has('pbi'); }},
     {lbl:'4. HCNS', f:function(s){ return s.has('ns'); }},
     {lbl:'5. MKT', f:function(s){ return s.has('mkt'); }},
     {lbl:'6. Tra cứu<br>văn bản', f:function(){ return FREE; }},
-    {lbl:'7. CRM', f:function(s){ return s.has('crm'); }},
     {lbl:'8. BC tuần', f:function(s){ return s.has('bct'); }},
     {lbl:'9. KQKD', f:function(s){ return s.has('kqkd'); }},
     {lbl:'Ô KPI lợi nhuận<br>(tab 2)', f:function(s){ return s.has('ln'); }},
