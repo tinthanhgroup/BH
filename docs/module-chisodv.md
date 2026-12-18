@@ -4,8 +4,8 @@ Thêm 18/12/2026 theo yêu cầu anh Khanh. Trang `chiso_dv.html`, nhúng iframe
 
 ## Nội dung
 
-- Biểu đồ radar 8 chỉ số hiệu quả, 4 chi nhánh NT, PY, ĐL, BL (nút bật/tắt, chọn tháng; mặc định tháng gần nhất đã đủ ngày) + bảng số liệu gốc (có STT, cách tính từng chỉ số) + bảng Tham khảo.
-- 8 trục: % đạt chỉ tiêu DT, DT bình quân/lượt, tỷ lệ doanh thu GTGT, tăng trưởng doanh thu, DT bình quân/CVDV, lượt xe/CVDV/ngày, tỷ trọng bảo dưỡng, tỷ lệ xe quay lại. Tham khảo (không vẽ): lượt xe/ngày, doanh thu (quy mô), doanh thu xe ngập, tỷ trọng SCC, đồng sơn (cơ cấu, không phải tốt/xấu), tăng trưởng lượt xe, số lệnh, số CVDV.
+- Biểu đồ radar 7 chỉ số hiệu quả, 4 chi nhánh NT, PY, ĐL, BL (nút bật/tắt, chọn tháng; mặc định tháng gần nhất đã đủ ngày) + bảng số liệu gốc (có STT, cách tính từng chỉ số) + bảng Tham khảo.
+- 7 trục: % đạt chỉ tiêu DT, DT bình quân/lượt, tỷ lệ doanh thu GTGT, tăng trưởng doanh thu, DT bình quân/CVDV, lượt xe/CVDV/ngày, tỷ trọng bảo dưỡng; bỏ tỷ lệ xe quay lại (anh Khanh chốt 18/12/2026 sau phản biện lần 2: đo tỷ trọng khách cũ chứ không đo giữ khách, 4 chi nhánh luôn 72–86% nên gần như không phân biệt; thay bằng khách loại A của Nhắc bảo dưỡng thì khó cập nhật hằng tháng). Tham khảo (không vẽ): lượt xe/ngày, doanh thu (quy mô), doanh thu xe ngập, tỷ trọng SCC, đồng sơn (cơ cấu, không phải tốt/xấu), tăng trưởng lượt xe, số lệnh, số CVDV.
 - Định nghĩa từng chỉ số: mảng `CHI_SO`, `THAM_KHAO` đầu `Chi so DV/chiso_dv.py` (cũng in trên trang).
 
 ## Quy tắc đã chốt (anh Khanh, 18/12/2026; sau phản biện)

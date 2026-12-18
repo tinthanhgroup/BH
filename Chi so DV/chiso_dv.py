@@ -21,7 +21,7 @@ BH = Path(r"C:\Data\BH")
 CN = ["NT", "PY", "ĐL", "BL"]
 CN_CT = {"NT": "NT", "PY": "PY", "ĐL": "LD", "BL": "LD"}  # chi nhánh → mã chỉ tiêu
 
-CHI_SO = [  # 8 trục radar: id, tên, đơn vị, nhóm, cách tính, trần quy điểm (None = không chặn)
+CHI_SO = [  # 7 trục radar (bỏ tỷ lệ xe quay lại 18/12/2026): id, tên, đơn vị, nhóm, cách tính, trần quy điểm (None = không chặn)
     ("dat_ct", "% đạt chỉ tiêu DT", "%", "Hiệu quả", "Doanh thu thường xuyên ÷ chỉ tiêu nội bộ tháng. Chỉ tiêu Lâm Đồng chia cho ĐL, BL theo tỷ trọng doanh thu thường xuyên 12 tháng trước (ước tính). Quy điểm chặn ở 100%.", 100),
     ("dt_luot", "DT bình quân/lượt", "triệu đồng", "Hiệu quả", "Doanh thu thường xuyên ÷ số lệnh có doanh thu trong tháng.", None),
     ("ty_gtgt", "Tỷ lệ doanh thu GTGT", "%", "Hiệu quả", "Tiền công các mã GTGT (Quy uoc DV GTGT v3.xlsx, chuẩn trang Tra cứu GTGT) ÷ doanh thu thường xuyên, chưa VAT; chưa gồm phụ gia (vật tư).", None),
@@ -29,7 +29,6 @@ CHI_SO = [  # 8 trục radar: id, tên, đơn vị, nhóm, cách tính, trần q
     ("dt_cvdv", "DT bình quân/CVDV", "triệu đồng", "Năng suất", "Doanh thu thường xuyên ÷ số CVDV mở từ 20 lệnh trong tháng (danh sách sheet CVDV).", None),
     ("luot_cvdv", "Lượt xe/CVDV/ngày", "lượt", "Năng suất", "Số lệnh ÷ số CVDV mở từ 20 lệnh ÷ ngày làm việc.", None),
     ("ty_bd", "Tỷ trọng bảo dưỡng", "%", "Khách hàng", "Lệnh bảo dưỡng định kỳ ÷ tổng lệnh.", None),
-    ("quay_lai", "Tỷ lệ xe quay lại", "%", "Khách hàng", "Xe vào xưởng trong tháng đã từng vào bất kỳ xưởng Tín Thanh trong 12 tháng trước đó.", None),
 ]
 THAM_KHAO = [  # chỉ hiện trong bảng, không vẽ radar (quy mô, cơ cấu: không phải tốt/xấu)
     ("luot", "Lượt xe/ngày", "lượt", "Lệnh không trùng theo ngày vào xưởng ÷ ngày làm việc (thứ Hai–thứ Bảy). Quy mô xưởng."),
@@ -96,7 +95,6 @@ def main():
     pbi = pbi[pbi["Chi nhánh"].isin(CN)]
     ro_cn = dict(zip(pbi.RO, pbi["Chi nhánh"]))
     ro_pl = dict(zip(pbi.RO, pbi["Phân loại"]))
-    pbi_all = pbi                                   # gồm xe ngập: chỉ dùng cho tỷ lệ quay lại (lịch sử xe)
     pbi = pbi[~pbi.RO.isin(ngap)]
 
     cv = pd.read_excel(GOC / "Master Data Tin Thanh 2.xlsx", sheet_name="CVDV")
@@ -170,8 +168,6 @@ def main():
         p, d = loc(pbi, y, m), loc(dt, y, m)
         p_cu, d_cu = loc(pbi, y - 1, m, den), loc(dt, y - 1, m, den)
         dau = pd.Timestamp(y, m, 1)
-        truoc = pbi_all[(pbi_all.ngay < dau) & (pbi_all.ngay >= dau - pd.DateOffset(months=12))]
-        xe_truoc = set(truoc.bs)
         tt_ld = ty_trong_ld(y, m)
         goc_xau = f"{y - 1}-{m:02d}" in GOC_BAT_THUONG
         canh_bao = []
@@ -200,7 +196,6 @@ def main():
             tb_dt = dt[(dt.ngay.dt.year == y - 1) & (dt.cn == c)].groupby(dt.ngay.dt.month)["Giá trị"].sum().median()
             thieu_ro = goc_xau or (not (ro_cu >= 0.7 * tb_ro * he_so) if tb_ro == tb_ro else True)
             thieu_dt = goc_xau or (not (dt_cu >= 0.7 * tb_dt * he_so) if tb_dt == tb_dt else True)
-            xe = set(pc.bs)
             pl = pc["Phân loại"].value_counts()
             thang[c] = {
                 "dat_ct": round(doanh_thu / 1e6 / ct_t * 100, 1) if ct_t else None,
@@ -210,7 +205,6 @@ def main():
                 "ty_gtgt": round(gtgt.get((ym, c), 0) / doanh_thu * 100, 2) if doanh_thu else None,
                 "tt_dt": round((doanh_thu / dt_cu - 1) * 100, 1) if dt_cu and not thieu_dt else None,
                 "ty_bd": round(pl.get("BD", 0) / so_ro * 100, 1) if so_ro else None,
-                "quay_lai": round(len(xe & xe_truoc) / len(xe) * 100, 1) if xe else None,
                 "luot": round(so_ro / nlv, 1) if nlv else None,
                 "dt": round(doanh_thu / 1e6),
                 "dt_ngap": round(dt_ngap[(dt_ngap.ym == ym) & (dt_ngap.cn == c)]["Giá trị"].sum() / 1e6),
@@ -241,10 +235,9 @@ def main():
 
 def ghi_kqkd(ket):
     """radar_dv.json cho tab 8 (KQKD, mã hóa), cùng dạng dòng với xuong.json, tháng đã chốt sổ:
-    biên gộp thường xuyên (từ ss.json của so_sanh_cn.py) + 3 chỉ số DMS + ghi chú riêng tháng (chi_tieu "_ghi_chu")."""
+    biên gộp thường xuyên (từ ss.json của so_sanh_cn.py) + 2 chỉ số DMS + ghi chú riêng tháng (chi_tieu "_ghi_chu")."""
     lay = [("ty_gtgt", "Doanh thu GTGT/doanh thu", "cao", None, "Tiền công mã GTGT (chuẩn Tra cứu GTGT) ÷ doanh thu DMS thường xuyên, chưa VAT; chưa gồm phụ gia."),
-           ("dat_ct", "% đạt chỉ tiêu doanh thu", "cao", 100, "Doanh thu DMS thường xuyên ÷ chỉ tiêu nội bộ; chỉ tiêu Lâm Đồng chia ĐL, BL theo tỷ trọng doanh thu 12 tháng trước (ước tính)."),
-           ("quay_lai", "Tỷ lệ xe quay lại", "cao", None, "Xe vào xưởng trong tháng đã từng vào xưởng Tín Thanh trong 12 tháng trước.")]
+           ("dat_ct", "% đạt chỉ tiêu doanh thu", "cao", 100, "Doanh thu DMS thường xuyên ÷ chỉ tiêu nội bộ; chỉ tiêu Lâm Đồng chia ĐL, BL theo tỷ trọng doanh thu 12 tháng trước (ước tính).")]
     for d in sorted(KQKD.glob("Trang KQKD T*-*")):
         mm = re.match(r"Trang KQKD T(\d\d)-(\d{4})$", d.name)
         if not mm or f"{mm[2]}-{mm[1]}" not in ket:
