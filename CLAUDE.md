@@ -49,7 +49,7 @@ Chỉ mở file `docs/` của phần đang sửa, không đọc hết.
 - **Creta CKD/CBU:** màu chứa "CKD" = lắp ráp trong nước, tách phiên bản có đuôi " CKD"; không có = nhập khẩu (CBU). Đã bỏ chữ "FACELIFT".
 - **Kho hàng hóa** (NT/ĐL/PY/PR/BL — 5 chi nhánh) ≠ **Kho MKT Fanpage** (NT/PY/ĐL — 3 chi nhánh).
 - **KCK** = "Kho hàng sẵn Nhà máy" (Hyundai Thành Công — **HTV**). Cờ "sắp hết" (`r:1`) theo **màu chữ ĐỎ ở ô "Năm SX"** trong file HTV, không theo giá trị năm. Code cũ của nút Admin `uploadKCK()` suy theo năm là sai, chưa dọn.
-- **Chỉ tiêu tháng** `DEFAULT_TARGETS` chỉ là mặc định; người dùng chỉnh qua nút "✏️ Chỉnh sửa chỉ tiêu" lưu `localStorage`, ghi đè giá trị trong code.
+- **Chỉ tiêu tháng** chỉ lấy từ `DEFAULT_TARGETS` trong `index.html` (từ 18/12/2026 bỏ chỉ tiêu lưu `localStorage` và xóa bản lưu cũ trên máy người xem). Đổi chỉ tiêu = sửa mảng này.
 
 ## Trước khi sửa bất kỳ file nào
 

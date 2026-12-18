@@ -238,7 +238,6 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
 .sale-panel-body{padding:10px 12px;}
 
 /* ═══ MODAL CHỈTIÊU ═══ */
-#target-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center;}
 .modal-box{background:#fff;border-radius:14px;padding:24px;width:min(700px,95vw);max-height:85vh;overflow-y:auto;}
 .modal-title{font-size:16px;font-weight:700;margin-bottom:16px;}
 .modal-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;}
@@ -494,17 +493,6 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
   </div>
 </div>
 
-<!-- MODAL CHỈ TIÊU -->
-<div id="target-modal">
-  <div class="modal-box">
-    <div class="modal-title">✏️ Chỉnh sửa chỉ tiêu 2026</div>
-    <div id="target-inputs"></div>
-    <div class="modal-footer">
-      <button class="btn-modal-cancel" onclick="closeTargetModal()">Hủy</button>
-      <button class="btn-modal-save" onclick="saveTargets()">Lưu chỉ tiêu</button>
-    </div>
-  </div>
-</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
@@ -1364,7 +1352,8 @@ function _doSwitchTab(t){
   // cấp CSVC" (mở tự do) thay vì tự động bật popup mật khẩu ngay khi mới bấm tab.
   if(t==='ns'){
     var hasNsAccess = _authenticated && _allowedTabs.has('ns');
-    switchNsSub(hasNsAccess ? _nsActiveSub : 'ncc', true);
+    var subTuDo = _nsActiveSub==='ncc' || _nsActiveSub==='noiquy';
+    switchNsSub((hasNsAccess || subTuDo) ? _nsActiveSub : 'ncc', true);
   }
   // Lazy load iframe Dịch vụ: mục Tổng hợp của trang tra cứu GTGT (thay Power BI từ 28/11/2026, anh Khanh).
   // Cùng địa chỉ tinthanhgroup.github.io nên dùng chung phiên đăng nhập tra cứu; số liệu đi qua đăng nhập tra cứu (Apps Script), không nằm trong repo này.
@@ -1427,7 +1416,35 @@ function _doSwitchTab(t){
     if(window._D){ renderMonthlyByModel(); renderSysWeekly(window._D); }
   }
   else if(t==='admin') renderAdminTab();
+  _ghiHashTab();
 }
+
+// ── LINK MỞ THẲNG TAB (18/12/2026, anh Khanh) ──
+// Địa chỉ trang luôn mang tab đang xem: #bct, #kqkd, #ns-noiquy, #dv-dvrd, #mkt-kmdt… (tab 1 không có #).
+// Chép thanh địa chỉ gửi đi là người nhận mở đúng tab (tab khoá thì hỏi mật khẩu trước); tải lại trang giữ tab.
+// Danh sách khoá: docs/giao-dien-va-phan-quyen.md mục "Link mở thẳng tab".
+var _TAB_KEYS=['hh','bh','dv','ns','mkt','policy','crm','bct','kqkd','pbi','admin'];
+var _SUB_KEYS={ns:['ns','cc','ncc','noiquy'],dv:['dvth','dvrd'],mkt:['mkt','fbads','kmdt']};
+function _ghiHashTab(){
+  var t=currentTab||'hh';
+  var sub=t==='ns'?_nsActiveSub:t==='dv'?_dvActiveSub:t==='mkt'?_mktActiveSub:null;
+  var h=t==='hh'?'':'#'+t+(sub?'-'+sub:'');
+  if(location.hash===h || (!h && !location.hash)) return;
+  try{ history.replaceState(null,'',location.pathname+location.search+h); }catch(e){}
+}
+function _moTabTheoHash(){
+  var p=(location.hash||'').replace(/^#/,'').toLowerCase().split('-');
+  var t=p[0], sub=p[1];
+  if(!t || _TAB_KEYS.indexOf(t)<0 || t===currentTab && !sub) return;
+  if(t==='admin' && !_isAdmin) return;
+  if(sub && _SUB_KEYS[t] && _SUB_KEYS[t].indexOf(sub)>=0){
+    if(t==='ns') _nsActiveSub=sub; else if(t==='dv') _dvActiveSub=sub; else _mktActiveSub=sub;
+  }
+  switchTab(t);
+  // Sub Nhân sự / Chấm công khoá riêng: chưa có quyền thì _doSwitchTab('ns') đã lặng lẽ mở sub tự do → gọi lại để hỏi mật khẩu.
+  if(t==='ns' && (sub==='ns' || sub==='cc') && !(_authenticated && _allowedTabs.has('ns'))) switchNsSub(sub);
+}
+window.addEventListener('hashchange', _moTabTheoHash);
 
 // Chuyển sub-tab bên trong tab gộp "HCNS", lazy-load đúng iframe khi mở lần đầu.
 // Sub 1 "Báo cáo Nhân sự" / 2 "Chấm công" khoá theo quyền tab 'ns' (như cũ);
@@ -1485,6 +1502,7 @@ function switchNsSub(sub, silent){
       noiquyIframe.setAttribute('data-loaded','1');
     }
   }
+  _ghiHashTab();
 }
 
 // Chuyển sub-tab bên trong tab "MKT" (5.1 Quảng cáo Facebook / 5.2 Bài viết
@@ -1511,6 +1529,7 @@ function switchDvSub(sub){
       rdIframe.setAttribute('data-loaded','1');
     }
   }
+  _ghiHashTab();
 }
 
 function switchMktSub(sub){
@@ -1540,6 +1559,7 @@ function switchMktSub(sub){
       kmdtIframe.setAttribute('data-loaded','1');
     }
   }
+  _ghiHashTab();
 }
 
 // ── AUTH WEB APP URL (điền sau khi deploy) ──────────────────
@@ -2553,6 +2573,7 @@ function closePwModal(){
 }
 var _pwAttempts=0, _pwLocked=false;
 _restoreAuthSession(); // khôi phục đăng nhập ngay khi tải trang, nếu còn hạn (xem AUTH_SESSION_HOURS) — phải gọi SAU khi _adminPass/_pwAttempts đã khai báo ở trên, không phải trước
+setTimeout(_moTabTheoHash,0); // link mở thẳng tab (#bct, #ns-noiquy…): mở khi tải trang, sau khi khôi phục đăng nhập; setTimeout để cả script (const ở dưới) đã chạy xong
 
 // Gọi AUTH_URL có giới hạn thời gian chờ (AbortController) — Apps Script Web App
 // hay bị cold-start chậm/treo (xem docs), không giới hạn sẽ khiến nút "Đang xác
@@ -3804,24 +3825,10 @@ const DEFAULT_TARGETS={
   DL:[35,11,21,39,42,42,18,14,22,29,29,34],
   PY:[22,10,14,15,16,17,11,9,12,14,14,16],
 };
-function loadTargets(){
-  try{const saved=JSON.parse(localStorage.getItem('tt_targets_2026')||'{}');const result={};TARGET_GROUPS.forEach(g=>{result[g.key]=(saved[g.key]&&saved[g.key].some(v=>v>0))?saved[g.key]:DEFAULT_TARGETS[g.key];});return result;}
-  catch{return DEFAULT_TARGETS;}
-}
-function saveTargets(){
-  const t={};
-  TARGET_GROUPS.forEach(g=>{t[g.key]=[];for(let m=1;m<=12;m++){const el=document.getElementById(`ti_${g.key}_${m}`);t[g.key].push(el?parseInt(el.value)||0:0);}});
-  localStorage.setItem('tt_targets_2026',JSON.stringify(t));
-  closeTargetModal();
-  if(window._D) renderTarget(window._D);
-}
-function openTargetModal(){
-  const t=loadTargets();
-  const inp=document.getElementById('target-inputs');
-  inp.innerHTML=TARGET_GROUPS.map(g=>`<div style="margin-bottom:14px;"><div style="font-size:12px;font-weight:700;color:${g.color};margin-bottom:6px;">${g.label} <span style="color:var(--muted);font-weight:400">(${g.sub})</span></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;">${[1,2,3,4,5,6,7,8,9,10,11,12].map(m=>`<div><div style="font-size:10px;color:var(--muted);text-align:center;margin-bottom:2px;">${MONTHS_VI[m-1]}</div><input id="ti_${g.key}_${m}" type="number" min="0" value="${(t[g.key]||[])[m-1]||''}" style="width:100%;padding:5px 4px;text-align:center;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums;font-weight:600;"></div>`).join('')}</div></div>`).join('');
-  document.getElementById('target-modal').style.display='flex';
-}
-function closeTargetModal(){document.getElementById('target-modal').style.display='none';}
+// Chỉ tiêu chỉ lấy từ DEFAULT_TARGETS (18/12/2026, anh Khanh): bỏ chỉ tiêu lưu trình duyệt (localStorage 'tt_targets_2026',
+// nút chỉnh sửa đã bỏ từ trước) vì máy nào từng chỉnh sẽ thấy % đạt khác máy khác. Xóa luôn bản lưu cũ trên máy.
+try{ localStorage.removeItem('tt_targets_2026'); }catch(e){}
+function loadTargets(){ return DEFAULT_TARGETS; }
 function renderTarget(data){
   const wrap=document.getElementById('target-wrap');
   const t=loadTargets();

@@ -31,6 +31,22 @@ Tab 4 **nhãn hiển thị là "HCNS"** (đổi tên từ "Nhân sự & Chấm c
 
 Các trang nhúng iframe (`chamcong/nhansu/nhacungcap/mkt/fbads/theo_doi_chinh_sach/quy_dinh_noi_bo/crm.html`) đều **lazy-load** — chỉ set `iframe.src` khi người dùng thực sự bấm vào tab/sub-tab đó lần đầu (xem `_doSwitchTab()`/`switchNsSub()` trong `index.html`), tránh tải dữ liệu thừa.
 
+## Link mở thẳng tab
+
+Thêm 18/12/2026 (anh Khanh). Địa chỉ `index.html` luôn mang tab đang xem: `_ghiHashTab()` ghi `#<tab>` hoặc `#<tab>-<sub>` bằng `history.replaceState` mỗi khi đổi tab hay sub-tab. Tab 1 không có `#`. Chép thanh địa chỉ gửi đi thì người nhận mở đúng tab; tải lại trang vẫn giữ tab đang xem.
+
+`_moTabTheoHash()` chạy khi tải trang (`setTimeout` sau `_restoreAuthSession()`) và khi `hashchange`. Nó đi qua `switchTab()`, nên tab khoá vẫn hỏi mật khẩu trước, sau khi đăng nhập thì mở đúng tab và sub-tab. `#admin` bị bỏ qua nếu không phải Admin.
+
+| STT | Khoá | Mở |
+|---|---|---|
+| 1 | `#bh` | 2. BC Bán hàng |
+| 2 | `#dv-dvth`, `#dv-dvrd` | 3.1 Tổng hợp, 3.2 Radar chỉ số |
+| 3 | `#ns-ns`, `#ns-cc`, `#ns-ncc`, `#ns-noiquy` | 4.1 Nhân sự, 4.2 Chấm công, 4.3 Nhà cung cấp CSVC, 4.4 Quy định nội bộ |
+| 4 | `#mkt-fbads`, `#mkt-mkt`, `#mkt-kmdt` | 5.1 Quảng cáo FB, 5.2 Bài viết, 5.3 KM đối thủ |
+| 5 | `#policy`, `#crm`, `#bct`, `#kqkd`, `#pbi`, `#admin` | Tab 6–10, Admin |
+
+Thêm tab hoặc sub-tab mới: thêm khoá vào `_TAB_KEYS` / `_SUB_KEYS`, gọi `_ghiHashTab()` cuối hàm chuyển sub-tab, cập nhật bảng này.
+
 ## Quy ước giao diện chung giữa các trang module
 
 **Tab 4–9 theo "Giao diện 1 – tinh tế" (người dùng chốt 21/11/2026), chỉ dùng trên máy tính:** 9 trang module của tab 4–7 (nhansu, chamcong, nhacungcap, quy_dinh_noi_bo, mkt, fbads, km_doi_thu, theo_doi_chinh_sach, crm) nạp thêm `giao-dien-1.css` **ngay trước `</head>`** (sau `<style>` riêng, để ghi đè): font Inter, nội dung 400 và chỉ 500 cho tiêu đề/đầu bảng/số KPI/chữ được nhấn (kể cả `font-weight` 600–800 viết trong JS), không in hoa, màu nhấn `#3b5bdb`, đầu bảng nền `#f7f8fa`, bo 8px. Thông số gốc: `G:\My Drive\1. Project A\Kien truc agent\giao-dien-1-tinh-te\QUY_CHUAN.md`. `baocaotuan` tự khai báo theo chuẩn này; `kqkd` chưa chuyển (giao diện trong file mã hóa). Trang module mới của tab 4–9: nạp cả `chung.css` và `giao-dien-1.css`. Không làm giao diện điện thoại cho các trang này. **Cột STT (người dùng chốt 22/11/2026, thay quyết định bỏ STT ngày 21/11):** mọi bảng danh sách có cột STT đầu tiên để gọi tên hạng mục; tab 4–9 tự thêm bằng CSS trong `giao-dien-1.css` (bảng có `<thead>`; số tự đánh lại khi sắp xếp/lọc; không đánh dòng có `colspan`, `.dong-tong`, `.row-total`, `.section-head`, `.budget-total`; bảng ma trận chỉ tiêu thêm `class="khong-stt"`; bảng có `<colgroup>` phải thêm `<col style="width:48px">` đầu tiên). Tab 1–3 và trang mới cũng phải có STT. Đợt 2 (21/11/2026, người dùng duyệt): bỏ ô "Hôm nay", bỏ biểu tượng cảm xúc, ô trống ghi "–"; trang mới cũng theo các điều này. Bề ngang tối đa tab 4–9 thống nhất 1280px (`.wrap` trong `giao-dien-1.css`, bằng BC tuần và KQKD; người dùng chốt 21/11/2026), tab 1–3 giữ 1600px. Tab 1–3 (`index.html`, `loinhuan`, `palisade`) **không** nạp `giao-dien-1.css`.
