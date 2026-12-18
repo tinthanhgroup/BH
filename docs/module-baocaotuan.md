@@ -1,4 +1,4 @@
-# Module Báo cáo tuần chi nhánh (`baocaotuan.html`, tab 8 "BC tuần")
+# Module Báo cáo tuần chi nhánh (`baocaotuan.html`, tab 7 "BC tuần")
 
 Thêm 25/09/2026. Tài liệu nghiệp vụ gốc: `Bao cao tuan/Bao cao tuan.md` (folder untracked ở root repo, chứa file Excel mẫu + đặc tả).
 

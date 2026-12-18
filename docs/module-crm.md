@@ -1,6 +1,6 @@
 # Module CRM
 
-`TinThanh_CRM_Sync.gs` → `crm.json` → `crm.html` (nhúng iframe trong tab 8 "CRM" của `index.html`)
+`TinThanh_CRM_Sync.gs` → `crm.json` → `crm.html` (nhúng iframe trong sub-tab 2.2 "CRM" của tab 2 `index.html`, từ 18/12/2026)
 
 ## Nguồn dữ liệu
 

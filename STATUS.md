@@ -32,6 +32,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 18/12/2026 | Đổi số tab: BC tuần 8 → 7, KQKD 9 → 8 (link `#bct`, `#kqkd` giữ nguyên; docs, agent giao diện, `9. KQKD` sửa theo) |
 | 18/12/2026 | CRM gom vào tab 2 thành sub-tab 2.2 (quyền `crm` như cũ, KTT không thấy); thanh tab còn 8 tab + Admin |
 | 18/12/2026 | Dọn dẹp sau phản biện: tab Admin thêm link `tac_vu.html`; Artifact "Quy tắc đặt hàng xe" đổi nguồn sang `36. Dat hang` (`artifact.json`); bảng file docs thêm `chiso_dv`, `palisade`, `tac_vu` |
 | 18/12/2026 | Tab 10 Power BI gom vào tab 3 thành 3.5 Power BI (cũ), quyền như cũ (Admin + nhóm Dịch vụ); thanh tab còn 9 tab |
@@ -51,4 +52,3 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 | 04/12/2026 | Giả định đặt hàng: thay đợt bổ sung T11 bằng kế hoạch T12 – NT không đặt, ĐL 5, PY 7 (12 xe; `DAT_HANG_ORDERS[]`, `docs/module-hanghoa.md`) |
 | 01/12/2026 | BC Bán hàng bảng 8 Vinh danh TVBH: thêm số xe đã xuất hóa đơn (chữ xanh) cạnh số ký, dạng Ký/Xuất; xếp hạng vẫn theo ký |
 | 01/12/2026 | Tab 1–3 và bản điện thoại (`index.html`, `mobile.html`): số đổi font JetBrains Mono → Be Vietnam Pro (số đều cột) vì số 0 có chấm giữa dễ nhầm số 8; số khung (VIN) giữ font mono |
-| 30/11/2026 | HTV im lặng với CV 04 (23/11); HTV không cho đặt KCK do chưa đặt đủ 1,5 tháng chỉ tiêu – cần lưu ý (anh Khanh, rà soát 30/11 #15). Tab MKT 5.3 mục 3: hiện video TikTok TVBH đối thủ |

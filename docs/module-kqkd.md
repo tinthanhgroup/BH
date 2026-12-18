@@ -1,4 +1,4 @@
-# Tab 9 "KQKD" – Đánh giá KQKD chi nhánh (`kqkd.html`)
+# Tab 8 "KQKD" – Đánh giá KQKD chi nhánh (`kqkd.html`)
 
 Thêm 26/10/2026 theo yêu cầu anh Khanh, thay trang riêng tư trên claude.ai (không cần chia sẻ từng người nữa). Nội dung (bố cục từ 19/11/2026): trang chính "Theo tháng" (lợi nhuận phòng KD, xưởng từng tháng của hệ thống hoặc từng chi nhánh, xe bán lẻ, lãi gộp/xe, bảng chi nhánh × tháng) và nút chọn từng tháng (từ T9/2026); mỗi tháng có 7 tab con đánh số (1. Tổng quan, 2. Phòng kinh doanh, 3. Xưởng dịch vụ, 4. Sơ đồ dòng tiền, 5. Lưu ý, 6. Cách tính, 7. Radar xưởng; đánh số 18/12/2026, tab 7 thêm 18/12/2026: radar 9 chỉ số xưởng, số kế toán + số DMS từ `radar_dv.json`, quy tắc ở `9. KQKD\PHAN_TICH.md`); tab Lưu ý có 5 thẻ, thẻ 4 "Cách hạch toán chưa thống nhất" và thẻ 5 "Số liệu cần lưu ý khi đọc" (thêm 18/12/2026, điểm rà soát sổ chi tiết) chỉ hiện khi tháng đó có nội dung. `kqkd.enc.json` chứa dữ liệu mọi tháng; `kqkd.html` không đổi. Người xem: Ban lãnh đạo (chị Đào); từ 23/11/2026 thêm Kế toán trưởng và Ban giám đốc (GĐ, PGĐ).
 

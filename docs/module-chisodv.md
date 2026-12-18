@@ -23,4 +23,4 @@ Thêm 18/12/2026 theo yêu cầu anh Khanh. Trang `chiso_dv.html`, nhúng iframe
 
 - `chiso_dv.json` (chỉ số tổng hợp theo tháng × chi nhánh, không có biển số, tên khách, số RO) do `Chi so DV/chiso_dv.py` sinh từ `G:\My Drive\1. Project A\13. DV - Master Data` (Master Data PBI + CVDV, Doanh thu, QR-Chi tiet Ro) và `chitieu_dv.json`. Chạy tay trên máy chính (~1 phút), rồi commit + push:
   `python -X utf8 "C:\Data\BH\Chi so DV\chiso_dv.py" --kqkd`
-- `--kqkd`: ghi thêm `radar_dv.json` vào các thư mục `9. KQKD\3. Nhan xet\Trang KQKD T<MM>-YYYY` cho radar xưởng của tab 9 (mã hóa; xem `docs/module-kqkd.md`).
+- `--kqkd`: ghi thêm `radar_dv.json` vào các thư mục `9. KQKD\3. Nhan xet\Trang KQKD T<MM>-YYYY` cho radar xưởng của tab 8 KQKD (mã hóa; xem `docs/module-kqkd.md`).

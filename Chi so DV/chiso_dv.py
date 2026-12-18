@@ -49,7 +49,7 @@ MA_KQKD = {"ĐL": "dl", "BL": "bl", "PY": "py", "NT": "nt"}
 SS_KEY = {"ĐL": "DV ĐL", "BL": "DV BL", "PY": "DV PY", "NT": "DV NT"}
 GOC_BAT_THUONG = {"2025-11", "2025-12"}   # kỳ gốc lũ + thiếu dữ liệu DMS: không tính tăng trưởng của 11–12/2026
 NGUONG_CVDV = 20
-GHI_CHU_THANG = {  # ghi chú riêng tháng cho radar tab 9 (nguồn: 9. KQKD/scripts/bang_ke_loi.py)
+GHI_CHU_THANG = {  # ghi chú riêng tháng cho radar tab 8 KQKD (nguồn: 9. KQKD/scripts/bang_ke_loi.py)
     "2026-09": ["Bảo Lộc: vật tư sơn tháng 9 có thể gồm 8,7 triệu ghi 2 lần (chứng từ nội bộ NB 09/09-26), đang chờ kế toán giải trình."],
 }
 
@@ -82,7 +82,7 @@ def ngay_lam_viec(y, m, den=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tu", default="2026-01", help="tháng đầu tiên xuất ra (yyyy-mm)")
-    ap.add_argument("--kqkd", action="store_true", help="ghi thêm radar_dv.json vào các thư mục 'Trang KQKD T<MM>-<YYYY>' (tab 9)")
+    ap.add_argument("--kqkd", action="store_true", help="ghi thêm radar_dv.json vào các thư mục 'Trang KQKD T<MM>-<YYYY>' (tab 8 KQKD)")
     a = ap.parse_args()
 
     ngap = ro_xe_ngap()
@@ -240,7 +240,7 @@ def main():
 
 
 def ghi_kqkd(ket):
-    """radar_dv.json cho tab 9 (KQKD, mã hóa), cùng dạng dòng với xuong.json, tháng đã chốt sổ:
+    """radar_dv.json cho tab 8 (KQKD, mã hóa), cùng dạng dòng với xuong.json, tháng đã chốt sổ:
     biên gộp thường xuyên (từ ss.json của so_sanh_cn.py) + 3 chỉ số DMS + ghi chú riêng tháng (chi_tieu "_ghi_chu")."""
     lay = [("ty_gtgt", "Doanh thu GTGT/doanh thu", "cao", None, "Tiền công mã GTGT (chuẩn Tra cứu GTGT) ÷ doanh thu DMS thường xuyên, chưa VAT; chưa gồm phụ gia."),
            ("dat_ct", "% đạt chỉ tiêu doanh thu", "cao", 100, "Doanh thu DMS thường xuyên ÷ chỉ tiêu nội bộ; chỉ tiêu Lâm Đồng chia ĐL, BL theo tỷ trọng doanh thu 12 tháng trước (ước tính)."),
