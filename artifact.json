@@ -1,5 +1,5 @@
 {
- "cap_nhat": "01/12/2026",
+ "cap_nhat": "18/12/2026",
  "artifact": [
   {
    "ten": "Tiến độ Project A",
@@ -39,7 +39,7 @@
   },
   {
    "ten": "Quy tắc đặt hàng xe",
-   "noi_dung": "Quy tắc đặt hàng xe HTV (C:\\Data\\BH\\docs\\quy-tac-dat-hang.md)",
+   "noi_dung": "Quy tắc đặt hàng xe HTV (nguồn 36. Dat hang/Quy tac dat hang.html, theo README project 36; trước 09/12/2026 ở C:\\Data\\BH\\docs)",
    "link": "https://claude.ai/artifact/VZnNwVdwA357a6pA7v6eN2",
    "cap_nhat": "04/11/2026"
   },
