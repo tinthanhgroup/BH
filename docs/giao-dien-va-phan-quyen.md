@@ -42,7 +42,7 @@ Thêm 18/12/2026 (anh Khanh). Địa chỉ `index.html` luôn mang tab đang xem
 | STT | Khoá | Mở |
 |---|---|---|
 | 1 | `#bh` | 2. BC Bán hàng |
-| 2 | `#dv-dvth`, `#dv-dvrd` | 3.1 Tổng hợp, 3.2 Radar chỉ số |
+| 2 | `#dv-dvth`, `#dv-dvrd`, `#dv-dvlt`, `#dv-dvls` | 3.1 Tổng hợp, 3.2 Radar chỉ số, 3.3 Tiếp nhận, 3.4 Công việc cần làm sớm |
 | 3 | `#ns-ns`, `#ns-cc` | 4.1 Nhân sự, 4.2 Chấm công |
 | 4 | `#mkt-fbads`, `#mkt-mkt`, `#mkt-kmdt` | 5.1 Quảng cáo FB, 5.2 Bài viết, 5.3 KM đối thủ |
 | 5 | `#policy-cs`, `#policy-noiquy`, `#policy-ncc` | 6.1 Chính sách HTV, 6.2 Quy định nội bộ, 6.3 Nhà cung cấp CSVC (link cũ `#ns-ncc`, `#ns-noiquy` tự chuyển sang đây) |
