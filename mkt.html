@@ -40,7 +40,7 @@
 
   <div class="qtabs" id="qTabs"></div>
 
-  <div class="kpi-row" id="kpiRow"></div>
+  <div class="kpi-row c6" id="kpiRow"></div>
 
   <div class="panel">
     <h3>Bộ lọc</h3>
@@ -208,12 +208,17 @@ function renderKPI(list){
   const late = list.filter(p=>p.treHan).length;
   const pending = total - done - late;
   const pct = total>0 ? Math.round(done/total*100) : 0;
+  const tq = tuanDatQuyDinh();
+  const tqPct = tq.tong ? tq.dat / tq.tong : 1;
   const kpis = [
+    // Ô đầu: quy định tối thiểu 1 bài/tuần/chi nhánh, khớp cột "Cảnh báo" bảng 2 (thêm 18/12/2026: trước đây chỉ có
+    // "Tỷ lệ hoàn thành" bài đã đăng ký, báo 100% trong khi nhiều tuần không chi nhánh nào đăng ký bài)
+    {label:'Tuần đạt quy định', num: tq.tong ? tq.dat + '/' + tq.tong : '–', sub:'tuần đã qua × chi nhánh có ≥ 1 bài', cls: !tq.tong ? '' : (tqPct>=0.8?'green':(tqPct>=0.5?'gold':'red'))},
     {label:'Tổng bài đăng ký', num:total, sub:'trong ' + (curQ ? qLabel(curQ) : 'bộ lọc') + ' (theo bộ lọc)', cls:''},
     {label:'Đã đăng', num:done, sub:fmtPct(done,total)+' tổng số', cls:''},
     {label:'Chưa đăng (còn hạn)', num:pending, sub:'chưa tới hạn', cls:''},
     {label:'Trễ hạn', num:late, sub:'quá "Đến ngày" chưa đăng', cls: late>0?'red':''},
-    {label:'Tỷ lệ hoàn thành', num: total>0 ? pct+'%' : '–', sub:'đã đăng / đăng ký', cls: total===0 ? '' : (pct>=80?'green':(pct>=50?'gold':'red'))},
+    {label:'Hoàn thành bài đã đăng ký', num: total>0 ? pct+'%' : '–', sub:'đã đăng / đăng ký', cls: total===0 ? '' : (pct>=80?'green':(pct>=50?'gold':'red'))},
   ];
   document.getElementById('kpiRow').innerHTML = kpis.map(k=>`
     <div class="kpi ${k.cls}">
@@ -291,6 +296,21 @@ function allBranches(){
   const branches = COVERAGE_BRANCH_ORDER.filter(b=>ALL_POSTS.some(p=>p.chinhanh===b));
   uniqSorted(ALL_POSTS.map(p=>p.chinhanh)).forEach(b=>{ if(!branches.includes(b)) branches.push(b); });
   return branches;
+}
+
+// Số (tuần đã qua × chi nhánh) có ít nhất 1 bài đăng ký trong Quý đang chọn — cùng cách tính cột "Cảnh báo" bảng 2.
+// Tuần đang chạy chưa tính (chưa hết tuần). Lọc chi nhánh thì chỉ tính chi nhánh đó.
+function tuanDatQuyDinh(){
+  if(!curQ) return {dat:0, tong:0};
+  const rg = qWeekRange(curQ), iw = isoWeek(new Date());
+  const het = curQ === todayQKey() ? Math.min(rg.end, iw.w - 1) : rg.end;
+  const cns = state.chinhanh ? [state.chinhanh] : allBranches();
+  let dat = 0, tong = 0;
+  for(let w = rg.start; w <= het; w++) cns.forEach(b=>{
+    tong++;
+    if(POSTS.some(p => p.chinhanh===b && weekNum(p.tuan)===w)) dat++;
+  });
+  return {dat, tong};
 }
 
 // ── Theo Tuần: kiểm tra tối thiểu 1 bài/tuần/chi nhánh (không phụ thuộc bộ lọc — dùng toàn bộ POSTS của Quý) ──

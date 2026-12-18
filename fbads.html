@@ -434,9 +434,9 @@ function renderKPI(list){
   const camps = xepLoaiHieuQua(aggregateByCampaign(list));
   const soCanhBao = camps.filter(c=>c.loai==='xau' || c.loai==='canhbao').length;
   const kpis = [
-    {label:'Tổng chi phí', num:fmtVND(totalChiPhi), sub:'trong khoảng đang chọn', cls:''},
+    {label:'Tổng chi phí', num:fmtTrieuNhan(totalChiPhi), sub:'trong khoảng đang chọn', cls:''},
     {label:'Kết quả Messenger', num:totalKQ.toLocaleString('vi-VN'), sub:'cuộc trò chuyện bắt đầu', cls:''},
-    {label:'Chi phí / Kết quả TB', num: chiPhiMoiKQ!=null ? fmtVND(chiPhiMoiKQ) : '–', sub:'trung bình toàn bộ', cls:''},
+    {label:'Chi phí / Kết quả TB', num: chiPhiMoiKQ!=null ? fmtNgan(chiPhiMoiKQ) + ' nghìn đ' : '–', sub:'trung bình toàn bộ', cls:''},
     {label:'Chiến dịch cần chú ý', num:soCanhBao.toLocaleString('vi-VN'), sub:'trên tổng '+camps.length+' chiến dịch', cls: soCanhBao>0?'red':''},
     {label:'Tổng tương tác bài viết', num:totalEngage.toLocaleString('vi-VN'), sub:'like + comment + click...', cls:''},
   ];
