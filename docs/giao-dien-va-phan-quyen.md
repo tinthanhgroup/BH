@@ -6,7 +6,7 @@ Chuyển nguyên văn từ `CLAUDE.md` ngày 15/10/2026. Đọc khi sửa tab/su
 
 | File | Vai trò | Auth | Chi tiết |
 |---|---|---|---|
-| `index.html` | Trang chính, desktop. 10 tab: 1.Hàng hóa · 2.BC Bán hàng · 3.BC Dịch vụ · 4.HCNS (4.1 Nhân sự, 4.2 Chấm công; khoá cả tab) · 5.MKT (3 sub-tab, thêm 09/2026; 5.3 KM đối thủ thêm 30/10/2026, **đổi tên từ "MKT Thương hiệu" 09/2026**) · 6.Tra cứu văn bản (mở tự do: 6.1 Chính sách HTV, 6.2 Quy định nội bộ, 6.3 Nhà cung cấp CSVC; gom 18/12/2026) · 7.CRM · 8.BC tuần (thêm 25/09/2026) · 9.KQKD (thêm 26/10/2026, Admin, TGĐ, KTT, PGĐ, GĐ) + tab Admin | Từng tab khoá riêng theo mật khẩu + nhóm quyền (xem bên dưới); tab 1, tab 6 và Admin không khoá | Tab Hàng hóa → [docs/module-hanghoa.md](docs/module-hanghoa.md) |
+| `index.html` | Trang chính, desktop. 9 tab: 1.Hàng hóa · 2.BC Bán hàng · 3.BC Dịch vụ · 4.HCNS (4.1 Nhân sự, 4.2 Chấm công; khoá cả tab) · 5.MKT (3 sub-tab, thêm 09/2026; 5.3 KM đối thủ thêm 30/10/2026, **đổi tên từ "MKT Thương hiệu" 09/2026**) · 6.Tra cứu văn bản (mở tự do: 6.1 Chính sách HTV, 6.2 Quy định nội bộ, 6.3 Nhà cung cấp CSVC; gom 18/12/2026) · 7.CRM · 8.BC tuần (thêm 25/09/2026) · 9.KQKD (thêm 26/10/2026, Admin, TGĐ, KTT, PGĐ, GĐ) + tab Admin | Từng tab khoá riêng theo mật khẩu + nhóm quyền (xem bên dưới); tab 1, tab 6 và Admin không khoá | Tab Hàng hóa → [docs/module-hanghoa.md](docs/module-hanghoa.md) |
 | `mobile.html` | Bản rút gọn cho di động, KCK_DATA/KCK_DATE trùng với index.html — **sửa 1 nơi thì nhớ sửa nơi kia**. Không có tab 4 (HCNS) lẫn tab 5 (MKT/FB Ads) | — | — |
 | `chamcong.html` | Báo cáo chấm công chi tiết, nhúng iframe trong sub-tab "4.2. Chấm công" của tab 4 | Không tự có auth — được `index.html` gác cổng trước khi load iframe | [docs/module-chamcong.md](docs/module-chamcong.md) |
 | `nhansu.html` | Báo cáo nhân sự chi tiết, nhúng iframe trong sub-tab "4.1. Báo cáo Nhân sự" của tab 4 | Không tự có auth (như trên) | [docs/module-nhansu.md](docs/module-nhansu.md) |
@@ -42,11 +42,11 @@ Thêm 18/12/2026 (anh Khanh). Địa chỉ `index.html` luôn mang tab đang xem
 | STT | Khoá | Mở |
 |---|---|---|
 | 1 | `#bh` | 2. BC Bán hàng |
-| 2 | `#dv-dvth`, `#dv-dvrd`, `#dv-dvlt`, `#dv-dvls` | 3.1 Tổng hợp, 3.2 Radar chỉ số, 3.3 Tiếp nhận, 3.4 Công việc cần làm sớm |
+| 2 | `#dv-dvth`, `#dv-dvrd`, `#dv-dvlt`, `#dv-dvls`, `#dv-dvpbi` | 3.1 Tổng hợp, 3.2 Radar chỉ số, 3.3 Tiếp nhận, 3.4 Công việc cần làm sớm, 3.5 Power BI cũ (link cũ `#pbi` tự chuyển sang đây) |
 | 3 | `#ns-ns`, `#ns-cc` | 4.1 Nhân sự, 4.2 Chấm công |
 | 4 | `#mkt-fbads`, `#mkt-mkt`, `#mkt-kmdt` | 5.1 Quảng cáo FB, 5.2 Bài viết, 5.3 KM đối thủ |
 | 5 | `#policy-cs`, `#policy-noiquy`, `#policy-ncc` | 6.1 Chính sách HTV, 6.2 Quy định nội bộ, 6.3 Nhà cung cấp CSVC (link cũ `#ns-ncc`, `#ns-noiquy` tự chuyển sang đây) |
-| 6 | `#crm`, `#bct`, `#kqkd`, `#pbi`, `#admin` | Tab 7–10, Admin |
+| 6 | `#crm`, `#bct`, `#kqkd`, `#admin` | Tab 7–9, Admin |
 
 Thêm tab hoặc sub-tab mới: thêm khoá vào `_TAB_KEYS` / `_SUB_KEYS`, gọi `_ghiHashTab()` cuối hàm chuyển sub-tab, cập nhật bảng này.
 
@@ -108,7 +108,7 @@ Quy ước cũ (Inter, navy `#1B4F8C`, `.chart-num` tròn), áp dụng cho trang
 
 - **Bảng phân quyền hiển thị ở đầu tab Admin** (`_permMatrixHTML()` trong `index.html`, thêm 26/09/2026) — tự tính từ `_classifyGroup()` với tên nhóm mẫu, sửa quyền là bảng tự đúng; chỉ cần sửa hàm này khi **thêm nhóm hoặc tab mới** (thêm dòng/cột).
 - **Tab 9 "KQKD"** (quyền `kqkd`, 26/10/2026): khoá ẩn tab như các tab khác, nhưng số liệu thì **bảo mật thật** bằng mã hóa (`docs/module-kqkd.md`). Thẻ link trang claude.ai trong tab Admin (25/10/2026) đã bỏ.
-- **Tab 3 "BC Dịch vụ" và tab 10 "Power BI"** (28/11/2026, anh Khanh): tab 3 nhúng mục Tổng hợp của trang tra cứu GTGT (`https://tinthanhgroup.github.io/tra-cuu-kh/?nhung=tonghop`, project `19. Tu van GTGT`): đăng nhập bằng tài khoản tra cứu (dùng chung phiên vì cùng địa chỉ), mỗi tài khoản thấy chi nhánh như trên trang tra cứu; số liệu đi qua Apps Script tra cứu, không nằm trong repo này. Báo cáo Power BI cũ chuyển sang tab 10 (quyền `pbi`, Admin; mở thêm cho nhóm Dịch vụ 15/12/2026). Từ 18/12/2026 tab 3 có 2 sub-tab chung quyền `dv`: **3.1. Tổng hợp** (trang GTGT trên) và **3.2. Radar chỉ số** (`chiso_dv.html`, [docs/module-chisodv.md](module-chisodv.md)).
+- **Tab 3 "BC Dịch vụ"** (28/11/2026, anh Khanh): tab 3 nhúng mục Tổng hợp của trang tra cứu GTGT (`https://tinthanhgroup.github.io/tra-cuu-kh/?nhung=tonghop`, project `19. Tu van GTGT`): đăng nhập bằng tài khoản tra cứu (dùng chung phiên vì cùng địa chỉ), mỗi tài khoản thấy chi nhánh như trên trang tra cứu; số liệu đi qua Apps Script tra cứu, không nằm trong repo này. Từ 18/12/2026 tab 3 có 5 sub-tab: **3.1. Tổng hợp** (trang GTGT trên), **3.2. Radar chỉ số** (`chiso_dv.html`, [docs/module-chisodv.md](module-chisodv.md)), **3.3. Tiếp nhận** và **3.4. Công việc cần làm sớm** (trang tra cứu `&muc=lt|ls`, mọi chi nhánh), chung quyền `dv`; **3.5. Power BI (cũ)** chỉ hiện với quyền `pbi` (Admin; nhóm Dịch vụ từ 15/12/2026). Power BI là tab 10 riêng từ 28/11/2026, gom vào tab 3 ngày 18/12/2026 (anh Khanh).
 - **Thẻ "Bot và hệ thống agent" trên cùng tab Admin** (`_chiPhiBotHTML()`, thêm 25/10/2026, thêm nút thứ hai 27/10/2026): hai nút mở `http://localhost:8765/` (bảng điều khiển bot, chi phí) và `http://localhost:8765/he-thong` (sơ đồ, danh mục skill/subagent/trợ lý/quyền, tự sinh từ file); máy chủ do máy anh Khanh chạy (Project A `dashboard/trang_chi_phi.py`), chỉ mở được trên máy đó. **Chỉ ghi địa chỉ localhost trong repo công khai**: không ghi mã tài khoản thanh toán, mã project Google Cloud hay số liệu mức dùng.
 - **Thẻ "Trang Artifact (claude.ai)" trong tab Admin** (`_artifactCard()`, thêm 26/11/2026): bảng tên, nội dung, ngày cập nhật các trang Artifact, đọc `artifact.json`. File này sinh từ `Artifact.md` ở gốc Project A bằng `dashboard/artifact_bh.py`, không sửa tay. Link chỉ mở được bằng tài khoản Claude của anh Khanh; repo công khai nên chỉ ghi tên và mô tả ngắn, không ghi email tài khoản.
 - Đây là khoá **client-side** (ẩn hiển thị), KHÔNG phải bảo mật dữ liệu thật — dữ liệu vẫn tải hết về trình duyệt. Không tự ý nâng cấp thành "bảo mật thật" trừ khi được yêu cầu (đổi kiến trúc lớn).

@@ -315,7 +315,6 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
     <div class="tab" id="tab-crm-btn" style="display:none" onclick="switchTab('crm')">7. CRM 🔒</div>
     <div class="tab" id="tab-bct-btn" style="display:none" onclick="switchTab('bct')">8. BC tuần 🔒</div>
     <div class="tab" id="tab-kqkd-btn" style="display:none" onclick="switchTab('kqkd')">9. KQKD 🔒</div>
-    <div class="tab" id="tab-pbi-btn" style="display:none" onclick="switchTab('pbi')">10. Power BI 🔒</div>
     <div class="tab" id="tab-admin-btn" style="display:none" onclick="switchTab('admin')">Admin</div>
   </div>
 
@@ -414,6 +413,7 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab" id="subtab-dvrd-btn" onclick="switchDvSub('dvrd')">3.2. Radar chỉ số</div>
       <div class="subtab" id="subtab-dvlt-btn" onclick="switchDvSub('dvlt')">3.3. Tiếp nhận</div>
       <div class="subtab" id="subtab-dvls-btn" onclick="switchDvSub('dvls')">3.4. Công việc cần làm sớm</div>
+      <div class="subtab" id="subtab-dvpbi-btn" style="display:none" onclick="switchDvSub('dvpbi')">3.5. Power BI (cũ)</div>
     </div>
     <div id="subpanel-dvth" class="subtab-panel active">
       <iframe id="dv-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
@@ -426,6 +426,9 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
     </div>
     <div id="subpanel-dvls" class="subtab-panel">
       <iframe id="dvls-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
+    </div>
+    <div id="subpanel-dvpbi" class="subtab-panel" style="overflow:hidden;">
+      <iframe id="pbi-iframe" src="" style="width:125%;height:125%;border:none;display:block;transform:scale(0.8);transform-origin:top left;" allowfullscreen></iframe>
     </div>
   </div>
   <div id="tab-mkt" class="tab-panel" style="padding:0;">
@@ -468,9 +471,6 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
   </div>
   <div id="tab-kqkd" class="tab-panel" style="padding:0;">
     <iframe id="kqkd-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
-  </div>
-  <div id="tab-pbi" class="tab-panel" style="padding:0;overflow:hidden;">
-    <iframe id="pbi-iframe" src="" style="width:125%;height:125%;border:none;display:block;transform:scale(0.8);transform-origin:top left;" allowfullscreen></iframe>
   </div>
 
   <!-- TAB HÀNG HÓA -->
@@ -1229,7 +1229,7 @@ function _applyAuthSession(pass, res){
     if(kqkdBtn) kqkdBtn.style.display='';
   }
   if(_allowedTabs.has('pbi')){
-    var pbiBtn=document.getElementById('tab-pbi-btn');
+    var pbiBtn=document.getElementById('subtab-dvpbi-btn');   // sub-tab 3.5 (tab 10 cũ, gom vào tab 3 ngày 18/12/2026)
     if(pbiBtn) pbiBtn.style.display='';
   }
   if(_allowedTabs.has('ln')){
@@ -1260,7 +1260,7 @@ function _classifyGroup(nhomRaw, isAdmin){
   // Tab 9 "KQKD" (kqkd, thêm 26/10/2026, anh Khanh): Admin, Tổng Giám đốc, KTT; mở thêm cho PGĐ, GĐ (Ban giám đốc) 23/11/2026.
   // Nhánh TGĐ phải xét TRƯỚC "pgd"/"gd" vì "tgd" và "tong giam doc" đều chứa "gd"/"giam doc".
   // Số liệu trong kqkd.enc.json được mã hóa, cần thêm mật khẩu KQKD (khoá ở đây chỉ ẩn tab).
-  // Tab 10 "Power BI" (pbi, 28/11/2026, anh Khanh): báo cáo dịch vụ Power BI cũ của tab 3, Admin; mở thêm cho nhóm Dịch vụ 15/12/2026.
+  // Quyền 'pbi' (28/11/2026, anh Khanh): sub-tab 3.5 Power BI cũ (tab 10 riêng đến 18/12/2026), Admin; mở thêm cho nhóm Dịch vụ 15/12/2026.
   if(isAdmin) return new Set(['bh','dv','ns','mkt','crm','bct','ln','kqkd','pbi']);
   var n = _stripDiacritics(nhomRaw);
   if(n.indexOf('tgd')>=0 || n.indexOf('tong giam doc')>=0) return new Set(['bh','dv','ns','mkt','crm','bct','ln','kqkd']);
@@ -1334,8 +1334,6 @@ function _fixEmbedPanelHeights(){
   if(bct) bct.style.height=h;
   var kqkd=document.getElementById('tab-kqkd');
   if(kqkd) kqkd.style.height=h;
-  var pbi=document.getElementById('tab-pbi');
-  if(pbi) pbi.style.height=h;
 }
 window.addEventListener('resize', _fixEmbedPanelHeights);
 
@@ -1344,7 +1342,7 @@ function _doSwitchTab(t){
   window.scrollTo(0,0);
   _fixEmbedPanelHeights();
   document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
-  const tabOrder=['hh','bh','dv','ns','mkt','policy','crm','bct','kqkd','pbi','admin'];
+  const tabOrder=['hh','bh','dv','ns','mkt','policy','crm','bct','kqkd','admin'];
   const tabEls=document.querySelectorAll('.tab');
   var idx=tabOrder.indexOf(t);
   if(idx>=0 && tabEls[idx]) tabEls[idx].classList.add('active');
@@ -1356,14 +1354,6 @@ function _doSwitchTab(t){
   // Tab 3 có 2 sub-tab (18/12/2026): 3.1 Tổng hợp (trang GTGT) và 3.2 Radar chỉ số (chiso_dv.html), chung quyền 'dv'.
   if(t==='dv'){
     switchDvSub(_dvActiveSub);
-  }
-  // Lazy load iframe Power BI (báo cáo dịch vụ cũ, Admin + nhóm Dịch vụ)
-  if(t==='pbi'){
-    var pbiIframe=document.getElementById('pbi-iframe');
-    if(!pbiIframe.getAttribute('data-loaded')){
-      pbiIframe.src='https://app.powerbi.com/view?r=eyJrIjoiZjgwMjc5ZTktYjQwZi00YjE2LWE3MzktOWExNjcxZTRkZWQ5IiwidCI6IjAzYmNiZjgzLTM3ZjEtNGJhNC05NDQzLTNmMTIyNzY1ZDNhNSIsImMiOjEwfQ%3D%3D';
-      pbiIframe.setAttribute('data-loaded','1');
-    }
   }
   // Tab "mkt" (MKT) gộp 2 sub-tab — mở đúng sub-tab đang chọn, lazy-load
   // iframe riêng khi mở lần đầu. Không cần kiểm tra quyền riêng ở đây (khác tab "ns")
@@ -1412,8 +1402,8 @@ function _doSwitchTab(t){
 // Địa chỉ trang luôn mang tab đang xem: #bct, #kqkd, #ns-noiquy, #dv-dvrd, #mkt-kmdt… (tab 1 không có #).
 // Chép thanh địa chỉ gửi đi là người nhận mở đúng tab (tab khoá thì hỏi mật khẩu trước); tải lại trang giữ tab.
 // Danh sách khoá: docs/giao-dien-va-phan-quyen.md mục "Link mở thẳng tab".
-var _TAB_KEYS=['hh','bh','dv','ns','mkt','policy','crm','bct','kqkd','pbi','admin'];
-var _SUB_KEYS={ns:['ns','cc'],dv:['dvth','dvrd','dvlt','dvls'],mkt:['mkt','fbads','kmdt'],policy:['cs','noiquy','ncc']};
+var _TAB_KEYS=['hh','bh','dv','ns','mkt','policy','crm','bct','kqkd','admin'];
+var _SUB_KEYS={ns:['ns','cc'],dv:['dvth','dvrd','dvlt','dvls','dvpbi'],mkt:['mkt','fbads','kmdt'],policy:['cs','noiquy','ncc']};
 function _ghiHashTab(){
   var t=currentTab||'hh';
   var sub=t==='ns'?_nsActiveSub:t==='dv'?_dvActiveSub:t==='mkt'?_mktActiveSub:t==='policy'?_vbActiveSub:null;
@@ -1425,6 +1415,7 @@ function _moTabTheoHash(){
   var p=(location.hash||'').replace(/^#/,'').toLowerCase().split('-');
   var t=p[0], sub=p[1];
   if(t==='ns' && (sub==='ncc' || sub==='noiquy')) t='policy'; // link cũ trước 18/12/2026
+  if(t==='pbi'){ t='dv'; sub='dvpbi'; } // tab 10 Power BI cũ → sub-tab 3.5
   if(!t || _TAB_KEYS.indexOf(t)<0 || t===currentTab && !sub) return;
   if(t==='admin' && !_isAdmin) return;
   if(sub && _SUB_KEYS[t] && _SUB_KEYS[t].indexOf(sub)>=0){
@@ -1473,8 +1464,9 @@ function switchVbSub(sub){
 // switchTab('mkt') gác cổng trước khi tới được đây.
 var _dvActiveSub = 'dvth'; // sub-tab tab 3: 'dvth' (Tổng hợp GTGT, mặc định), 'dvrd' (Radar chỉ số), 'dvlt' (Tiếp nhận), 'dvls' (Công việc cần làm sớm)
 function switchDvSub(sub){
+  if(sub==='dvpbi' && !_allowedTabs.has('pbi')) sub='dvth';   // 3.5 Power BI: chỉ Admin + nhóm Dịch vụ (quyền 'pbi')
   _dvActiveSub = sub;
-  ['dvth','dvrd','dvlt','dvls'].forEach(function(k){
+  ['dvth','dvrd','dvlt','dvls','dvpbi'].forEach(function(k){
     document.getElementById('subtab-'+k+'-btn').classList.toggle('active', sub===k);
     document.getElementById('subpanel-'+k).classList.toggle('active', sub===k);
   });
@@ -1497,6 +1489,13 @@ function switchDvSub(sub){
     if(!f.getAttribute('data-loaded')){
       f.src='https://tinthanhgroup.github.io/tra-cuu-kh/?nhung=tonghop&muc='+(sub==='dvlt'?'lt':'ls')+'&v='+Date.now();
       f.setAttribute('data-loaded','1');
+    }
+  } else if(sub==='dvpbi'){
+    // 3.5 Power BI (cũ): báo cáo dịch vụ Power BI trước khi có 3.1; tab 10 riêng 28/11/2026, gom vào tab 3 ngày 18/12/2026 (anh Khanh)
+    var pbiIframe=document.getElementById('pbi-iframe');
+    if(!pbiIframe.getAttribute('data-loaded')){
+      pbiIframe.src='https://app.powerbi.com/view?r=eyJrIjoiZjgwMjc5ZTktYjQwZi00YjE2LWE3MzktOWExNjcxZTRkZWQ5IiwidCI6IjAzYmNiZjgzLTM3ZjEtNGJhNC05NDQzLTNmMTIyNzY1ZDNhNSIsImMiOjEwfQ%3D%3D';
+      pbiIframe.setAttribute('data-loaded','1');
     }
   }
   _ghiHashTab();
@@ -5179,13 +5178,13 @@ function _permMatrixHTML(){
     {lbl:'1. Hàng hóa', f:function(){ return FREE; }},
     {lbl:'2. BC Bán hàng', f:function(s){ return s.has('bh'); }},
     {lbl:'3. BC Dịch vụ', f:function(s){ return s.has('dv'); }},
+    {lbl:'3.5 Power BI<br>(cũ)', f:function(s){ return s.has('pbi'); }},
     {lbl:'4. HCNS', f:function(s){ return s.has('ns'); }},
     {lbl:'5. MKT', f:function(s){ return s.has('mkt'); }},
     {lbl:'6. Tra cứu<br>văn bản', f:function(){ return FREE; }},
     {lbl:'7. CRM', f:function(s){ return s.has('crm'); }},
     {lbl:'8. BC tuần', f:function(s){ return s.has('bct'); }},
     {lbl:'9. KQKD', f:function(s){ return s.has('kqkd'); }},
-    {lbl:'10. Power BI', f:function(s){ return s.has('pbi'); }},
     {lbl:'Ô KPI lợi nhuận<br>(tab 2)', f:function(s){ return s.has('ln'); }},
     {lbl:'Tab Admin', f:function(s,a){ return a; }},
     {lbl:'Tab 1 · Xe<br>chưa xuất HĐ', f:function(s,a,gd,known){ return known && (a||gd); }},
