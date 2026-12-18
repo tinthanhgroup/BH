@@ -309,9 +309,9 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
     <div class="tab active" onclick="switchTab('hh')">1. Hàng hóa</div>
     <div class="tab" id="tab-bh-btn" onclick="switchTab('bh')">2. BC Bán hàng 🔒</div>
     <div class="tab" id="tab-dv-btn" onclick="switchTab('dv')">3. BC Dịch vụ 🔒</div>
-    <div class="tab" id="tab-ns-btn" onclick="switchTab('ns')">4. HCNS</div>
+    <div class="tab" id="tab-ns-btn" onclick="switchTab('ns')">4. HCNS 🔒</div>
     <div class="tab" id="tab-mkt-btn" onclick="switchTab('mkt')">5. MKT 🔒</div>
-    <div class="tab" id="tab-policy-btn" onclick="switchTab('policy')">6. Chính sách HTV</div>
+    <div class="tab" id="tab-policy-btn" onclick="switchTab('policy')">6. Tra cứu văn bản</div>
     <div class="tab" id="tab-crm-btn" style="display:none" onclick="switchTab('crm')">7. CRM 🔒</div>
     <div class="tab" id="tab-bct-btn" style="display:none" onclick="switchTab('bct')">8. BC tuần 🔒</div>
     <div class="tab" id="tab-kqkd-btn" style="display:none" onclick="switchTab('kqkd')">9. KQKD 🔒</div>
@@ -398,22 +398,14 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
   <div id="tab-admin" class="tab-panel" style="padding:24px;max-width:1100px;margin:0 auto;"></div>
   <div id="tab-ns" class="tab-panel" style="padding:0;">
     <div class="subtabs">
-      <div class="subtab active" id="subtab-ns-btn" onclick="switchNsSub('ns')">4.1. Báo cáo Nhân sự 🔒</div>
-      <div class="subtab" id="subtab-cc-btn" onclick="switchNsSub('cc')">4.2. Chấm công 🔒</div>
-      <div class="subtab" id="subtab-ncc-btn" onclick="switchNsSub('ncc')">4.3. Nhà cung cấp CSVC</div>
-      <div class="subtab" id="subtab-noiquy-btn" onclick="switchNsSub('noiquy')">4.4. Quy định nội bộ</div>
+      <div class="subtab active" id="subtab-ns-btn" onclick="switchNsSub('ns')">4.1. Báo cáo Nhân sự</div>
+      <div class="subtab" id="subtab-cc-btn" onclick="switchNsSub('cc')">4.2. Chấm công</div>
     </div>
     <div id="subpanel-ns" class="subtab-panel active">
       <iframe id="ns-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
     </div>
     <div id="subpanel-cc" class="subtab-panel">
       <iframe id="cc-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
-    </div>
-    <div id="subpanel-ncc" class="subtab-panel">
-      <iframe id="ncc-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
-    </div>
-    <div id="subpanel-noiquy" class="subtab-panel">
-      <iframe id="noiquy-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
     </div>
   </div>
   <div id="tab-dv" class="tab-panel" style="padding:0;overflow:hidden;">
@@ -445,7 +437,20 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
     </div>
   </div>
   <div id="tab-policy" class="tab-panel" style="padding:0;">
-    <iframe id="policy-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
+    <div class="subtabs">
+      <div class="subtab active" id="subtab-cs-btn" onclick="switchVbSub('cs')">6.1. Chính sách HTV</div>
+      <div class="subtab" id="subtab-noiquy-btn" onclick="switchVbSub('noiquy')">6.2. Quy định nội bộ</div>
+      <div class="subtab" id="subtab-ncc-btn" onclick="switchVbSub('ncc')">6.3. Nhà cung cấp CSVC</div>
+    </div>
+    <div id="subpanel-cs" class="subtab-panel active">
+      <iframe id="policy-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
+    </div>
+    <div id="subpanel-noiquy" class="subtab-panel">
+      <iframe id="noiquy-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
+    </div>
+    <div id="subpanel-ncc" class="subtab-panel">
+      <iframe id="ncc-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
+    </div>
   </div>
   <div id="tab-crm" class="tab-panel" style="padding:0;">
     <iframe id="crm-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
@@ -525,6 +530,7 @@ var fileLastModified = null;
 
 // HH UI state
 var currentTab = 'hh';
+var _vbActiveSub = 'cs'; // sub-tab tab 6 Tra cứu văn bản: 'cs' (Chính sách HTV), 'noiquy', 'ncc' — mở tự do
 var _nsActiveSub = 'ns'; // sub-tab đang chọn trong tab gộp "Nhân sự & Chấm công": 'ns' hoặc 'cc'
 var _mktActiveSub = 'fbads'; // sub-tab đang chọn trong tab "MKT": 'fbads' (Quảng cáo Facebook, mặc định), 'mkt' (Bài viết thương hiệu) hoặc 'kmdt' (KM đối thủ) — cả 2 dùng chung quyền xem tab 'mkt', không khoá riêng như tab 4
 var hhFilters = {q:'',kho:[],nam:''};
@@ -1283,23 +1289,12 @@ function _pwModalTitle(t){
 function _unlockTabUI(t){
   var el = document.getElementById('tab-'+t+'-btn');
   if(el) el.textContent = el.textContent.replace(' 🔒','');
-  // Tab 'ns' (HCNS) không còn icon khoá ở cấp tab — khoá nằm riêng ở sub-tab
-  // 4.1/4.2, nên khi unlock 'ns' cũng cần bỏ icon khoá ở đúng 2 sub-tab đó.
-  if(t==='ns'){
-    var nsSub = document.getElementById('subtab-ns-btn');
-    var ccSub = document.getElementById('subtab-cc-btn');
-    if(nsSub) nsSub.textContent = nsSub.textContent.replace(' 🔒','');
-    if(ccSub) ccSub.textContent = ccSub.textContent.replace(' 🔒','');
-  }
 }
 
 function switchTab(t){
-  // Tab 'ns' (HCNS) không khoá ở cấp tab nữa — sub-tab "3. Nhà cung cấp CSVC"
-  // và "4. Quy định nội bộ" mở tự do, còn sub 1/2 (Nhân sự/Chấm công) khoá
-  // riêng bên trong switchNsSub() khi thực sự bấm vào. "Quy định nội bộ"
-  // không còn là tab riêng ở cấp cao nhất nữa (đã chuyển hẳn vào đây 09/2026,
-  // xem CLAUDE.md phần phân quyền) — không còn key top-level 'noiquy'.
-  if(t==='hh' || t==='admin' || t==='policy' || t==='ns'){
+  // Tab mở tự do: 1 Hàng hóa, 6 Tra cứu văn bản (Chính sách HTV, Quy định nội bộ, Nhà cung cấp CSVC — gom về đây 18/12/2026),
+  // Admin (nút chỉ hiện với Admin). Tab 4 HCNS từ 18/12/2026 khoá cả tab như các tab khác (trước đó khoá từng sub-tab).
+  if(t==='hh' || t==='admin' || t==='policy'){
     _doSwitchTab(t);
     return;
   }
@@ -1347,14 +1342,7 @@ function _doSwitchTab(t){
   if(idx>=0 && tabEls[idx]) tabEls[idx].classList.add('active');
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('tab-'+t).classList.add('active');
-  // Tab "ns" (HCNS) gộp 3 sub-tab — mở đúng sub-tab đang chọn (mặc định Báo cáo
-  // Nhân sự lần đầu vào NẾU có quyền, ngược lại fallback êm về sub 3 "Nhà cung
-  // cấp CSVC" (mở tự do) thay vì tự động bật popup mật khẩu ngay khi mới bấm tab.
-  if(t==='ns'){
-    var hasNsAccess = _authenticated && _allowedTabs.has('ns');
-    var subTuDo = _nsActiveSub==='ncc' || _nsActiveSub==='noiquy';
-    switchNsSub((hasNsAccess || subTuDo) ? _nsActiveSub : 'ncc', true);
-  }
+  if(t==='ns') switchNsSub(_nsActiveSub);
   // Lazy load iframe Dịch vụ: mục Tổng hợp của trang tra cứu GTGT (thay Power BI từ 28/11/2026, anh Khanh).
   // Cùng địa chỉ tinthanhgroup.github.io nên dùng chung phiên đăng nhập tra cứu; số liệu đi qua đăng nhập tra cứu (Apps Script), không nằm trong repo này.
   // Tab 3 có 2 sub-tab (18/12/2026): 3.1 Tổng hợp (trang GTGT) và 3.2 Radar chỉ số (chiso_dv.html), chung quyền 'dv'.
@@ -1376,14 +1364,7 @@ function _doSwitchTab(t){
   if(t==='mkt'){
     switchMktSub(_mktActiveSub);
   }
-  // Lazy load iframe Theo dõi Chính sách
-  if(t==='policy'){
-    var policyIframe=document.getElementById('policy-iframe');
-    if(!policyIframe.getAttribute('data-loaded')){
-      policyIframe.src='https://tinthanhgroup.github.io/BH/theo_doi_chinh_sach.html';
-      policyIframe.setAttribute('data-loaded','1');
-    }
-  }
+  if(t==='policy') switchVbSub(_vbActiveSub);
   // Lazy load iframe CRM
   if(t==='crm'){
     var crmIframe=document.getElementById('crm-iframe');
@@ -1424,10 +1405,10 @@ function _doSwitchTab(t){
 // Chép thanh địa chỉ gửi đi là người nhận mở đúng tab (tab khoá thì hỏi mật khẩu trước); tải lại trang giữ tab.
 // Danh sách khoá: docs/giao-dien-va-phan-quyen.md mục "Link mở thẳng tab".
 var _TAB_KEYS=['hh','bh','dv','ns','mkt','policy','crm','bct','kqkd','pbi','admin'];
-var _SUB_KEYS={ns:['ns','cc','ncc','noiquy'],dv:['dvth','dvrd'],mkt:['mkt','fbads','kmdt']};
+var _SUB_KEYS={ns:['ns','cc'],dv:['dvth','dvrd'],mkt:['mkt','fbads','kmdt'],policy:['cs','noiquy','ncc']};
 function _ghiHashTab(){
   var t=currentTab||'hh';
-  var sub=t==='ns'?_nsActiveSub:t==='dv'?_dvActiveSub:t==='mkt'?_mktActiveSub:null;
+  var sub=t==='ns'?_nsActiveSub:t==='dv'?_dvActiveSub:t==='mkt'?_mktActiveSub:t==='policy'?_vbActiveSub:null;
   var h=t==='hh'?'':'#'+t+(sub?'-'+sub:'');
   if(location.hash===h || (!h && !location.hash)) return;
   try{ history.replaceState(null,'',location.pathname+location.search+h); }catch(e){}
@@ -1435,72 +1416,45 @@ function _ghiHashTab(){
 function _moTabTheoHash(){
   var p=(location.hash||'').replace(/^#/,'').toLowerCase().split('-');
   var t=p[0], sub=p[1];
+  if(t==='ns' && (sub==='ncc' || sub==='noiquy')) t='policy'; // link cũ trước 18/12/2026
   if(!t || _TAB_KEYS.indexOf(t)<0 || t===currentTab && !sub) return;
   if(t==='admin' && !_isAdmin) return;
   if(sub && _SUB_KEYS[t] && _SUB_KEYS[t].indexOf(sub)>=0){
-    if(t==='ns') _nsActiveSub=sub; else if(t==='dv') _dvActiveSub=sub; else _mktActiveSub=sub;
+    if(t==='ns') _nsActiveSub=sub; else if(t==='dv') _dvActiveSub=sub; else if(t==='policy') _vbActiveSub=sub; else _mktActiveSub=sub;
   }
   switchTab(t);
-  // Sub Nhân sự / Chấm công khoá riêng: chưa có quyền thì _doSwitchTab('ns') đã lặng lẽ mở sub tự do → gọi lại để hỏi mật khẩu.
-  if(t==='ns' && (sub==='ns' || sub==='cc') && !(_authenticated && _allowedTabs.has('ns'))) switchNsSub(sub);
 }
 window.addEventListener('hashchange', _moTabTheoHash);
 
-// Chuyển sub-tab bên trong tab gộp "HCNS", lazy-load đúng iframe khi mở lần đầu.
-// Sub 1 "Báo cáo Nhân sự" / 2 "Chấm công" khoá theo quyền tab 'ns' (như cũ);
-// sub 3 "Nhà cung cấp CSVC" mở tự do, không cần đăng nhập.
-// `silent`=true: gọi khi tự động chọn sub mặc định lúc mới vào tab — nếu bị
-// chặn thì lặng lẽ giữ nguyên (không tự bật popup mật khẩu), khác với người
-// dùng chủ động bấm vào đúng sub 1/2 (khi đó cần báo/mở khoá).
-function switchNsSub(sub, silent){
-  var hasNsAccess = _authenticated && _allowedTabs.has('ns');
-  if((sub==='ns' || sub==='cc') && !hasNsAccess){
-    // Ghi nhớ ý định ngay cả khi chưa vào được — để sau khi nhập đúng mật
-    // khẩu, _doSwitchTab('ns') mở lại đúng sub này thay vì rơi về sub 3.
-    _nsActiveSub = sub;
-    if(!silent){
-      if(_authenticated){
-        alert('Bạn không có quyền xem mục "'+(sub==='ns'?'Báo cáo Nhân sự':'Chấm công')+'".');
-      } else {
-        _pendingTab='ns';
-        showPasswordModal();
-      }
-    }
-    return;
-  }
+// Sub-tab tab 4 HCNS (4.1 Nhân sự, 4.2 Chấm công), chung quyền 'ns' — switchTab('ns') đã gác cổng. Lazy-load iframe khi mở lần đầu.
+function switchNsSub(sub){
+  if(sub!=='cc') sub='ns';
   _nsActiveSub = sub;
-  document.getElementById('subtab-ns-btn').classList.toggle('active', sub==='ns');
-  document.getElementById('subtab-cc-btn').classList.toggle('active', sub==='cc');
-  document.getElementById('subtab-ncc-btn').classList.toggle('active', sub==='ncc');
-  document.getElementById('subtab-noiquy-btn').classList.toggle('active', sub==='noiquy');
-  document.getElementById('subpanel-ns').classList.toggle('active', sub==='ns');
-  document.getElementById('subpanel-cc').classList.toggle('active', sub==='cc');
-  document.getElementById('subpanel-ncc').classList.toggle('active', sub==='ncc');
-  document.getElementById('subpanel-noiquy').classList.toggle('active', sub==='noiquy');
-  if(sub==='ns'){
-    var iframe=document.getElementById('ns-iframe');
-    if(!iframe.getAttribute('data-loaded')){
-      iframe.src='https://tinthanhgroup.github.io/BH/nhansu.html';
-      iframe.setAttribute('data-loaded','1');
-    }
-  } else if(sub==='cc'){
-    var ccIframe=document.getElementById('cc-iframe');
-    if(!ccIframe.getAttribute('data-loaded')){
-      ccIframe.src='https://tinthanhgroup.github.io/BH/chamcong.html';
-      ccIframe.setAttribute('data-loaded','1');
-    }
-  } else if(sub==='ncc'){
-    var nccIframe=document.getElementById('ncc-iframe');
-    if(!nccIframe.getAttribute('data-loaded')){
-      nccIframe.src='https://tinthanhgroup.github.io/BH/nhacungcap.html';
-      nccIframe.setAttribute('data-loaded','1');
-    }
-  } else if(sub==='noiquy'){
-    var noiquyIframe=document.getElementById('noiquy-iframe');
-    if(!noiquyIframe.getAttribute('data-loaded')){
-      noiquyIframe.src='https://tinthanhgroup.github.io/BH/quy_dinh_noi_bo.html';
-      noiquyIframe.setAttribute('data-loaded','1');
-    }
+  ['ns','cc'].forEach(function(k){
+    document.getElementById('subtab-'+k+'-btn').classList.toggle('active', sub===k);
+    document.getElementById('subpanel-'+k).classList.toggle('active', sub===k);
+  });
+  var f=document.getElementById(sub==='ns'?'ns-iframe':'cc-iframe');
+  if(!f.getAttribute('data-loaded')){
+    f.src='https://tinthanhgroup.github.io/BH/'+(sub==='ns'?'nhansu.html':'chamcong.html');
+    f.setAttribute('data-loaded','1');
+  }
+  _ghiHashTab();
+}
+
+// Sub-tab tab 6 Tra cứu văn bản (18/12/2026): 6.1 Chính sách HTV, 6.2 Quy định nội bộ, 6.3 Nhà cung cấp CSVC — mở tự do, lazy-load.
+var _VB_TRANG={cs:['policy-iframe','theo_doi_chinh_sach.html'], noiquy:['noiquy-iframe','quy_dinh_noi_bo.html'], ncc:['ncc-iframe','nhacungcap.html']};
+function switchVbSub(sub){
+  if(!_VB_TRANG[sub]) sub='cs';
+  _vbActiveSub = sub;
+  ['cs','noiquy','ncc'].forEach(function(k){
+    document.getElementById('subtab-'+k+'-btn').classList.toggle('active', sub===k);
+    document.getElementById('subpanel-'+k).classList.toggle('active', sub===k);
+  });
+  var f=document.getElementById(_VB_TRANG[sub][0]);
+  if(!f.getAttribute('data-loaded')){
+    f.src='https://tinthanhgroup.github.io/BH/'+_VB_TRANG[sub][1];
+    f.setAttribute('data-loaded','1');
   }
   _ghiHashTab();
 }
@@ -5209,10 +5163,9 @@ function _permMatrixHTML(){
     {lbl:'1. Hàng hóa', f:function(){ return FREE; }},
     {lbl:'2. BC Bán hàng', f:function(s){ return s.has('bh'); }},
     {lbl:'3. BC Dịch vụ', f:function(s){ return s.has('dv'); }},
-    {lbl:'4.1–4.2 Nhân sự,<br>Chấm công', f:function(s){ return s.has('ns'); }},
-    {lbl:'4.3–4.4 NCC,<br>Quy định', f:function(){ return FREE; }},
+    {lbl:'4. HCNS', f:function(s){ return s.has('ns'); }},
     {lbl:'5. MKT', f:function(s){ return s.has('mkt'); }},
-    {lbl:'6. Chính sách<br>HTV', f:function(){ return FREE; }},
+    {lbl:'6. Tra cứu<br>văn bản', f:function(){ return FREE; }},
     {lbl:'7. CRM', f:function(s){ return s.has('crm'); }},
     {lbl:'8. BC tuần', f:function(s){ return s.has('bct'); }},
     {lbl:'9. KQKD', f:function(s){ return s.has('kqkd'); }},
