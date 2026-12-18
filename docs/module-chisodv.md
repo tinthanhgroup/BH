@@ -12,6 +12,7 @@ Thêm 18/12/2026 theo yêu cầu anh Khanh. Trang `chiso_dv.html`, nhúng iframe
 
 - **Điểm:** mỗi chỉ số lấy chi nhánh tốt nhất của chính chỉ số đó (trong các chi nhánh đang chọn) = 100, chi nhánh khác theo tỷ lệ; tăng trưởng theo (1 + g); % đạt chỉ tiêu chặn ở 100% trước khi quy điểm; chọn dưới 2 chi nhánh thì trang nhắc.
 - **Bỏ xe ngập** khỏi mọi chỉ số: lệnh trong danh sách xe ngập (Dropbox `2. DV/Data/12. Xe ngap nuoc`, như `so_sanh_cn.py` của KQKD). Doanh thu như Apps Script Dịch vụ: bỏ bảo hành, xe Cty Tín Thanh, lệnh ngoài Master Data.
+- **Chỉ tiêu không gồm doanh thu xe ngập** (anh Khanh xác nhận 18/12/2026, chỉ tiêu 6 tháng cuối 2026): % đạt chỉ tiêu so doanh thu đã bỏ xe ngập là đúng cơ sở.
 - **Chỉ tiêu ĐL, BL:** chỉ tiêu chỉ giao chung Lâm Đồng → chia theo tỷ trọng doanh thu thường xuyên 12 tháng trước (ước tính, dấu * trên bảng).
 - **Doanh thu GTGT:** chuẩn trang Tra cứu GTGT (project 19): tiền công các mã GTGT trong `Quy uoc DV GTGT v3.xlsx`, chưa VAT, bỏ nội bộ (LOCAL), bảo hành; chưa gồm phụ gia (vật tư). Đối chiếu T12/2026 khớp `dv_bc.json` project 19.
 - **CVDV:** người trong sheet CVDV mở từ 20 lệnh trong tháng (loại tài khoản giám đốc, dùng chung).
