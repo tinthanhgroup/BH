@@ -33,6 +33,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 | Ngày | Sự kiện |
 |---|---|
 | 18/12/2026 | Chuẩn tab dashboard (6 điều, `Kien truc agent/giao-dien-2-dieu-hanh/QUY_CHUAN.md` mục 4). Đợt 1: tab 2 bảng 9–10 hết tràn dưới 1600px; 5.2 thêm ô "Tuần đạt quy định"; 5.1 tiền làm tròn triệu/nghìn đ |
+| 19/12/2026 | Tab 3.2 đặt radar xưởng (KQKD, khóa mật khẩu KQKD) cạnh radar vận hành (`docs/module-chisodv.md` mục Nội dung) |
 | 19/12/2026 | Radar 3.2: xóa hẳn tăng trưởng doanh thu, tỷ trọng bảo dưỡng khỏi bảng Tham khảo (`docs/module-chisodv.md` mục Nội dung) |
 | 18/12/2026 | Radar 3.2 còn 5 trục: tăng trưởng DT, tỷ trọng bảo dưỡng chuyển xuống bảng Tham khảo (`docs/module-chisodv.md` mục Nội dung) |
 | 18/12/2026 | Radar 3.2 và radar xưởng KQKD bỏ trục tỷ lệ xe quay lại (phản biện lần 2; `docs/module-chisodv.md` mục Nội dung) |
