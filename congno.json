@@ -896,12 +896,110 @@
      "gtTuan": 98251815,
      "gtThang": 118240095
     }
+   },
+   "2026-12-19": {
+    "trongHan": 286779351,
+    "qh30": 16056940,
+    "qhTren30": 108328015,
+    "qhTren3t": 8479876,
+    "donVi": [
+     {
+      "ten": "BẢO HIỂM PJICO PHÚ YÊN",
+      "trongHan": 40047480,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO MINH PHÚ YÊN",
+      "trongHan": 59548813,
+      "qh30": 2089260,
+      "qhTren30": 3618648,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO VIỆT PHÚ YÊN",
+      "trongHan": 52478452,
+      "qh30": 5093860,
+      "qhTren30": 41391548,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM VIETINBANK KHÁNH HÒA",
+      "trongHan": 13064490,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM BẢO LONG- CÔNG TY BẢO HIỂM BẢO LONG PHÚ YÊN",
+      "trongHan": 6985372,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM NGÂN HÀNG NÔNG NGHIỆP - CHI NHÁNH BÌNH ĐỊNH",
+      "trongHan": 18198000,
+      "qh30": 0,
+      "qhTren30": 13042080,
+      "qhTren3t": 4756536
+     },
+     {
+      "ten": "BẢO HIỂM DBV - CHI NHÁNH TRUNG TRUNG BỘ",
+      "trongHan": 33319404,
+      "qh30": 8873820,
+      "qhTren30": 50275739,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM DBV-CHI NHÁNH BÌNH ĐỊNH",
+      "trongHan": 9368460,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM TASCO",
+      "trongHan": 13979520,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM PVI - CHI NHÁNH BẢO HIỂM PVI GIA LAI",
+      "trongHan": 0,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 3723340
+     },
+     {
+      "ten": "BẢO HIỂM HÙNG VƯƠNG - CHI NHÁNH BÌNH ĐỊNH",
+      "trongHan": 1559520,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     },
+     {
+      "ten": "BẢO HIỂM LPBANK - CHI NHÁNH NAM TRUNG BỘ",
+      "trongHan": 38229840,
+      "qh30": 0,
+      "qhTren30": 0,
+      "qhTren3t": 0
+     }
+    ],
+    "xuatHS": {
+     "slTuan": 8,
+     "slThang": 20,
+     "gtTuan": 84935250,
+     "gtThang": 132864831
+    }
    }
   },
   "nguongMienPhi": 90000000
  },
- "updated_at": "2026-12-12T07:49:26.962Z",
- "updated_vn": "12/12/2026 14:49",
+ "updated_at": "2026-12-19T04:49:28.969Z",
+ "updated_vn": "19/12/2026 11:49",
  "nguon_file": "Cong no bao hiem  .xlsx",
- "nguon_cap_nhat": "12/12/2026 14:21"
+ "nguon_cap_nhat": "19/12/2026 11:44"
 }
