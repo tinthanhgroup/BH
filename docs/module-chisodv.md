@@ -5,7 +5,7 @@ Thêm 18/12/2026 theo yêu cầu anh Khanh. Trang `chiso_dv.html`, nhúng iframe
 ## Nội dung
 
 - Biểu đồ radar 5 chỉ số hiệu quả, 4 chi nhánh NT, PY, ĐL, BL (nút bật/tắt, chọn tháng; mặc định tháng gần nhất đã đủ ngày) + bảng số liệu gốc (có STT, cách tính từng chỉ số) + bảng Tham khảo.
-- 5 trục: % đạt chỉ tiêu DT, DT bình quân/lượt, tỷ lệ doanh thu GTGT, DT bình quân/CVDV, lượt xe/CVDV/ngày. Tăng trưởng doanh thu và tỷ trọng bảo dưỡng chuyển xuống bảng Tham khảo (anh Khanh chốt 18/12/2026 sau phản biện lần 2: tăng trưởng trùng mức doanh thu với % đạt, kỳ gốc 11–12/2025 bất thường làm trục trống; bảo dưỡng là cơ cấu, ngược chiều DT/lượt); bỏ tỷ lệ xe quay lại (anh Khanh chốt 18/12/2026 sau phản biện lần 2: đo tỷ trọng khách cũ chứ không đo giữ khách, 4 chi nhánh luôn 72–86% nên gần như không phân biệt; thay bằng khách loại A của Nhắc bảo dưỡng thì khó cập nhật hằng tháng). Tham khảo (không vẽ): lượt xe/ngày, doanh thu (quy mô), doanh thu xe ngập, tỷ trọng SCC, đồng sơn (cơ cấu, không phải tốt/xấu), tăng trưởng lượt xe, số lệnh, số CVDV.
+- 5 trục: % đạt chỉ tiêu DT, DT bình quân/lượt, tỷ lệ doanh thu GTGT, DT bình quân/CVDV, lượt xe/CVDV/ngày. Bỏ hẳn tăng trưởng doanh thu và tỷ trọng bảo dưỡng (khỏi radar 18/12, khỏi bảng Tham khảo 19/12/2026, anh Khanh chốt sau phản biện lần 2: tăng trưởng trùng mức doanh thu với % đạt, kỳ gốc 11–12/2025 bất thường làm trục trống; bảo dưỡng là cơ cấu, ngược chiều DT/lượt); bỏ tỷ lệ xe quay lại (anh Khanh chốt 18/12/2026 sau phản biện lần 2: đo tỷ trọng khách cũ chứ không đo giữ khách, 4 chi nhánh luôn 72–86% nên gần như không phân biệt; thay bằng khách loại A của Nhắc bảo dưỡng thì khó cập nhật hằng tháng). Tham khảo (không vẽ): lượt xe/ngày, doanh thu (quy mô), doanh thu xe ngập, tỷ trọng SCC, đồng sơn (cơ cấu, không phải tốt/xấu), tăng trưởng lượt xe, số lệnh, số CVDV.
 - Định nghĩa từng chỉ số: mảng `CHI_SO`, `THAM_KHAO` đầu `Chi so DV/chiso_dv.py` (cũng in trên trang).
 
 ## Quy tắc đã chốt (anh Khanh, 18/12/2026; sau phản biện)
@@ -16,7 +16,7 @@ Thêm 18/12/2026 theo yêu cầu anh Khanh. Trang `chiso_dv.html`, nhúng iframe
 - **Chỉ tiêu ĐL, BL:** chỉ tiêu chỉ giao chung Lâm Đồng → chia theo tỷ trọng doanh thu thường xuyên 12 tháng trước (ước tính, dấu * trên bảng).
 - **Doanh thu GTGT:** chuẩn trang Tra cứu GTGT (project 19): tiền công các mã GTGT trong `Quy uoc DV GTGT v3.xlsx`, chưa VAT, bỏ nội bộ (LOCAL), bảo hành; chưa gồm phụ gia (vật tư). Đối chiếu T12/2026 khớp `dv_bc.json` project 19.
 - **CVDV:** người trong sheet CVDV mở từ 20 lệnh trong tháng (loại tài khoản giám đốc, dùng chung).
-- **Tăng trưởng:** không tính khi kỳ gốc bất thường: 11–12/2025 (lũ, thiếu dữ liệu DMS) hoặc thấp hơn 70% trung vị tháng năm trước.
+- **Tăng trưởng lượt xe** (Tham khảo): không tính khi kỳ gốc bất thường: 11–12/2025 (lũ, thiếu dữ liệu DMS) hoặc thấp hơn 70% trung vị tháng năm trước.
 - **Cảnh báo tháng:** tháng có lệnh chương trình HCD ≥ 5% số lệnh (vd. 12/2026: 370 lệnh) thì hiện cảnh báo.
 
 ## Dữ liệu và cập nhật

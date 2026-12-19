@@ -84,7 +84,7 @@
           v.toLocaleString('vi-VN',{maximumFractionDigits:1});
     return s;
   }
-  function laTangTruong(id){ return id==='tt_luot'||id==='tt_dt'; }
+  function laTangTruong(id){ return id==='tt_luot'; }
   // Điểm 0–100: chi nhánh cao nhất trong các chi nhánh đang chọn = 100.
   // Tăng trưởng (có thể âm): so theo hệ số (1 + g).
   // Chỉ số có trần (vd. % đạt chỉ tiêu: 100) thì chặn ở trần trước khi quy điểm.
@@ -175,14 +175,14 @@
     var g=[];
     (T.canh_bao||[]).forEach(function(x){ g.push('<span class="canh-bao">'+x+'</span>'); });
     g.push('Mỗi chỉ số: chi nhánh cao nhất trong các chi nhánh đang chọn được 100 điểm, các chi nhánh khác tính theo tỷ lệ; % đạt chỉ tiêu chặn ở 100% trước khi quy điểm. Chênh dưới khoảng 5 điểm coi như tương đương.');
-    g.push('Mọi chỉ số đã bỏ lệnh xe ngập (danh sách lệnh xe ngập, như báo cáo KQKD); doanh thu xe ngập xem ở bảng Tham khảo. Lượt xe, doanh thu (quy mô), tỷ trọng SCC, đồng sơn, bảo dưỡng (cơ cấu) và tăng trưởng chỉ để tham khảo, không vẽ.');
+    g.push('Mọi chỉ số đã bỏ lệnh xe ngập (danh sách lệnh xe ngập, như báo cáo KQKD); doanh thu xe ngập xem ở bảng Tham khảo. Lượt xe, doanh thu (quy mô), tỷ trọng SCC, đồng sơn (cơ cấu) và tăng trưởng lượt xe chỉ để tham khảo, không vẽ.');
     g.push('* Chỉ tiêu chỉ giao chung Lâm Đồng: chia cho ĐL, BL theo tỷ trọng doanh thu thường xuyên 12 tháng trước (ước tính).');
     g.push('Doanh thu GTGT (3) tính như trang Tra cứu GTGT: tiền công các mã GTGT, chưa gồm phụ gia (vật tư), nên thấp hơn tỷ lệ thực tế.');
-    if(T.den_ngay){ var p=T.den_ngay.split('-'); g.push('Tháng '+th.slice(5)+'/'+th.slice(0,4)+' đang chạy, số liệu đến '+p[2]+'/'+p[1]+' ('+T.ngay_lam_viec+' ngày làm việc): % đạt chỉ tiêu so với chỉ tiêu chia theo ngày làm việc đã qua; tăng trưởng so cùng số ngày năm trước.'); }
+    if(T.den_ngay){ var p=T.den_ngay.split('-'); g.push('Tháng '+th.slice(5)+'/'+th.slice(0,4)+' đang chạy, số liệu đến '+p[2]+'/'+p[1]+' ('+T.ngay_lam_viec+' ngày làm việc): % đạt chỉ tiêu so với chỉ tiêu chia theo ngày làm việc đã qua; tăng trưởng lượt xe so cùng số ngày năm trước.'); }
     var thieu=[];
     D.chi_nhanh.forEach(function(c){ var t=T.chi_nhanh[c]._thieu_cung_ky||[]; if(t.length) thieu.push(c+' ('+t.map(function(x){return x==='tt_luot'?'lượt xe':'doanh thu';}).join(', ')+')'); });
-    if(T.goc_bat_thuong) g.push('Không tính tăng trưởng: cùng kỳ năm trước (tháng '+th.slice(5)+'/'+(+th.slice(0,4)-1)+') bất thường do lũ và thiếu dữ liệu DMS.');
-    else if(thieu.length) g.push('Không tính tăng trưởng vì dữ liệu cùng kỳ năm trước thiếu (thấp hơn 70% mức thường): '+thieu.join('; ')+'. Ô đó bỏ trống.');
+    if(T.goc_bat_thuong) g.push('Không tính tăng trưởng lượt xe: cùng kỳ năm trước (tháng '+th.slice(5)+'/'+(+th.slice(0,4)-1)+') bất thường do lũ và thiếu dữ liệu DMS.');
+    else if(thieu.length) g.push('Không tính tăng trưởng lượt xe vì dữ liệu cùng kỳ năm trước thiếu (thấp hơn 70% mức thường): '+thieu.join('; ')+'. Ô đó bỏ trống.');
     document.getElementById('ghi-chu').innerHTML=g.map(function(x){return '<li>'+x+'</li>';}).join('');
   }
 

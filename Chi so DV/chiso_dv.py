@@ -21,7 +21,7 @@ BH = Path(r"C:\Data\BH")
 CN = ["NT", "PY", "ĐL", "BL"]
 CN_CT = {"NT": "NT", "PY": "PY", "ĐL": "LD", "BL": "LD"}  # chi nhánh → mã chỉ tiêu
 
-CHI_SO = [  # 5 trục radar (18/12/2026 bỏ xe quay lại; tăng trưởng DT, tỷ trọng bảo dưỡng chuyển xuống Tham khảo): id, tên, đơn vị, nhóm, cách tính, trần quy điểm (None = không chặn)
+CHI_SO = [  # 5 trục radar (18/12/2026 bỏ xe quay lại; tăng trưởng DT, tỷ trọng bảo dưỡng bỏ hẳn 19/12): id, tên, đơn vị, nhóm, cách tính, trần quy điểm (None = không chặn)
     ("dat_ct", "% đạt chỉ tiêu DT", "%", "Hiệu quả", "Doanh thu thường xuyên ÷ chỉ tiêu nội bộ tháng. Chỉ tiêu Lâm Đồng chia cho ĐL, BL theo tỷ trọng doanh thu thường xuyên 12 tháng trước (ước tính). Quy điểm chặn ở 100%.", 100),
     ("dt_luot", "DT bình quân/lượt", "triệu đồng", "Hiệu quả", "Doanh thu thường xuyên ÷ số lệnh có doanh thu trong tháng.", None),
     ("ty_gtgt", "Tỷ lệ doanh thu GTGT", "%", "Hiệu quả", "Tiền công các mã GTGT (Quy uoc DV GTGT v3.xlsx, chuẩn trang Tra cứu GTGT) ÷ doanh thu thường xuyên, chưa VAT; chưa gồm phụ gia (vật tư).", None),
@@ -34,8 +34,6 @@ THAM_KHAO = [  # chỉ hiện trong bảng, không vẽ radar (quy mô, cơ cấ
     ("dt_ngap", "Doanh thu xe ngập", "triệu đồng", "Lệnh trong danh sách xe ngập (Dropbox 2. DV/Data/12. Xe ngap nuoc), đã bỏ khỏi mọi chỉ số."),
     ("ty_scc", "Tỷ trọng SCC", "%", "Lệnh sửa chữa chung ÷ tổng lệnh. Cơ cấu, không phải tốt/xấu."),
     ("ty_ds", "Tỷ trọng đồng sơn", "%", "Lệnh Bảo hiểm + Đồng sơn tiền mặt ÷ tổng lệnh. Cơ cấu, không phải tốt/xấu."),
-    ("ty_bd", "Tỷ trọng bảo dưỡng", "%", "Lệnh bảo dưỡng định kỳ ÷ tổng lệnh. Cơ cấu, không phải tốt/xấu."),
-    ("tt_dt", "Tăng trưởng doanh thu", "%", "Doanh thu thường xuyên so cùng kỳ năm trước (tháng đang chạy: so cùng số ngày)."),
     ("tt_luot", "Tăng trưởng lượt xe", "%", "Số lệnh so cùng kỳ năm trước."),
     ("_so_lenh", "Số lệnh trong tháng", "lệnh", ""),
     ("_so_cvdv", "Số CVDV (từ 20 lệnh)", "người", ""),
@@ -166,7 +164,7 @@ def main():
         den = cuoi.day if dang_chay else None
         nlv = ngay_lam_viec(y, m, cuoi if dang_chay else None)
         p, d = loc(pbi, y, m), loc(dt, y, m)
-        p_cu, d_cu = loc(pbi, y - 1, m, den), loc(dt, y - 1, m, den)
+        p_cu = loc(pbi, y - 1, m, den)
         dau = pd.Timestamp(y, m, 1)
         tt_ld = ty_trong_ld(y, m)
         goc_xau = f"{y - 1}-{m:02d}" in GOC_BAT_THUONG
@@ -189,13 +187,10 @@ def main():
             if ct_t and dang_chay:  # tháng đang chạy: so với chỉ tiêu chia theo ngày làm việc đã qua
                 ct_t = ct_t * nlv / ngay_lam_viec(y, m)
             ro_cu = (p_cu["Chi nhánh"] == c).sum()
-            dt_cu = d_cu[d_cu.cn == c]["Giá trị"].sum()
             # Cùng kỳ bất thường: 11–12/2025 (lũ, thiếu dữ liệu) hoặc thấp hơn 70% trung vị tháng năm trước
             he_so = nlv / ngay_lam_viec(y, m)
             tb_ro = pbi[(pbi.ngay.dt.year == y - 1) & (pbi["Chi nhánh"] == c)].groupby(pbi.ngay.dt.month).size().median()
-            tb_dt = dt[(dt.ngay.dt.year == y - 1) & (dt.cn == c)].groupby(dt.ngay.dt.month)["Giá trị"].sum().median()
             thieu_ro = goc_xau or (not (ro_cu >= 0.7 * tb_ro * he_so) if tb_ro == tb_ro else True)
-            thieu_dt = goc_xau or (not (dt_cu >= 0.7 * tb_dt * he_so) if tb_dt == tb_dt else True)
             pl = pc["Phân loại"].value_counts()
             thang[c] = {
                 "dat_ct": round(doanh_thu / 1e6 / ct_t * 100, 1) if ct_t else None,
@@ -203,8 +198,6 @@ def main():
                 "dt_cvdv": round(doanh_thu / 1e6 / so_cv) if so_cv else None,
                 "luot_cvdv": round(so_ro / so_cv / nlv, 1) if so_cv and nlv else None,
                 "ty_gtgt": round(gtgt.get((ym, c), 0) / doanh_thu * 100, 2) if doanh_thu else None,
-                "tt_dt": round((doanh_thu / dt_cu - 1) * 100, 1) if dt_cu and not thieu_dt else None,
-                "ty_bd": round(pl.get("BD", 0) / so_ro * 100, 1) if so_ro else None,
                 "luot": round(so_ro / nlv, 1) if nlv else None,
                 "dt": round(doanh_thu / 1e6),
                 "dt_ngap": round(dt_ngap[(dt_ngap.ym == ym) & (dt_ngap.cn == c)]["Giá trị"].sum() / 1e6),
@@ -212,7 +205,7 @@ def main():
                 "ty_ds": round((pl.get("Bảo hiểm", 0) + pl.get("Đồng sơn tiền mặt", 0)) / so_ro * 100, 1) if so_ro else None,
                 "tt_luot": round((so_ro / ro_cu - 1) * 100, 1) if ro_cu and not thieu_ro else None,
                 "_so_lenh": so_ro, "_so_cvdv": so_cv,
-                "_thieu_cung_ky": [k_ for k_, v in (("tt_luot", thieu_ro), ("tt_dt", thieu_dt)) if v],
+                "_thieu_cung_ky": [k_ for k_, v in (("tt_luot", thieu_ro),) if v],
                 "_ct_uoc_tinh": CN_CT[c] == "LD",
             }
         ket[ym] = {"ngay_lam_viec": nlv, "den_ngay": cuoi.isoformat() if dang_chay else None,
