@@ -1,5 +1,5 @@
 # Status – Hệ thống báo cáo nội bộ Hyundai Tín Thanh (BH)
-Cập nhật: 18/12/2026
+Cập nhật: 20/12/2026
 
 ## Trạng thái: 🟡 Cần chú ý
 
@@ -32,6 +32,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 20/12/2026 | Thêm trang Giải kho (`giaikho.html`, ô "Giải kho" tab Hàng hóa, chỉ Admin và BGĐ; dữ liệu `giaikho.json` máy phụ ghi 7h thứ Hai): docs/module-giaikho.md |
 | 18/12/2026 | Chuẩn tab dashboard (6 điều, `Kien truc agent/giao-dien-2-dieu-hanh/QUY_CHUAN.md` mục 4). Đợt 1: tab 2 bảng 9–10 hết tràn dưới 1600px; 5.2 thêm ô "Tuần đạt quy định"; 5.1 tiền làm tròn triệu/nghìn đ |
 | 19/12/2026 | Tab 3.2 đặt radar xưởng (KQKD, khóa mật khẩu KQKD) cạnh radar vận hành (`docs/module-chisodv.md` mục Nội dung) |
 | 19/12/2026 | Radar 3.2: xóa hẳn tăng trưởng doanh thu, tỷ trọng bảo dưỡng khỏi bảng Tham khảo (`docs/module-chisodv.md` mục Nội dung) |
