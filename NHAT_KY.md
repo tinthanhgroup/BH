@@ -6,6 +6,7 @@ Chuyển từ `STATUS.md` bằng `dashboard/luu_tru.py`. Chỉ thêm, không s�
 
 | Ngày | Sự kiện |
 |---|---|
+| 07/12/2026 | Bỏ việc "Đặt bổ sung T10 (23 xe)": T10, T11 không đặt bổ sung (anh Khanh xác nhận, rà soát 07/12 #8) |
 | 05/12/2026 | Chính sách HTV: thêm CV 165/2026 (thúc đẩy bán hàng T12, 01–31/12), đánh dấu quan trọng; `POLICY_LATEST_UPDATE` = 04/12 |
 | 05/12/2026 | Lợi nhuận xe: khách chưa có xe lấy giá bán thực tế từ DS NỢ XE (chờ dán script); thêm chương trình T12 (CV 165, Tucson Hybrid 52,954tr) vào bảng mức hỗ trợ; xe Tucson Hybrid BL trước hiện 1,6% do ước theo xe NT T11 |
 | 04/12/2026 | Giả định đặt hàng: thay đợt bổ sung T11 bằng kế hoạch T12 – NT không đặt, ĐL 5, PY 7 (12 xe; `DAT_HANG_ORDERS[]`, `docs/module-hanghoa.md`) |
