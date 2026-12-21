@@ -7,49 +7,84 @@
 <link rel="stylesheet" href="chung.css">
 <style>
   /* Trang module "Giải kho" (tab 2 › 2.3 Giải kho từ 21/12/2026; chỉ Admin và BGĐ — khoá client-side ở index.html).
-     Dữ liệu: giaikho.json, máy phụ Project A ghi 7h thứ Hai (25. Giai kho/scripts/giai_kho_tuan.py). Xem docs/module-giaikho.md */
+     Dữ liệu: giaikho.json, máy phụ Project A ghi 7h thứ Hai (25. Giai kho/scripts/giai_kho_tuan.py). Xem docs/module-giaikho.md
+     Bố cục một màn hình (21/12/2026): tổng quan → 1 phân nhóm → 2 danh sách xe (cuộn trong khung) | 3 việc tuần này (cột phải). */
   .muted{color:var(--muted);}
   .small{font-size:11.5px;}
-  .nhap{white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.6;max-width:120ch;background:var(--card2);border-radius:8px;padding:12px 14px;margin:8px 0 0;}
-  details.gk-nhap>summary{cursor:pointer;font-size:13px;color:var(--blue);font-weight:600;}
-  details.gk-nhap[open]>summary{margin-bottom:2px;}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
-  .chip{border:1px solid var(--border);background:#fff;border-radius:16px;padding:4px 12px;font-size:12px;cursor:pointer;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .chip{border:1px solid var(--border);background:#fff;border-radius:16px;padding:3px 11px;font-size:12px;cursor:pointer;}
   .chip.on{background:var(--blue);color:#fff;border-color:var(--blue);}
-  td.stt,th.stt{width:44px;text-align:center;} td.stt{color:var(--muted);}
+  td.stt,th.stt{width:40px;text-align:center;} td.stt{color:var(--muted);}
   td.nw{white-space:nowrap;}
-  ul.ds{margin:0;padding-left:18px;font-size:13px;line-height:1.7;}
+  ul.ds{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.6;}
   .moi{font-size:10px;font-weight:700;color:var(--red);margin-left:4px;}
-  .scroll{overflow-x:auto;}
-  @media (max-width:900px){.kpi-row{grid-template-columns:repeat(2,1fr);}.grid2{grid-template-columns:1fr;}}
+  .scroll{overflow:auto;}
+  .wrap{padding:12px 18px 16px;}
+  .hdr{margin-bottom:10px;align-items:baseline;}
+  .kpi-row{gap:10px;margin-bottom:10px;}
+  .kpi{padding:10px 14px;} .kpi-num{font-size:22px;margin-bottom:3px;}
+  .panel{padding:12px 14px;margin-bottom:10px;}
+  .panel .desc{margin:0 0 8px;}
+  #bang-xe table{font-size:12px;} #bang-xe tbody td{padding:5px 7px;} #bang-xe thead th{padding:7px 7px;}
+  #bang-xe thead th{position:sticky;top:0;z-index:1;}
+  #bang-nhom table{font-size:12.5px;} #bang-nhom tbody td{padding:5px 10px;} #bang-nhom thead th{padding:6px 10px;}
+  #bang-nhom tbody tr{cursor:pointer;} #bang-nhom tbody tr.on{background:#eef2ff;font-weight:600;}
+  .dong-h3{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;} .dong-h3 h3{margin:0;}
+  .dong-h3 .chips{margin:0;}
+  #bang-xe.loc .c-nhom{display:none;}
+  .ghi-i{color:var(--amber);cursor:help;font-size:12px;}
+  .viec .sub-title{margin:0 0 4px;}
+  .nut{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .nut:disabled{border-color:var(--border);color:var(--muted);cursor:default;}
+  details.gc>summary{font-size:12px;color:var(--muted);cursor:pointer;}
+  #hop{position:fixed;inset:0;background:rgba(20,24,40,.35);display:none;align-items:center;justify-content:center;z-index:9;}
+  #hop.mo{display:flex;}
+  #hop .khung{background:var(--card);border-radius:12px;box-shadow:var(--shadow);width:min(900px,94vw);max-height:90vh;display:flex;flex-direction:column;}
+  #hop .dau{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px;}
+  #hop .nhap{white-space:pre-wrap;font-size:13px;line-height:1.6;padding:14px 18px;overflow:auto;}
+  /* Một màn hình: chỉ khi màn đủ rộng và cao; hẹp thì trở về cuộn trang bình thường */
+  @media (min-width:1000px) and (min-height:560px){
+    html,body{height:100%;overflow:hidden;}
+    .wrap{height:100%;box-sizing:border-box;display:flex;flex-direction:column;}
+    .than{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;}
+    .trai{display:flex;flex-direction:column;min-height:0;}
+    .trai .panel.xe{flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:0;}
+    #bang-xe{flex:1;min-height:0;}
+    .viec{overflow:auto;margin-bottom:0;}
+  }
+  @media (max-width:999px){.kpi-row{grid-template-columns:repeat(2,1fr)!important;}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
-    <div><h2 style="margin:0;font-size:18px;">Giải kho xe tồn chưa có khách</h2>
-      <div class="sub" id="sub">Đang tải…</div></div>
+    <div><h2 style="margin:0;font-size:18px;display:inline">Giải kho xe tồn chưa có khách</h2>
+      <span class="sub" id="sub" style="margin-left:10px">Đang tải…</span></div>
     <div class="sub">Quét tự động 7h thứ Hai · số tạm tính · mức nhóm là đề xuất</div>
   </div>
   <div class="kpi-row" id="kpi"></div>
-  <div class="grid2">
-    <div class="panel"><h3><span class="chart-num">1</span> Theo nhóm</h3>
-      <p class="desc">Nhóm xét theo thứ tự: tồn trên 180 ngày hoặc năm SX cũ → Xả kho; tồn trên 90 ngày hoặc phiên bản cần trên 3 tháng để bán hết → Giải kho; dự kiến bán sau 31/12 → Đẩy bán trước năm mới.</p>
-      <div class="table-wrap scroll"><table><thead><tr><th class="stt">STT</th><th>Nhóm</th><th class="num">Số xe</th><th class="num">Vốn (tr)</th><th class="num">LN mục tiêu</th><th class="num">Thưởng TVBH</th><th class="num">MKT/xe</th><th class="num">Chi phí CT (tr)</th><th class="num">Lợi ích (tr)</th></tr></thead><tbody id="nhom"></tbody></table></div>
+  <div class="than">
+    <div class="trai">
+      <div class="panel"><h3><span class="chart-num">1</span> Phân nhóm</h3>
+        <p class="desc">Xét lần lượt: tồn &gt;180 ngày hoặc năm SX cũ → Xả kho; tồn &gt;90 ngày hoặc cần &gt;3 tháng để bán hết → Giải kho; bán sau 31/12 → Đẩy bán trước năm mới. Bấm một nhóm để lọc danh sách xe.</p>
+        <div class="table-wrap scroll" id="bang-nhom"><table><thead><tr><th class="stt">STT</th><th>Nhóm</th><th class="num">Số xe</th><th class="num">Vốn (tr)</th><th class="num">LN mục tiêu</th><th class="num">Thưởng TVBH</th><th class="num">MKT/xe</th><th class="num">Chi phí CT (tr)</th><th class="num">Lợi ích (tr)</th></tr></thead><tbody id="nhom"></tbody></table></div>
+      </div>
+      <div class="panel xe"><div class="dong-h3"><h3><span class="chart-num">2</span> Danh sách xe <span class="muted" id="dem" style="font-weight:400"></span></h3><div class="chips" id="loc-kho"></div></div>
+        <p class="desc">Tiền: triệu đồng. Giá tham chiếu (TC) = trung vị xe cùng phiên bản ký 120 ngày; hỗ trợ HTV tạm tính. Chương trình: mức đã duyệt (ưu đãi từ giá niêm yết) hoặc đề xuất theo nhóm (giảm thêm so giá TC · thưởng TVBH). ⓘ = có ghi chú, rê chuột để xem. <span class="moi">MỚI</span> = mới vào Xả kho/Giải kho tuần này.</p>
+        <div class="table-wrap scroll" id="bang-xe"><table><thead><tr><th class="stt">STT</th><th>Kho</th><th>Xe (model, phiên bản)</th><th>Màu</th><th class="num">Năm</th><th class="num" title="Số ngày tồn">Tuổi</th><th class="num">Giá vốn</th><th class="num" title="Lợi nhuận nếu bán giá tham chiếu">LN giá TC</th><th class="num" title="Tốc độ ký hợp đồng của phiên bản, HĐ/tháng">HĐ/th</th><th class="c-nhom">Nhóm</th><th>Chương trình</th><th class="num">LN dự kiến</th><th class="num" title="Lợi ích giải kho">Lợi ích</th></tr></thead><tbody id="xe"></tbody></table></div>
+      </div>
     </div>
-    <div class="panel"><h3><span class="chart-num">2</span> Cảnh báo</h3><div id="canh"></div></div>
+    <div class="panel viec"><h3><span class="chart-num">3</span> Việc tuần này</h3>
+      <div class="sub-title">Bản nháp chương trình</div>
+      <p class="desc">Claude soạn cho phiên bản mới vào Xả kho/Giải kho chưa có chương trình duyệt. Trợ lý TGĐ xem lại rồi mới trình.</p>
+      <p style="margin:0 0 12px"><button class="nut" id="nut-nhap" disabled>Xem bản nháp</button></p>
+      <div id="canh"></div>
+      <div class="sub-title">Xe đã bán so với tuần trước</div><div id="ban"></div>
+      <details class="gc"><summary>Ghi chú dữ liệu</summary><ul class="ds" id="ghi" style="margin-top:6px"></ul></details>
+    </div>
   </div>
-  <div class="panel"><h3><span class="chart-num">3</span> Bản nháp chương trình tuần này</h3>
-    <p class="desc">Claude soạn cho phiên bản có xe mới vào nhóm Xả kho/Giải kho mà chưa có chương trình đã duyệt. Chưa duyệt: Trợ lý TGĐ xem lại rồi mới trình.</p>
-    <details class="gk-nhap"><summary id="nhap-tom">Xem bản nháp</summary><div class="nhap" id="nhap"></div></details></div>
-  <div class="panel"><h3><span class="chart-num">4</span> Danh sách xe</h3>
-    <p class="desc">Giá vốn, giá bán tham chiếu (trung vị xe cùng phiên bản ký 120 ngày), hỗ trợ HTV tạm tính. Cột "Chương trình": mức đã duyệt (ưu đãi từ giá niêm yết) hoặc đề xuất theo nhóm (giảm thêm so giá tham chiếu + thưởng TVBH). <span class="moi">MỚI</span> = mới vào nhóm Xả kho/Giải kho tuần này.</p>
-    <div class="chips" id="loc-nhom"></div><div class="chips" id="loc-kho"></div>
-    <div class="table-wrap scroll"><table><thead><tr><th class="stt">STT</th><th>Kho</th><th>Model</th><th>Phiên bản</th><th>Màu</th><th class="num">Năm SX</th><th class="num">Tuổi tồn</th><th class="num">Giá vốn (tr)</th><th class="num">LN giá TC</th><th class="num">Tốc độ (HĐ/th)</th><th>Nhóm</th><th>Chương trình</th><th class="num">LN dự kiến (tr)</th><th class="num">Lợi ích GK (tr)</th><th>Ghi chú</th></tr></thead><tbody id="xe"></tbody></table></div>
-  </div>
-  <div class="panel"><h3><span class="chart-num">5</span> Xe đã bán so với tuần trước</h3><div id="ban"></div></div>
-  <div class="panel"><h3>Ghi chú dữ liệu</h3><ul class="ds" id="ghi"></ul></div>
 </div>
+<div id="hop"><div class="khung"><div class="dau">Bản nháp chương trình tuần này<button class="nut" id="dong">Đóng</button></div><div class="nhap" id="nhap"></div></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -59,6 +94,7 @@ const pc=v=>v==null?'–':(v*100).toLocaleString('vi-VN',{maximumFractionDigits:
 const ng=s=>s?s.split('-').reverse().join('/'):'–';
 const tg=s=>{if(!s)return '–';const[d,t]=s.split('T');return ng(d)+(t?' '+t.slice(0,5):'');};   // ISO → dd/mm/yyyy hh:mm
 const tn=s=>String(s??'').replace(/^\d+\.\s*/,'');   // "1. Xả kho" → "Xả kho" (cạnh cột STT không đánh số kép)
+const ngan=s=>tn(s).replace(/^Đẩy bán trước \d+$/,'Đẩy bán').replace(/^Bán bình thường$/,'Bình thường');   // tên nhóm gọn trong bảng xe
 let D=null, fN='all', fK='all';
 function kpi(l,n,s,c){return `<div class="kpi ${c||''}"><div class="kpi-label">${l}</div><div class="kpi-num">${n}</div><div class="kpi-sub">${s||''}</div></div>`;}
 function render(){
@@ -68,30 +104,37 @@ function render(){
     +kpi('Vốn nằm kho (tỷ)',(T.von/1e9).toLocaleString('vi-VN',{maximumFractionDigits:1}),'theo giá vốn')
     +kpi('Lãi vay ước/tháng (tr)',tr(T.lai_thang),'8%/năm trên giá vốn')
     +kpi('Xả kho + Giải kho',n12,S.co_tuan_truoc?`${S.vao_nhom_1_2.length} xe mới vào nhóm`:'',n12?'canh':'')
-    +kpi('Đã bán so tuần trước',S.co_tuan_truoc?S.da_ban.length:'–',S.co_tuan_truoc?'xe rời danh sách tồn':'chưa có tuần trước');
-  $('nhom').innerHTML=T.theo_nhom.map((g,i)=>{const p=D.nhom[i];return `<tr><td class="stt">${i+1}</td><td class="nw">${esc(tn(g.ten))}</td><td class="num">${g.so_xe}</td><td class="num">${tr(g.von)}</td><td class="num">${p.ln_muc_tieu==null?'giá hiện hành':pc(p.ln_muc_tieu)}</td><td class="num">${tr(p.thuong_tvbh)}</td><td class="num">${tr(p.mkt)}</td><td class="num">${tr(g.cp_chuong_trinh)}</td><td class="num">${tr(g.loi_ich)}</td></tr>`;}).join('');
+    +(S.co_tuan_truoc?kpi('Đã bán so tuần trước',S.da_ban.length,'xe rời danh sách tồn'):'');
+  $('kpi').className='kpi-row'+(S.co_tuan_truoc?'':' c4');
+  $('nhom').innerHTML=T.theo_nhom.map((g,i)=>{const p=D.nhom[i];return `<tr data-n="${esc(g.ten)}" class="${fN===g.ten?'on':''}" title="Bấm để lọc danh sách xe theo nhóm này (bấm lại để bỏ lọc)"><td class="stt">${i+1}</td><td class="nw">${esc(tn(g.ten))}</td><td class="num">${g.so_xe}</td><td class="num">${tr(g.von)}</td><td class="num">${p.ln_muc_tieu==null?'giá hiện hành':pc(p.ln_muc_tieu)}</td><td class="num">${tr(p.thuong_tvbh)}</td><td class="num">${tr(p.mkt)}</td><td class="num">${tr(g.cp_chuong_trinh)}</td><td class="num">${tr(g.loi_ich)}</td></tr>`;}).join('');
   const C=D.canh_bao; let h='';
-  h+=`<div class="sub-title">Sắp chạm mốc 90/180 ngày trong 2 tuần (${C.sap_moc.length})</div>`+(C.sap_moc.length?'<ul class="ds">'+C.sap_moc.map(x=>`<li>${esc(x.kho)} · ${esc(x.model)} ${esc(x.pb)} ${esc(x.mau)}: ${x.tuoi} ngày → mốc ${x.moc}</li>`).join('')+'</ul>':'<p class="muted small">Không có.</p>');
-  h+=`<div class="sub-title" style="margin-top:10px">Kho có từ 2 xe cùng phiên bản bán chậm, xem điều chuyển (${C.dieu_chuyen.length})</div>`+(C.dieu_chuyen.length?'<ul class="ds">'+C.dieu_chuyen.map(x=>`<li>${esc(x.kho)}: ${esc(x.model)} ${esc(x.pb)} – ${x.so_xe} xe</li>`).join('')+'</ul>':'<p class="muted small">Không có.</p>');
-  h+=`<div class="sub-title" style="margin-top:10px">Thiếu dữ liệu, cần nhập tay (${C.thieu_du_lieu.length})</div>`+(C.thieu_du_lieu.length?'<ul class="ds">'+C.thieu_du_lieu.map(x=>`<li>${esc(x.model)} ${esc(x.pb)} (…${esc(x.id)}): ${esc(x.ly_do)}</li>`).join('')+'</ul>':'<p class="muted small">Không có.</p>');
+  h+=`<div class="sub-title">Sắp chạm mốc 90/180 ngày trong 2 tuần (${C.sap_moc.length})</div>`+(C.sap_moc.length?'<ul class="ds">'+C.sap_moc.map(x=>`<li>${esc(x.kho)} · ${esc(x.model)} ${esc(x.pb)} ${esc(x.mau)}: ${x.tuoi} ngày → mốc ${x.moc}</li>`).join('')+'</ul>':'<p class="muted small" style="margin:0 0 10px">Không có.</p>');
+  h+=`<div class="sub-title">Kho có từ 2 xe cùng phiên bản bán chậm, xem điều chuyển (${C.dieu_chuyen.length})</div>`+(C.dieu_chuyen.length?'<ul class="ds">'+C.dieu_chuyen.map(x=>`<li>${esc(x.kho)}: ${esc(x.model)} ${esc(x.pb)} – ${x.so_xe} xe</li>`).join('')+'</ul>':'<p class="muted small" style="margin:0 0 10px">Không có.</p>');
+  h+=`<div class="sub-title">Thiếu dữ liệu, cần nhập tay (${C.thieu_du_lieu.length})</div>`+(C.thieu_du_lieu.length?'<ul class="ds">'+C.thieu_du_lieu.map(x=>`<li>${esc(x.model)} ${esc(x.pb)} (…${esc(x.id)}): ${esc(x.ly_do)}</li>`).join('')+'</ul>':'<p class="muted small" style="margin:0 0 10px">Không có.</p>');
   $('canh').innerHTML=h;
   $('nhap').textContent=D.ban_nhap.noi_dung||'Chưa có bản nháp.';
-  $('nhap-tom').textContent=D.ban_nhap.noi_dung?'Xem bản nháp (bấm để mở)':'Chưa có bản nháp tuần này';
-  const nh=[...new Set(D.xe.map(x=>x.ten_nhom))].sort(), kh=[...new Set(D.xe.map(x=>x.kho))].sort();
-  $('loc-nhom').innerHTML=['all',...nh].map(v=>`<button class="chip${fN===v?' on':''}" data-n="${esc(v)}">${v==='all'?'Tất cả nhóm':esc(tn(v))}</button>`).join('');
+  const nb=$('nut-nhap'); nb.disabled=!D.ban_nhap.noi_dung; nb.textContent=D.ban_nhap.noi_dung?'Xem bản nháp':'Chưa có bản nháp tuần này';
+  const kh=[...new Set(D.xe.map(x=>x.kho))].sort();
   $('loc-kho').innerHTML=['all',...kh].map(v=>`<button class="chip${fK===v?' on':''}" data-k="${esc(v)}">${v==='all'?'Tất cả kho':esc(v)}</button>`).join('');
   const moi=new Set(S.vao_nhom_1_2||[]);
+  $('bang-xe').classList.toggle('loc',fN!=='all');
   const ds=D.xe.filter(x=>(fN==='all'||x.ten_nhom===fN)&&(fK==='all'||x.kho===fK)).sort((a,b)=>a.nhom-b.nhom||b.tuoi-a.tuoi);
+  $('dem').textContent=`· ${ds.length} xe`+(fN==='all'?'':` · ${tn(fN)}`);
   $('xe').innerHTML=ds.length?ds.map((x,i)=>{
     let ct, ln;
-    if(x.ct_duyet){ct=`Đã duyệt: ưu đãi ${tr(x.ct_duyet.muc)} tr`;ln=x.ct_duyet.ln==null?'–':`${tr(x.ct_duyet.ln)} (${pc(x.ct_duyet.pct)})`;}
-    else if(x.gia_toi_thieu!=null){ct=`Đề xuất: giảm ${tr(Math.max(0,x.giam_them))} tr, TVBH ${tr(x.thuong_tvbh)} tr`;const l=x.gia_toi_thieu*x.ln_muc_tieu;ln=`${tr(l)} (${pc(x.ln_muc_tieu)})`;}
+    if(x.ct_duyet){ct=`Duyệt: ưu đãi ${tr(x.ct_duyet.muc)}`;ln=x.ct_duyet.ln==null?'–':`${tr(x.ct_duyet.ln)} (${pc(x.ct_duyet.pct)})`;}
+    else if(x.gia_toi_thieu!=null){ct=`Đề xuất: −${tr(Math.max(0,x.giam_them))} · TVBH ${tr(x.thuong_tvbh)}`;const l=x.gia_toi_thieu*x.ln_muc_tieu;ln=`${tr(l)} (${pc(x.ln_muc_tieu)})`;}
     else {ct=x.nhom===3?'Giá hiện hành':'–';ln=x.ln_tc==null?'–':tr(x.ln_tc);}
-    return `<tr><td class="stt">${i+1}</td><td>${esc(x.kho)}</td><td>${esc(x.model)}</td><td>${esc(x.pb)}</td><td>${esc(x.mau)}</td><td class="num">${x.nam??'–'}</td><td class="num">${x.tuoi}</td><td class="num">${tr(x.gv)}</td><td class="num">${pc(x.pct_tc)}</td><td class="num">${x.toc==null?'–':x.toc.toLocaleString('vi-VN',{maximumFractionDigits:2})}</td><td>${esc(tn(x.ten_nhom))}${moi.has(x.id)?'<span class="moi">MỚI</span>':''}</td><td class="small">${ct}</td><td class="num">${ln}</td><td class="num">${tr(x.loi_ich)}</td><td class="small muted">${esc(x.ghi)||'–'}</td></tr>`;}).join(''):'<tr><td colspan="15" class="empty">Không có xe.</td></tr>';
-  $('ban').innerHTML=!S.co_tuan_truoc?'<p class="muted small">Chưa có dữ liệu tuần trước (tuần đầu chạy).</p>':(S.da_ban.length?'<ul class="ds">'+S.da_ban.map(x=>`<li>${esc(x.kho)} · ${esc(x.model)} ${esc(x.pb)} (…${esc(x.id)})</li>`).join('')+'</ul>':'<p class="muted small">Không có xe rời danh sách tồn.</p>');
+    return `<tr><td class="stt">${i+1}</td><td>${esc(x.kho)}</td><td class="nw"><b style="font-weight:600">${esc(x.model)}</b> ${esc(x.pb)}${x.ghi?` <span class="ghi-i" title="${esc(x.ghi)}">ⓘ</span>`:''}</td><td>${esc(x.mau)}</td><td class="num">${x.nam??'–'}</td><td class="num">${x.tuoi}</td><td class="num">${tr(x.gv)}</td><td class="num">${pc(x.pct_tc)}</td><td class="num">${x.toc==null?'–':x.toc.toLocaleString('vi-VN',{maximumFractionDigits:2})}</td><td class="nw c-nhom">${esc(ngan(x.ten_nhom))}${moi.has(x.id)?'<span class="moi">MỚI</span>':''}</td><td class="small nw">${ct}</td><td class="num">${ln}</td><td class="num">${tr(x.loi_ich)}</td></tr>`;}).join(''):'<tr><td colspan="13" class="empty">Không có xe.</td></tr>';
+  $('ban').innerHTML=!S.co_tuan_truoc?'<p class="muted small" style="margin:0 0 10px">Chưa có dữ liệu tuần trước (tuần đầu chạy).</p>':(S.da_ban.length?'<ul class="ds">'+S.da_ban.map(x=>`<li>${esc(x.kho)} · ${esc(x.model)} ${esc(x.pb)} (…${esc(x.id)})</li>`).join('')+'</ul>':'<p class="muted small" style="margin:0 0 10px">Không có xe rời danh sách tồn.</p>');
   $('ghi').innerHTML=(D.ghi_chu||[]).map(g=>`<li>${esc(g).replace(/(\d{4})-(\d{2})-(\d{2})/g,'$3/$2/$1')}</li>`).join('')+`<li>Nguồn: số liệu xe tồn và hợp đồng của trang BH, cập nhật hằng ngày.</li><li>Lợi nhuận mỗi xe = giá bán − giá vốn − quà khuyến mãi + hỗ trợ HTV − thưởng tư vấn bán hàng do công ty chi; chưa trừ chi phí MKT.</li>`;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!D)return;if(b.dataset.n)fN=b.dataset.n;if(b.dataset.k)fK=b.dataset.k;render();});
+$('nut-nhap').onclick=()=>$('hop').classList.add('mo');
+const dong=()=>$('hop').classList.remove('mo');
+$('dong').onclick=dong; $('hop').onclick=e=>{if(e.target.id==='hop')dong();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dong();});
+document.addEventListener('click',e=>{if(!D)return;const r=e.target.closest('#nhom tr');if(r){fN=fN===r.dataset.n?'all':r.dataset.n;render();return;}
+  const b=e.target.closest('.chip');if(!b)return;if(b.dataset.k)fK=b.dataset.k;render();});
 fetch('giaikho.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
   .then(d=>{D=d;render();}).catch(e=>{$('sub').textContent='Chưa có dữ liệu giải kho ('+e.message+').';});
 }
