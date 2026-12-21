@@ -6,11 +6,13 @@
 <title>Giải kho xe tồn — Tín Thanh Group</title>
 <link rel="stylesheet" href="chung.css">
 <style>
-  /* Trang module "Giải kho" (tab 1 Hàng hóa, ô Giải kho; chỉ Admin và BGĐ — khoá client-side ở index.html).
+  /* Trang module "Giải kho" (tab 2 › 2.3 Giải kho từ 21/12/2026; chỉ Admin và BGĐ — khoá client-side ở index.html).
      Dữ liệu: giaikho.json, máy phụ Project A ghi 7h thứ Hai (25. Giai kho/scripts/giai_kho_tuan.py). Xem docs/module-giaikho.md */
   .muted{color:var(--muted);}
   .small{font-size:11.5px;}
-  .nhap{white-space:pre-wrap;font-size:13px;line-height:1.6;background:var(--card2);border-radius:8px;padding:12px 14px;margin:0;}
+  .nhap{white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.6;max-width:120ch;background:var(--card2);border-radius:8px;padding:12px 14px;margin:8px 0 0;}
+  details.gk-nhap>summary{cursor:pointer;font-size:13px;color:var(--blue);font-weight:600;}
+  details.gk-nhap[open]>summary{margin-bottom:2px;}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
   .chip{border:1px solid var(--border);background:#fff;border-radius:16px;padding:4px 12px;font-size:12px;cursor:pointer;}
   .chip.on{background:var(--blue);color:#fff;border-color:var(--blue);}
@@ -39,7 +41,7 @@
   </div>
   <div class="panel"><h3><span class="chart-num">3</span> Bản nháp chương trình tuần này</h3>
     <p class="desc">Claude soạn cho phiên bản có xe mới vào nhóm Xả kho/Giải kho mà chưa có chương trình đã duyệt. Chưa duyệt: Trợ lý TGĐ xem lại rồi mới trình.</p>
-    <pre class="nhap" id="nhap"></pre></div>
+    <details class="gk-nhap"><summary id="nhap-tom">Xem bản nháp</summary><div class="nhap" id="nhap"></div></details></div>
   <div class="panel"><h3><span class="chart-num">4</span> Danh sách xe</h3>
     <p class="desc">Giá vốn, giá bán tham chiếu (trung vị xe cùng phiên bản ký 120 ngày), hỗ trợ HTV tạm tính. Cột "Chương trình": mức đã duyệt (ưu đãi từ giá niêm yết) hoặc đề xuất theo nhóm (giảm thêm so giá tham chiếu + thưởng TVBH). <span class="moi">MỚI</span> = mới vào nhóm Xả kho/Giải kho tuần này.</p>
     <div class="chips" id="loc-nhom"></div><div class="chips" id="loc-kho"></div>
@@ -55,25 +57,28 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const tr=v=>v==null?'–':(v/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1});
 const pc=v=>v==null?'–':(v*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
 const ng=s=>s?s.split('-').reverse().join('/'):'–';
+const tg=s=>{if(!s)return '–';const[d,t]=s.split('T');return ng(d)+(t?' '+t.slice(0,5):'');};   // ISO → dd/mm/yyyy hh:mm
+const tn=s=>String(s??'').replace(/^\d+\.\s*/,'');   // "1. Xả kho" → "Xả kho" (cạnh cột STT không đánh số kép)
 let D=null, fN='all', fK='all';
 function kpi(l,n,s,c){return `<div class="kpi ${c||''}"><div class="kpi-label">${l}</div><div class="kpi-num">${n}</div><div class="kpi-sub">${s||''}</div></div>`;}
 function render(){
   const T=D.tong, S=D.so_sanh, n12=T.theo_nhom[0].so_xe+T.theo_nhom[1].so_xe;
-  $('sub').textContent=`Dữ liệu ${D.updated_vn} · quét lúc ${D.chay_luc.replace('T',' ')}`+(S.co_tuan_truoc?` · so với ${ng(S.ngay_truoc)}`:'');
+  $('sub').textContent=`Dữ liệu ${D.updated_vn} · quét lúc ${tg(D.chay_luc)}`+(S.co_tuan_truoc?` · so với ${ng(S.ngay_truoc)}`:'');
   $('kpi').innerHTML=kpi('Xe tồn chưa có khách',T.so_xe,S.co_tuan_truoc?`tuần trước ${S.tong_truoc}`:'')
     +kpi('Vốn nằm kho (tỷ)',(T.von/1e9).toLocaleString('vi-VN',{maximumFractionDigits:1}),'theo giá vốn')
     +kpi('Lãi vay ước/tháng (tr)',tr(T.lai_thang),'8%/năm trên giá vốn')
     +kpi('Xả kho + Giải kho',n12,S.co_tuan_truoc?`${S.vao_nhom_1_2.length} xe mới vào nhóm`:'',n12?'canh':'')
     +kpi('Đã bán so tuần trước',S.co_tuan_truoc?S.da_ban.length:'–',S.co_tuan_truoc?'xe rời danh sách tồn':'chưa có tuần trước');
-  $('nhom').innerHTML=T.theo_nhom.map((g,i)=>{const p=D.nhom[i];return `<tr><td class="stt">${i+1}</td><td class="nw">${esc(g.ten)}</td><td class="num">${g.so_xe}</td><td class="num">${tr(g.von)}</td><td class="num">${p.ln_muc_tieu==null?'giá hiện hành':pc(p.ln_muc_tieu)}</td><td class="num">${tr(p.thuong_tvbh)}</td><td class="num">${tr(p.mkt)}</td><td class="num">${tr(g.cp_chuong_trinh)}</td><td class="num">${tr(g.loi_ich)}</td></tr>`;}).join('');
+  $('nhom').innerHTML=T.theo_nhom.map((g,i)=>{const p=D.nhom[i];return `<tr><td class="stt">${i+1}</td><td class="nw">${esc(tn(g.ten))}</td><td class="num">${g.so_xe}</td><td class="num">${tr(g.von)}</td><td class="num">${p.ln_muc_tieu==null?'giá hiện hành':pc(p.ln_muc_tieu)}</td><td class="num">${tr(p.thuong_tvbh)}</td><td class="num">${tr(p.mkt)}</td><td class="num">${tr(g.cp_chuong_trinh)}</td><td class="num">${tr(g.loi_ich)}</td></tr>`;}).join('');
   const C=D.canh_bao; let h='';
   h+=`<div class="sub-title">Sắp chạm mốc 90/180 ngày trong 2 tuần (${C.sap_moc.length})</div>`+(C.sap_moc.length?'<ul class="ds">'+C.sap_moc.map(x=>`<li>${esc(x.kho)} · ${esc(x.model)} ${esc(x.pb)} ${esc(x.mau)}: ${x.tuoi} ngày → mốc ${x.moc}</li>`).join('')+'</ul>':'<p class="muted small">Không có.</p>');
   h+=`<div class="sub-title" style="margin-top:10px">Kho có từ 2 xe cùng phiên bản bán chậm, xem điều chuyển (${C.dieu_chuyen.length})</div>`+(C.dieu_chuyen.length?'<ul class="ds">'+C.dieu_chuyen.map(x=>`<li>${esc(x.kho)}: ${esc(x.model)} ${esc(x.pb)} – ${x.so_xe} xe</li>`).join('')+'</ul>':'<p class="muted small">Không có.</p>');
   h+=`<div class="sub-title" style="margin-top:10px">Thiếu dữ liệu, cần nhập tay (${C.thieu_du_lieu.length})</div>`+(C.thieu_du_lieu.length?'<ul class="ds">'+C.thieu_du_lieu.map(x=>`<li>${esc(x.model)} ${esc(x.pb)} (…${esc(x.id)}): ${esc(x.ly_do)}</li>`).join('')+'</ul>':'<p class="muted small">Không có.</p>');
   $('canh').innerHTML=h;
   $('nhap').textContent=D.ban_nhap.noi_dung||'Chưa có bản nháp.';
+  $('nhap-tom').textContent=D.ban_nhap.noi_dung?'Xem bản nháp (bấm để mở)':'Chưa có bản nháp tuần này';
   const nh=[...new Set(D.xe.map(x=>x.ten_nhom))].sort(), kh=[...new Set(D.xe.map(x=>x.kho))].sort();
-  $('loc-nhom').innerHTML=['all',...nh].map(v=>`<button class="chip${fN===v?' on':''}" data-n="${esc(v)}">${v==='all'?'Tất cả nhóm':esc(v)}</button>`).join('');
+  $('loc-nhom').innerHTML=['all',...nh].map(v=>`<button class="chip${fN===v?' on':''}" data-n="${esc(v)}">${v==='all'?'Tất cả nhóm':esc(tn(v))}</button>`).join('');
   $('loc-kho').innerHTML=['all',...kh].map(v=>`<button class="chip${fK===v?' on':''}" data-k="${esc(v)}">${v==='all'?'Tất cả kho':esc(v)}</button>`).join('');
   const moi=new Set(S.vao_nhom_1_2||[]);
   const ds=D.xe.filter(x=>(fN==='all'||x.ten_nhom===fN)&&(fK==='all'||x.kho===fK)).sort((a,b)=>a.nhom-b.nhom||b.tuoi-a.tuoi);
@@ -82,9 +87,9 @@ function render(){
     if(x.ct_duyet){ct=`Đã duyệt: ưu đãi ${tr(x.ct_duyet.muc)} tr`;ln=x.ct_duyet.ln==null?'–':`${tr(x.ct_duyet.ln)} (${pc(x.ct_duyet.pct)})`;}
     else if(x.gia_toi_thieu!=null){ct=`Đề xuất: giảm ${tr(Math.max(0,x.giam_them))} tr, TVBH ${tr(x.thuong_tvbh)} tr`;const l=x.gia_toi_thieu*x.ln_muc_tieu;ln=`${tr(l)} (${pc(x.ln_muc_tieu)})`;}
     else {ct=x.nhom===3?'Giá hiện hành':'–';ln=x.ln_tc==null?'–':tr(x.ln_tc);}
-    return `<tr><td class="stt">${i+1}</td><td>${esc(x.kho)}</td><td>${esc(x.model)}</td><td>${esc(x.pb)}</td><td>${esc(x.mau)}</td><td class="num">${x.nam??'–'}</td><td class="num">${x.tuoi}</td><td class="num">${tr(x.gv)}</td><td class="num">${pc(x.pct_tc)}</td><td class="num">${x.toc}</td><td>${esc(x.ten_nhom)}${moi.has(x.id)?'<span class="moi">MỚI</span>':''}</td><td class="small">${ct}</td><td class="num">${ln}</td><td class="num">${tr(x.loi_ich)}</td><td class="small muted">${esc(x.ghi)||'–'}</td></tr>`;}).join(''):'<tr><td colspan="15" class="empty">Không có xe.</td></tr>';
+    return `<tr><td class="stt">${i+1}</td><td>${esc(x.kho)}</td><td>${esc(x.model)}</td><td>${esc(x.pb)}</td><td>${esc(x.mau)}</td><td class="num">${x.nam??'–'}</td><td class="num">${x.tuoi}</td><td class="num">${tr(x.gv)}</td><td class="num">${pc(x.pct_tc)}</td><td class="num">${x.toc==null?'–':x.toc.toLocaleString('vi-VN',{maximumFractionDigits:2})}</td><td>${esc(tn(x.ten_nhom))}${moi.has(x.id)?'<span class="moi">MỚI</span>':''}</td><td class="small">${ct}</td><td class="num">${ln}</td><td class="num">${tr(x.loi_ich)}</td><td class="small muted">${esc(x.ghi)||'–'}</td></tr>`;}).join(''):'<tr><td colspan="15" class="empty">Không có xe.</td></tr>';
   $('ban').innerHTML=!S.co_tuan_truoc?'<p class="muted small">Chưa có dữ liệu tuần trước (tuần đầu chạy).</p>':(S.da_ban.length?'<ul class="ds">'+S.da_ban.map(x=>`<li>${esc(x.kho)} · ${esc(x.model)} ${esc(x.pb)} (…${esc(x.id)})</li>`).join('')+'</ul>':'<p class="muted small">Không có xe rời danh sách tồn.</p>');
-  $('ghi').innerHTML=(D.ghi_chu||[]).map(g=>`<li>${esc(g)}</li>`).join('')+`<li>Nguồn: ${esc(D.nguon)}. Lợi nhuận = giá bán − giá vốn − quà KM + hỗ trợ HTV − thưởng TVBH công ty chi; không trừ MKT.</li>`;
+  $('ghi').innerHTML=(D.ghi_chu||[]).map(g=>`<li>${esc(g).replace(/(\d{4})-(\d{2})-(\d{2})/g,'$3/$2/$1')}</li>`).join('')+`<li>Nguồn: ${esc(D.nguon)}. Lợi nhuận = giá bán − giá vốn − quà KM + hỗ trợ HTV − thưởng TVBH công ty chi; không trừ MKT.</li>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!D)return;if(b.dataset.n)fN=b.dataset.n;if(b.dataset.k)fK=b.dataset.k;render();});
 fetch('giaikho.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
