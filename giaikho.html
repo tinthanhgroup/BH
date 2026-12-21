@@ -32,6 +32,7 @@
   .dong-h3{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;} .dong-h3 h3{margin:0;}
   .dong-h3 .chips{margin:0;}
   #bang-xe.loc .c-nhom{display:none;}
+  td.ln-do{color:var(--red);font-weight:700;} td.ln-vang{color:var(--amber);font-weight:700;}
   .ghi-i{color:var(--amber);cursor:help;font-size:12px;}
   .viec .sub-title{margin:0 0 4px;}
   .nut{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;}
@@ -67,10 +68,10 @@
     <div class="trai">
       <div class="panel"><h3><span class="chart-num">1</span> Phân nhóm</h3>
         <p class="desc">Xét lần lượt: tồn &gt;180 ngày hoặc năm SX cũ → Xả kho; tồn &gt;90 ngày hoặc cần &gt;3 tháng để bán hết → Giải kho; bán sau 31/12 → Đẩy bán trước năm mới. Bấm một nhóm để lọc danh sách xe.</p>
-        <div class="table-wrap scroll" id="bang-nhom"><table><thead><tr><th class="stt">STT</th><th>Nhóm</th><th class="num">Số xe</th><th class="num">Vốn (tr)</th><th class="num">LN mục tiêu</th><th class="num">Thưởng TVBH</th><th class="num">MKT/xe</th><th class="num">Chi phí CT (tr)</th><th class="num">Lợi ích (tr)</th></tr></thead><tbody id="nhom"></tbody></table></div>
+        <div class="table-wrap scroll" id="bang-nhom"><table><thead><tr><th class="stt">STT</th><th>Nhóm</th><th class="num">Số xe</th><th class="num">Vốn (tr)</th><th class="num">LN mục tiêu</th><th class="num" title="Chương trình cho LN cao hơn mức này là ưu đãi còn nông">LN tối đa</th><th class="num">Thưởng TVBH</th><th class="num">MKT/xe</th><th class="num">Chi phí CT (tr)</th><th class="num">Lợi ích (tr)</th></tr></thead><tbody id="nhom"></tbody></table></div>
       </div>
       <div class="panel xe"><div class="dong-h3"><h3><span class="chart-num">2</span> Danh sách xe <span class="muted" id="dem" style="font-weight:400"></span></h3><div class="chips" id="loc-kho"></div></div>
-        <p class="desc">Tiền: triệu đồng. Giá tham chiếu (TC) = trung vị xe cùng phiên bản ký 120 ngày; hỗ trợ HTV tạm tính. Chương trình: mức đã duyệt (ưu đãi từ giá niêm yết) hoặc đề xuất theo nhóm (giảm thêm so giá TC · thưởng TVBH). ⓘ = có ghi chú, rê chuột để xem. <span class="moi">MỚI</span> = mới vào Xả kho/Giải kho tuần này.</p>
+        <p class="desc">Tiền: triệu đồng. Giá tham chiếu (TC) = trung vị xe cùng phiên bản ký 120 ngày ("giá cũ" = không có hợp đồng trong 120 ngày, không so được); hỗ trợ HTV tạm tính. Chương trình: mức đã duyệt (ưu đãi từ giá niêm yết) hoặc đề xuất theo nhóm (giảm thêm so giá TC · thưởng TVBH). ⓘ = có ghi chú, rê chuột để xem. <span class="moi">MỚI</span> = mới vào Xả kho/Giải kho tuần này. LN dự kiến <b style="color:var(--red)">đỏ</b> = vượt mức tối đa của nhóm, <b style="color:var(--amber)">vàng</b> = dưới mục tiêu.</p>
         <div class="table-wrap scroll" id="bang-xe"><table><thead><tr><th class="stt">STT</th><th>Kho</th><th>Xe (model, phiên bản)</th><th>Màu</th><th class="num">Năm</th><th class="num" title="Số ngày tồn">Tuổi</th><th class="num">Giá vốn</th><th class="num" title="Lợi nhuận nếu bán giá tham chiếu">LN giá TC</th><th class="num" title="Tốc độ ký hợp đồng của phiên bản, HĐ/tháng">HĐ/th</th><th class="c-nhom">Nhóm</th><th>Chương trình</th><th class="num">LN dự kiến</th><th class="num" title="Lợi ích giải kho">Lợi ích</th></tr></thead><tbody id="xe"></tbody></table></div>
       </div>
     </div>
@@ -106,7 +107,7 @@ function render(){
     +kpi('Xả kho + Giải kho',n12,S.co_tuan_truoc?`${S.vao_nhom_1_2.length} xe mới vào nhóm`:'',n12?'canh':'')
     +(S.co_tuan_truoc?kpi('Đã bán so tuần trước',S.da_ban.length,'xe rời danh sách tồn'):'');
   $('kpi').className='kpi-row'+(S.co_tuan_truoc?'':' c4');
-  $('nhom').innerHTML=T.theo_nhom.map((g,i)=>{const p=D.nhom[i];return `<tr data-n="${esc(g.ten)}" class="${fN===g.ten?'on':''}" title="Bấm để lọc danh sách xe theo nhóm này (bấm lại để bỏ lọc)"><td class="stt">${i+1}</td><td class="nw">${esc(tn(g.ten))}</td><td class="num">${g.so_xe}</td><td class="num">${tr(g.von)}</td><td class="num">${p.ln_muc_tieu==null?'giá hiện hành':pc(p.ln_muc_tieu)}</td><td class="num">${tr(p.thuong_tvbh)}</td><td class="num">${tr(p.mkt)}</td><td class="num">${tr(g.cp_chuong_trinh)}</td><td class="num">${tr(g.loi_ich)}</td></tr>`;}).join('');
+  $('nhom').innerHTML=T.theo_nhom.map((g,i)=>{const p=D.nhom[i];return `<tr data-n="${esc(g.ten)}" class="${fN===g.ten?'on':''}" title="Bấm để lọc danh sách xe theo nhóm này (bấm lại để bỏ lọc)"><td class="stt">${i+1}</td><td class="nw">${esc(tn(g.ten))}</td><td class="num">${g.so_xe}</td><td class="num">${tr(g.von)}</td><td class="num">${p.ln_muc_tieu==null?'giá hiện hành':pc(p.ln_muc_tieu)}</td><td class="num">${p.ln_tran==null?'–':pc(p.ln_tran)}</td><td class="num">${tr(p.thuong_tvbh)}</td><td class="num">${tr(p.mkt)}</td><td class="num">${tr(g.cp_chuong_trinh)}</td><td class="num">${tr(g.loi_ich)}</td></tr>`;}).join('');
   const C=D.canh_bao; let h='';
   h+=`<div class="sub-title">Sắp chạm mốc 90/180 ngày trong 2 tuần (${C.sap_moc.length})</div>`+(C.sap_moc.length?'<ul class="ds">'+C.sap_moc.map(x=>`<li>${esc(x.kho)} · ${esc(x.model)} ${esc(x.pb)} ${esc(x.mau)}: ${x.tuoi} ngày → mốc ${x.moc}</li>`).join('')+'</ul>':'<p class="muted small" style="margin:0 0 10px">Không có.</p>');
   h+=`<div class="sub-title">Kho có từ 2 xe cùng phiên bản bán chậm, xem điều chuyển (${C.dieu_chuyen.length})</div>`+(C.dieu_chuyen.length?'<ul class="ds">'+C.dieu_chuyen.map(x=>`<li>${esc(x.kho)}: ${esc(x.model)} ${esc(x.pb)} – ${x.so_xe} xe</li>`).join('')+'</ul>':'<p class="muted small" style="margin:0 0 10px">Không có.</p>');
@@ -121,11 +122,13 @@ function render(){
   const ds=D.xe.filter(x=>(fN==='all'||x.ten_nhom===fN)&&(fK==='all'||x.kho===fK)).sort((a,b)=>a.nhom-b.nhom||b.tuoi-a.tuoi);
   $('dem').textContent=`· ${ds.length} xe`+(fN==='all'?'':` · ${tn(fN)}`);
   $('xe').innerHTML=ds.length?ds.map((x,i)=>{
-    let ct, ln;
-    if(x.ct_duyet){ct=`Duyệt: ưu đãi ${tr(x.ct_duyet.muc)}`;ln=x.ct_duyet.ln==null?'–':`${tr(x.ct_duyet.ln)} (${pc(x.ct_duyet.pct)})`;}
+    let ct, ln, lc='', lt='';
+    if(x.ct_duyet){ct=`Duyệt: ưu đãi ${tr(x.ct_duyet.muc)}`;ln=x.ct_duyet.ln==null?'–':`${tr(x.ct_duyet.ln)} (${pc(x.ct_duyet.pct)})`;
+      const q=x.ct_duyet.pct; if(q!=null&&x.ln_tran!=null&&q>x.ln_tran+1e-9){lc='ln-do';lt=`Vượt mức tối đa ${pc(x.ln_tran)} của nhóm: ưu đãi còn nông`;}
+      else if(q!=null&&x.ln_muc_tieu!=null&&q<x.ln_muc_tieu-1e-9){lc='ln-vang';lt=`Thấp hơn mục tiêu ${pc(x.ln_muc_tieu)} của nhóm`;}}
     else if(x.gia_toi_thieu!=null){ct=`Đề xuất: −${tr(Math.max(0,x.giam_them))} · TVBH ${tr(x.thuong_tvbh)}`;const l=x.gia_toi_thieu*x.ln_muc_tieu;ln=`${tr(l)} (${pc(x.ln_muc_tieu)})`;}
     else {ct=x.nhom===3?'Giá hiện hành':'–';ln=x.ln_tc==null?'–':tr(x.ln_tc);}
-    return `<tr><td class="stt">${i+1}</td><td>${esc(x.kho)}</td><td class="nw"><b style="font-weight:600">${esc(x.model)}</b> ${esc(x.pb)}${x.ghi?` <span class="ghi-i" title="${esc(x.ghi)}">ⓘ</span>`:''}</td><td>${esc(x.mau)}</td><td class="num">${x.nam??'–'}</td><td class="num">${x.tuoi}</td><td class="num">${tr(x.gv)}</td><td class="num">${pc(x.pct_tc)}</td><td class="num">${x.toc==null?'–':x.toc.toLocaleString('vi-VN',{maximumFractionDigits:2})}</td><td class="nw c-nhom">${esc(ngan(x.ten_nhom))}${moi.has(x.id)?'<span class="moi">MỚI</span>':''}</td><td class="small nw">${ct}</td><td class="num">${ln}</td><td class="num">${tr(x.loi_ich)}</td></tr>`;}).join(''):'<tr><td colspan="13" class="empty">Không có xe.</td></tr>';
+    return `<tr><td class="stt">${i+1}</td><td>${esc(x.kho)}</td><td class="nw"><b style="font-weight:600">${esc(x.model)}</b> ${esc(x.pb)}${x.ghi?` <span class="ghi-i" title="${esc(x.ghi)}">ⓘ</span>`:''}</td><td>${esc(x.mau)}</td><td class="num">${x.nam??'–'}</td><td class="num">${x.tuoi}</td><td class="num">${tr(x.gv)}</td>${x.gia_cu?`<td class="num muted small" title="Giá tham chiếu ${tr(x.gb)} tr lấy từ hợp đồng ký ${ng(x.gb_ky&&x.gb_ky[0])}–${ng(x.gb_ky&&x.gb_ky[1])} (ngoài 120 ngày, kỳ hỗ trợ HTV khác) nên không so được">giá cũ</td>`:`<td class="num">${pc(x.pct_tc)}</td>`}<td class="num">${x.toc==null?'–':x.toc.toLocaleString('vi-VN',{maximumFractionDigits:2})}</td><td class="nw c-nhom">${esc(ngan(x.ten_nhom))}${moi.has(x.id)?'<span class="moi">MỚI</span>':''}</td><td class="small nw">${ct}</td><td class="num ${lc}" title="${lt}">${ln}</td><td class="num">${tr(x.loi_ich)}</td></tr>`;}).join(''):'<tr><td colspan="13" class="empty">Không có xe.</td></tr>';
   $('ban').innerHTML=!S.co_tuan_truoc?'<p class="muted small" style="margin:0 0 10px">Chưa có dữ liệu tuần trước (tuần đầu chạy).</p>':(S.da_ban.length?'<ul class="ds">'+S.da_ban.map(x=>`<li>${esc(x.kho)} · ${esc(x.model)} ${esc(x.pb)} (…${esc(x.id)})</li>`).join('')+'</ul>':'<p class="muted small" style="margin:0 0 10px">Không có xe rời danh sách tồn.</p>');
   $('ghi').innerHTML=(D.ghi_chu||[]).map(g=>`<li>${esc(g).replace(/(\d{4})-(\d{2})-(\d{2})/g,'$3/$2/$1')}</li>`).join('')+`<li>Nguồn: số liệu xe tồn và hợp đồng của trang BH, cập nhật hằng ngày.</li><li>Lợi nhuận mỗi xe = giá bán − giá vốn − quà khuyến mãi + hỗ trợ HTV − thưởng tư vấn bán hàng do công ty chi; chưa trừ chi phí MKT.</li>`;
 }

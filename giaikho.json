@@ -1,33 +1,33 @@
 {
  "ngay_du_lieu": "2026-12-21",
- "updated_vn": "21/12/2026 09:40",
- "chay_luc": "2026-12-21T10:00",
+ "updated_vn": "21/12/2026 15:40",
+ "chay_luc": "2026-12-21T15:44",
  "nguon": "data.json GitHub BH",
  "tong": {
-  "so_xe": 68,
-  "von": 48923191000,
-  "lai_thang": 326155000,
+  "so_xe": 67,
+  "von": 47495567000,
+  "lai_thang": 316637000,
   "theo_nhom": [
    {
     "ten": "1. Xả kho",
     "so_xe": 14,
     "von": 8325884000,
     "cp_chuong_trinh": 172150000,
-    "loi_ich": 467470000
+    "loi_ich": 467545000
    },
    {
     "ten": "2. Giải kho",
-    "so_xe": 5,
-    "von": 5480018000,
-    "cp_chuong_trinh": 183750000,
-    "loi_ich": 71297000
+    "so_xe": 4,
+    "von": 4052394000,
+    "cp_chuong_trinh": 126550000,
+    "loi_ich": 49690000
    },
    {
     "ten": "3. Đẩy bán trước 2027",
     "so_xe": 40,
     "von": 27905360000,
     "cp_chuong_trinh": 132100000,
-    "loi_ich": 487763000
+    "loi_ich": 487838000
    },
    {
     "ten": "4. Bán bình thường",
@@ -89,24 +89,19 @@
     "moc": 90
    }
   ],
-  "dieu_chuyen": [
-   {
-    "kho": "NT",
-    "model": "Palisade",
-    "pb": "PRESTIGE HYBRID",
-    "so_xe": 2
-   }
-  ],
+  "dieu_chuyen": [],
   "thieu_du_lieu": []
  },
  "ghi_chu": [
   "Thưởng HTV cho tư vấn bán hàng: chương trình riêng tháng (CV 144/2026) đã hết hạn 30/11/2026, nên đang tính theo mức chung (CV 51/2026).",
-  "Mức \"Đã duyệt\" lấy theo chương trình giải kho chị Đào duyệt tháng 11/2026; riêng Accent theo mức tháng 12/2026."
+  "Mức \"Đã duyệt\" lấy theo chương trình giải kho chị Đào duyệt tháng 11/2026; riêng Accent theo mức tháng 12/2026 (ưu đãi AT 63, Cao cấp 67, Đặc biệt 65 tr), cùng hỗ trợ HTV tháng 12 nên chỉ đúng khi báo bán trước 31/12/2026.",
+  "Lợi nhuận theo nhóm (sau hỗ trợ HTV): Xả kho mục tiêu 0%, tối đa 1%; Giải kho 0,5%, tối đa 2%; Đẩy bán 1%, tối đa 3%. Cao hơn mức tối đa là ưu đãi còn nông (tô đỏ); thấp hơn mục tiêu tô vàng."
  ],
  "nhom": [
   {
    "ten": "1. Xả kho",
    "ln_muc_tieu": 0.0,
+   "ln_tran": 0.01,
    "thuong_tvbh": 3000000,
    "mkt": 2000000,
    "dieu_kien": "Tồn trên ngưỡng ngày tồn lâu, hoặc xe năm SX cũ hơn năm nay"
@@ -114,6 +109,7 @@
   {
    "ten": "2. Giải kho",
    "ln_muc_tieu": 0.005,
+   "ln_tran": 0.02,
    "thuong_tvbh": 2000000,
    "mkt": 1500000,
    "dieu_kien": "Tồn trên ngưỡng ngày, hoặc phiên bản cần trên ngưỡng số tháng để bán hết"
@@ -121,6 +117,7 @@
   {
    "ten": "3. Đẩy bán trước 2027",
    "ln_muc_tieu": 0.01,
+   "ln_tran": 0.03,
    "thuong_tvbh": 1000000,
    "mkt": 1000000,
    "dieu_kien": "Xe mới về nhưng theo tốc độ hiện tại sẽ bán sau ngày cuối năm"
@@ -128,6 +125,7 @@
   {
    "ten": "4. Bán bình thường",
    "ln_muc_tieu": null,
+   "ln_tran": null,
    "thuong_tvbh": 0,
    "mkt": 0,
    "dieu_kien": "Bán theo giá và chính sách hiện hành"
@@ -151,6 +149,11 @@
    "ht": 40000000,
    "ln_tc": 43030000,
    "pct_tc": 0.07837887067395265,
+   "gia_cu": true,
+   "gb_ky": [
+    "2026-03-25",
+    "2026-08-17"
+   ],
    "toc": 0.0,
    "ton_pb": 2,
    "thang_het": 99,
@@ -158,6 +161,7 @@
    "lai_da_phat_sinh": 39556000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 569000000,
    "gia_toi_thieu": 509000000,
@@ -167,11 +171,11 @@
    "loi_ich": 50762000,
    "thuong_htv": 2500000,
    "ct_duyet": {
-    "muc": 35000000,
+    "muc": 67000000,
     "niem_yet": 569000000,
-    "ln": 32030000,
-    "pct": 0.0599812734082397,
-    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026)"
+    "ln": 30000,
+    "pct": 5.976095617529881e-05,
+    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026); Accent mức tháng 12/2026 (chốt 21/12/2026)"
    },
    "ghi": "giá tham chiếu lấy cả năm"
   },
@@ -192,6 +196,11 @@
    "ht": 40000000,
    "ln_tc": 43030000,
    "pct_tc": 0.07837887067395265,
+   "gia_cu": true,
+   "gb_ky": [
+    "2026-03-25",
+    "2026-08-17"
+   ],
    "toc": 0.0,
    "ton_pb": 2,
    "thang_het": 99,
@@ -199,6 +208,7 @@
    "lai_da_phat_sinh": 38962000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 569000000,
    "gia_toi_thieu": 509000000,
@@ -208,11 +218,11 @@
    "loi_ich": 50762000,
    "thuong_htv": 2500000,
    "ct_duyet": {
-    "muc": 35000000,
+    "muc": 67000000,
     "niem_yet": 569000000,
-    "ln": 32030000,
-    "pct": 0.0599812734082397,
-    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026)"
+    "ln": 30000,
+    "pct": 5.976095617529881e-05,
+    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026); Accent mức tháng 12/2026 (chốt 21/12/2026)"
    },
    "ghi": "giá tham chiếu lấy cả năm"
   },
@@ -228,11 +238,16 @@
    "nhom": 0,
    "ten_nhom": "1. Xả kho",
    "gv": 488800000,
-   "gb": 466000000,
-   "km": 4000000,
+   "gb": 471000000,
+   "km": 6150000,
    "ht": 25000000,
-   "ln_tc": -1800000,
-   "pct_tc": -0.0038626609442060085,
+   "ln_tc": 1050000,
+   "pct_tc": 0.0022292993630573248,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-12-11",
+    "2026-12-19"
+   ],
    "toc": 0.67,
    "ton_pb": 2,
    "thang_het": 3.0,
@@ -240,20 +255,21 @@
    "lai_da_phat_sinh": 30748000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 529000000,
-   "gia_toi_thieu": 470800000,
-   "giam_them": -4800000,
+   "gia_toi_thieu": 473000000,
+   "giam_them": -2000000,
    "cp_chuong_trinh": 3000000,
-   "cp_giu": 11811000,
-   "loi_ich": 8811000,
+   "cp_giu": 11886000,
+   "loi_ich": 8886000,
    "thuong_htv": 2500000,
    "ct_duyet": {
-    "muc": 35000000,
+    "muc": 65000000,
     "niem_yet": 529000000,
-    "ln": 30200000,
-    "pct": 0.061133603238866394,
-    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026)"
+    "ln": 200000,
+    "pct": 0.0004310344827586207,
+    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026); Accent mức tháng 12/2026 (chốt 21/12/2026)"
    },
    "ghi": ""
   },
@@ -269,11 +285,16 @@
    "nhom": 2,
    "ten_nhom": "3. Đẩy bán trước 2027",
    "gv": 463800000,
-   "gb": 466000000,
-   "km": 4000000,
+   "gb": 471000000,
+   "km": 6150000,
    "ht": 0,
-   "ln_tc": -1800000,
-   "pct_tc": -0.0038626609442060085,
+   "ln_tc": 1050000,
+   "pct_tc": 0.0022292993630573248,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-12-11",
+    "2026-12-19"
+   ],
    "toc": 0.67,
    "ton_pb": 2,
    "thang_het": 3.0,
@@ -281,20 +302,21 @@
    "lai_da_phat_sinh": 0,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 529000000,
-   "gia_toi_thieu": 473500000,
-   "giam_them": -7500000,
+   "gia_toi_thieu": 475700000,
+   "giam_them": -4700000,
    "cp_chuong_trinh": 1000000,
-   "cp_giu": 16139000,
-   "loi_ich": 15139000,
+   "cp_giu": 16214000,
+   "loi_ich": 15214000,
    "thuong_htv": 2500000,
    "ct_duyet": {
-    "muc": 35000000,
+    "muc": 65000000,
     "niem_yet": 529000000,
-    "ln": 30200000,
-    "pct": 0.061133603238866394,
-    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026)"
+    "ln": 200000,
+    "pct": 0.0004310344827586207,
+    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026); Accent mức tháng 12/2026 (chốt 21/12/2026)"
    },
    "ghi": ""
   },
@@ -315,6 +337,11 @@
    "ht": 30000000,
    "ln_tc": 5455182,
    "pct_tc": 0.008547092831962397,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
    "toc": 0.67,
    "ton_pb": 4,
    "thang_het": 6.0,
@@ -322,6 +349,7 @@
    "lai_da_phat_sinh": 32803000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 705000000,
    "gia_toi_thieu": 635800000,
@@ -350,6 +378,11 @@
    "ht": 25000000,
    "ln_tc": 5455182,
    "pct_tc": 0.008547092831962397,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
    "toc": 0.67,
    "ton_pb": 4,
    "thang_het": 6.0,
@@ -357,6 +390,7 @@
    "lai_da_phat_sinh": 31269000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 705000000,
    "gia_toi_thieu": 635800000,
@@ -385,6 +419,11 @@
    "ht": 25000000,
    "ln_tc": 5455182,
    "pct_tc": 0.008547092831962397,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
    "toc": 0.67,
    "ton_pb": 4,
    "thang_het": 6.0,
@@ -392,6 +431,7 @@
    "lai_da_phat_sinh": 30983000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 705000000,
    "gia_toi_thieu": 635800000,
@@ -420,6 +460,11 @@
    "ht": 0,
    "ln_tc": 5455182,
    "pct_tc": 0.008547092831962397,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-10-30",
+    "2026-11-09"
+   ],
    "toc": 0.67,
    "ton_pb": 4,
    "thang_het": 6.0,
@@ -427,6 +472,7 @@
    "lai_da_phat_sinh": 15378000,
    "ln_muc_tieu": 0.005,
    "thuong_tvbh": 2000000,
+   "ln_tran": 0.02,
    "mkt": 1500000,
    "niem_yet": 705000000,
    "gia_toi_thieu": 638000000,
@@ -455,6 +501,11 @@
    "ht": 0,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -462,6 +513,7 @@
    "lai_da_phat_sinh": 12031000,
    "ln_muc_tieu": null,
    "thuong_tvbh": 0,
+   "ln_tran": null,
    "mkt": 0,
    "niem_yet": 715000000,
    "gia_toi_thieu": null,
@@ -491,6 +543,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -498,6 +555,7 @@
    "lai_da_phat_sinh": 5868000,
    "ln_muc_tieu": null,
    "thuong_tvbh": 0,
+   "ln_tran": null,
    "mkt": 0,
    "niem_yet": 715000000,
    "gia_toi_thieu": null,
@@ -526,6 +584,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -533,6 +596,7 @@
    "lai_da_phat_sinh": 4611000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 715000000,
    "gia_toi_thieu": 642900000,
@@ -561,6 +625,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -568,6 +637,7 @@
    "lai_da_phat_sinh": 4611000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 715000000,
    "gia_toi_thieu": 642900000,
@@ -596,6 +666,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -603,6 +678,7 @@
    "lai_da_phat_sinh": 4611000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 715000000,
    "gia_toi_thieu": 642900000,
@@ -631,6 +707,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -638,6 +719,7 @@
    "lai_da_phat_sinh": 4611000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 715000000,
    "gia_toi_thieu": 642900000,
@@ -666,6 +748,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -673,6 +760,7 @@
    "lai_da_phat_sinh": 4611000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 715000000,
    "gia_toi_thieu": 642900000,
@@ -701,6 +789,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -708,6 +801,7 @@
    "lai_da_phat_sinh": 4611000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 715000000,
    "gia_toi_thieu": 642900000,
@@ -736,6 +830,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -743,6 +842,7 @@
    "lai_da_phat_sinh": 4471000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 715000000,
    "gia_toi_thieu": 642900000,
@@ -771,6 +871,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -778,6 +883,7 @@
    "lai_da_phat_sinh": 4471000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 715000000,
    "gia_toi_thieu": 642900000,
@@ -806,6 +912,11 @@
    "ht": 6500000,
    "ln_tc": 9545000,
    "pct_tc": 0.0147984496124031,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-12-14"
+   ],
    "toc": 6.33,
    "ton_pb": 11,
    "thang_het": 1.7,
@@ -813,6 +924,7 @@
    "lai_da_phat_sinh": 2515000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 715000000,
    "gia_toi_thieu": 642900000,
@@ -841,6 +953,11 @@
    "ht": 20000000,
    "ln_tc": 9018000,
    "pct_tc": 0.01642622950819672,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-09-09",
+    "2026-09-09"
+   ],
    "toc": 0.0,
    "ton_pb": 3,
    "thang_het": 99,
@@ -848,6 +965,7 @@
    "lai_da_phat_sinh": 28124000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 599000000,
    "gia_toi_thieu": 543000000,
@@ -876,6 +994,11 @@
    "ht": 20000000,
    "ln_tc": 9018000,
    "pct_tc": 0.01642622950819672,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-09-09",
+    "2026-09-09"
+   ],
    "toc": 0.0,
    "ton_pb": 3,
    "thang_het": 99,
@@ -883,6 +1006,7 @@
    "lai_da_phat_sinh": 28124000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 599000000,
    "gia_toi_thieu": 543000000,
@@ -911,6 +1035,11 @@
    "ht": 20000000,
    "ln_tc": 9018000,
    "pct_tc": 0.01642622950819672,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-09-09",
+    "2026-09-09"
+   ],
    "toc": 0.0,
    "ton_pb": 3,
    "thang_het": 99,
@@ -918,6 +1047,7 @@
    "lai_da_phat_sinh": 27637000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 599000000,
    "gia_toi_thieu": 543000000,
@@ -946,6 +1076,11 @@
    "ht": 6500000,
    "ln_tc": 7373000,
    "pct_tc": 0.012625,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-19"
+   ],
    "toc": 5.67,
    "ton_pb": 4,
    "thang_het": 0.7,
@@ -953,6 +1088,7 @@
    "lai_da_phat_sinh": 4823000,
    "ln_muc_tieu": null,
    "thuong_tvbh": 0,
+   "ln_tran": null,
    "mkt": 0,
    "niem_yet": 659000000,
    "gia_toi_thieu": null,
@@ -981,6 +1117,11 @@
    "ht": 6500000,
    "ln_tc": 7373000,
    "pct_tc": 0.012625,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-19"
+   ],
    "toc": 5.67,
    "ton_pb": 4,
    "thang_het": 0.7,
@@ -988,6 +1129,7 @@
    "lai_da_phat_sinh": 4062000,
    "ln_muc_tieu": null,
    "thuong_tvbh": 0,
+   "ln_tran": null,
    "mkt": 0,
    "niem_yet": 659000000,
    "gia_toi_thieu": null,
@@ -1016,6 +1158,11 @@
    "ht": 6500000,
    "ln_tc": 7373000,
    "pct_tc": 0.012625,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-19"
+   ],
    "toc": 5.67,
    "ton_pb": 4,
    "thang_het": 0.7,
@@ -1023,6 +1170,7 @@
    "lai_da_phat_sinh": 3554000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 659000000,
    "gia_toi_thieu": 583500000,
@@ -1051,6 +1199,11 @@
    "ht": 6500000,
    "ln_tc": 7373000,
    "pct_tc": 0.012625,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-19"
+   ],
    "toc": 5.67,
    "ton_pb": 4,
    "thang_het": 0.7,
@@ -1058,6 +1211,7 @@
    "lai_da_phat_sinh": 2285000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 659000000,
    "gia_toi_thieu": 583500000,
@@ -1086,6 +1240,11 @@
    "ht": 0,
    "ln_tc": 8840618,
    "pct_tc": 0.014122392971246006,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-10-06",
+    "2026-10-06"
+   ],
    "toc": 0.33,
    "ton_pb": 1,
    "thang_het": 3.0,
@@ -1093,6 +1252,7 @@
    "lai_da_phat_sinh": 30812000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 639000000,
    "gia_toi_thieu": 620200000,
@@ -1106,7 +1266,7 @@
     "niem_yet": 639000000,
     "ln": -9575000,
     "pct": -0.015984974958263773,
-    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026)"
+    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026); Accent mức tháng 12/2026 (chốt 21/12/2026)"
    },
    "ghi": ""
   },
@@ -1127,6 +1287,11 @@
    "ht": 0,
    "ln_tc": 5700000,
    "pct_tc": 0.013443396226415095,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-25",
+    "2026-12-12"
+   ],
    "toc": 1.0,
    "ton_pb": 3,
    "thang_het": 3.0,
@@ -1134,6 +1299,7 @@
    "lai_da_phat_sinh": 7628000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 435000000,
    "gia_toi_thieu": 423500000,
@@ -1147,7 +1313,7 @@
     "niem_yet": 435000000,
     "ln": 700000,
     "pct": 0.0016867469879518072,
-    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026)"
+    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026); Accent mức tháng 12/2026 (chốt 21/12/2026)"
    },
    "ghi": "",
    "sap_moc": 90
@@ -1169,6 +1335,11 @@
    "ht": 0,
    "ln_tc": 5700000,
    "pct_tc": 0.013443396226415095,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-25",
+    "2026-12-12"
+   ],
    "toc": 1.0,
    "ton_pb": 3,
    "thang_het": 3.0,
@@ -1176,6 +1347,7 @@
    "lai_da_phat_sinh": 5902000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 435000000,
    "gia_toi_thieu": 423500000,
@@ -1189,7 +1361,7 @@
     "niem_yet": 435000000,
     "ln": 700000,
     "pct": 0.0016867469879518072,
-    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026)"
+    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026); Accent mức tháng 12/2026 (chốt 21/12/2026)"
    },
    "ghi": ""
   },
@@ -1210,6 +1382,11 @@
    "ht": 0,
    "ln_tc": 5700000,
    "pct_tc": 0.013443396226415095,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-25",
+    "2026-12-12"
+   ],
    "toc": 1.0,
    "ton_pb": 3,
    "thang_het": 3.0,
@@ -1217,6 +1394,7 @@
    "lai_da_phat_sinh": 5721000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 435000000,
    "gia_toi_thieu": 423500000,
@@ -1230,7 +1408,7 @@
     "niem_yet": 435000000,
     "ln": 700000,
     "pct": 0.0016867469879518072,
-    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026)"
+    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026); Accent mức tháng 12/2026 (chốt 21/12/2026)"
    },
    "ghi": ""
   },
@@ -1251,6 +1429,11 @@
    "ht": 0,
    "ln_tc": 63536000,
    "pct_tc": 0.03761752516281824,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-10-19",
+    "2026-11-30"
+   ],
    "toc": 3.0,
    "ton_pb": 1,
    "thang_het": 0.3,
@@ -1258,6 +1441,7 @@
    "lai_da_phat_sinh": 0,
    "ln_muc_tieu": null,
    "thuong_tvbh": 0,
+   "ln_tran": null,
    "mkt": 0,
    "niem_yet": null,
    "gia_toi_thieu": null,
@@ -1265,41 +1449,6 @@
    "cp_chuong_trinh": 0,
    "cp_giu": 3526000,
    "loi_ich": null,
-   "thuong_htv": 2500000,
-   "ct_duyet": null,
-   "ghi": ""
-  },
-  {
-   "id": "000796",
-   "kho": "NT",
-   "model": "Palisade",
-   "pb": "PRESTIGE HYBRID",
-   "mau": "Đen",
-   "nam": 2026,
-   "nhap": "2026-12-03",
-   "tuoi": 18,
-   "nhom": 1,
-   "ten_nhom": "2. Giải kho",
-   "gv": 1427624000,
-   "gb": 1499000000,
-   "km": 7000000,
-   "ht": 0,
-   "ln_tc": 64376000,
-   "pct_tc": 0.04294596397598399,
-   "toc": 0.33,
-   "ton_pb": 3,
-   "thang_het": 9.0,
-   "ngay_ban_du_kien": "2027-03-21",
-   "lai_da_phat_sinh": 5632000,
-   "ln_muc_tieu": 0.005,
-   "thuong_tvbh": 2000000,
-   "mkt": 1500000,
-   "niem_yet": null,
-   "gia_toi_thieu": 1443800000,
-   "giam_them": 55200000,
-   "cp_chuong_trinh": 57200000,
-   "cp_giu": 50646000,
-   "loi_ich": -6554000,
    "thuong_htv": 2500000,
    "ct_duyet": null,
    "ghi": ""
@@ -1321,13 +1470,19 @@
    "ht": 0,
    "ln_tc": 64376000,
    "pct_tc": 0.04294596397598399,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-11-17",
+    "2026-11-17"
+   ],
    "toc": 0.33,
-   "ton_pb": 3,
-   "thang_het": 9.0,
+   "ton_pb": 2,
+   "thang_het": 6.0,
    "ngay_ban_du_kien": "2027-03-21",
    "lai_da_phat_sinh": 5632000,
    "ln_muc_tieu": 0.005,
    "thuong_tvbh": 2000000,
+   "ln_tran": 0.02,
    "mkt": 1500000,
    "niem_yet": null,
    "gia_toi_thieu": 1443800000,
@@ -1356,20 +1511,26 @@
    "ht": 0,
    "ln_tc": 64376000,
    "pct_tc": 0.04294596397598399,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-11-17",
+    "2026-11-17"
+   ],
    "toc": 0.33,
-   "ton_pb": 3,
-   "thang_het": 9.0,
-   "ngay_ban_du_kien": "2027-09-17",
+   "ton_pb": 2,
+   "thang_het": 6.0,
+   "ngay_ban_du_kien": "2027-06-19",
    "lai_da_phat_sinh": 5319000,
    "ln_muc_tieu": 0.005,
    "thuong_tvbh": 2000000,
+   "ln_tran": 0.02,
    "mkt": 1500000,
    "niem_yet": null,
    "gia_toi_thieu": 1443800000,
    "giam_them": 55200000,
    "cp_chuong_trinh": 57200000,
-   "cp_giu": 106969000,
-   "loi_ich": 49769000,
+   "cp_giu": 78808000,
+   "loi_ich": 21608000,
    "thuong_htv": 2500000,
    "ct_duyet": null,
    "ghi": ""
@@ -1391,6 +1552,11 @@
    "ht": 5000000,
    "ln_tc": 12783000,
    "pct_tc": 0.021926243567753002,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-11-21"
+   ],
    "toc": 2.0,
    "ton_pb": 5,
    "thang_het": 2.5,
@@ -1398,6 +1564,7 @@
    "lai_da_phat_sinh": 23392000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 615000000,
    "gia_toi_thieu": 573200000,
@@ -1426,6 +1593,11 @@
    "ht": 5000000,
    "ln_tc": 12783000,
    "pct_tc": 0.021926243567753002,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-11-21"
+   ],
    "toc": 2.0,
    "ton_pb": 5,
    "thang_het": 2.5,
@@ -1433,6 +1605,7 @@
    "lai_da_phat_sinh": 15511000,
    "ln_muc_tieu": 0.005,
    "thuong_tvbh": 2000000,
+   "ln_tran": 0.02,
    "mkt": 1500000,
    "niem_yet": 615000000,
    "gia_toi_thieu": 575100000,
@@ -1461,6 +1634,11 @@
    "ht": 5000000,
    "ln_tc": 12783000,
    "pct_tc": 0.021926243567753002,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-11-21"
+   ],
    "toc": 2.0,
    "ton_pb": 5,
    "thang_het": 2.5,
@@ -1468,6 +1646,7 @@
    "lai_da_phat_sinh": 10382000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 615000000,
    "gia_toi_thieu": 577000000,
@@ -1497,6 +1676,11 @@
    "ht": 0,
    "ln_tc": 12783000,
    "pct_tc": 0.021926243567753002,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-11-21"
+   ],
    "toc": 2.0,
    "ton_pb": 5,
    "thang_het": 2.5,
@@ -1504,6 +1688,7 @@
    "lai_da_phat_sinh": 8060000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 615000000,
    "gia_toi_thieu": 577000000,
@@ -1532,6 +1717,11 @@
    "ht": 0,
    "ln_tc": 12783000,
    "pct_tc": 0.021926243567753002,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-11-21"
+   ],
    "toc": 2.0,
    "ton_pb": 5,
    "thang_het": 2.5,
@@ -1539,6 +1729,7 @@
    "lai_da_phat_sinh": 7812000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 615000000,
    "gia_toi_thieu": 577000000,
@@ -1567,6 +1758,11 @@
    "ht": 5000000,
    "ln_tc": 8895000,
    "pct_tc": 0.01694285714285714,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-12-12"
+   ],
    "toc": 2.33,
    "ton_pb": 3,
    "thang_het": 1.3,
@@ -1574,6 +1770,7 @@
    "lai_da_phat_sinh": 9404000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 569000000,
    "gia_toi_thieu": 522300000,
@@ -1603,6 +1800,11 @@
    "ht": 0,
    "ln_tc": 8895000,
    "pct_tc": 0.01694285714285714,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-12-12"
+   ],
    "toc": 2.33,
    "ton_pb": 3,
    "thang_het": 1.3,
@@ -1610,6 +1812,7 @@
    "lai_da_phat_sinh": 3478000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 569000000,
    "gia_toi_thieu": 522300000,
@@ -1638,6 +1841,11 @@
    "ht": 0,
    "ln_tc": 8895000,
    "pct_tc": 0.01694285714285714,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-12-12"
+   ],
    "toc": 2.33,
    "ton_pb": 3,
    "thang_het": 1.3,
@@ -1645,6 +1853,7 @@
    "lai_da_phat_sinh": 3478000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 569000000,
    "gia_toi_thieu": 522300000,
@@ -1673,6 +1882,11 @@
    "ht": 0,
    "ln_tc": 12618000,
    "pct_tc": 0.013957964601769911,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-11-30"
+   ],
    "toc": 3.33,
    "ton_pb": 7,
    "thang_het": 2.1,
@@ -1680,6 +1894,7 @@
    "lai_da_phat_sinh": 16921000,
    "ln_muc_tieu": null,
    "thuong_tvbh": 0,
+   "ln_tran": null,
    "mkt": 0,
    "niem_yet": 979000000,
    "gia_toi_thieu": null,
@@ -1709,6 +1924,11 @@
    "ht": 0,
    "ln_tc": 12618000,
    "pct_tc": 0.013957964601769911,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-11-30"
+   ],
    "toc": 3.33,
    "ton_pb": 7,
    "thang_het": 2.1,
@@ -1716,6 +1936,7 @@
    "lai_da_phat_sinh": 12642000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 979000000,
    "gia_toi_thieu": 901400000,
@@ -1744,6 +1965,11 @@
    "ht": 0,
    "ln_tc": 12618000,
    "pct_tc": 0.013957964601769911,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-11-30"
+   ],
    "toc": 3.33,
    "ton_pb": 7,
    "thang_het": 2.1,
@@ -1751,6 +1977,7 @@
    "lai_da_phat_sinh": 7391000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 979000000,
    "gia_toi_thieu": 901400000,
@@ -1779,6 +2006,11 @@
    "ht": 0,
    "ln_tc": 12618000,
    "pct_tc": 0.013957964601769911,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-11-30"
+   ],
    "toc": 3.33,
    "ton_pb": 7,
    "thang_het": 2.1,
@@ -1786,6 +2018,7 @@
    "lai_da_phat_sinh": 5446000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 979000000,
    "gia_toi_thieu": 901400000,
@@ -1814,6 +2047,11 @@
    "ht": 0,
    "ln_tc": 12618000,
    "pct_tc": 0.013957964601769911,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-11-30"
+   ],
    "toc": 3.33,
    "ton_pb": 7,
    "thang_het": 2.1,
@@ -1821,6 +2059,7 @@
    "lai_da_phat_sinh": 5446000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 979000000,
    "gia_toi_thieu": 901400000,
@@ -1849,6 +2088,11 @@
    "ht": 0,
    "ln_tc": 12618000,
    "pct_tc": 0.013957964601769911,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-11-30"
+   ],
    "toc": 3.33,
    "ton_pb": 7,
    "thang_het": 2.1,
@@ -1856,6 +2100,7 @@
    "lai_da_phat_sinh": 4668000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 979000000,
    "gia_toi_thieu": 901400000,
@@ -1884,6 +2129,11 @@
    "ht": 0,
    "ln_tc": 12618000,
    "pct_tc": 0.013957964601769911,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-29",
+    "2026-11-30"
+   ],
    "toc": 3.33,
    "ton_pb": 7,
    "thang_het": 2.1,
@@ -1891,6 +2141,7 @@
    "lai_da_phat_sinh": 4668000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 979000000,
    "gia_toi_thieu": 901400000,
@@ -1919,6 +2170,11 @@
    "ht": 35000000,
    "ln_tc": 7609000,
    "pct_tc": 0.01087,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-09-14",
+    "2026-10-09"
+   ],
    "toc": 0.67,
    "ton_pb": 2,
    "thang_het": 3.0,
@@ -1926,6 +2182,7 @@
    "lai_da_phat_sinh": 42433000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 769000000,
    "gia_toi_thieu": 695400000,
@@ -1954,6 +2211,11 @@
    "ht": 25000000,
    "ln_tc": 7609000,
    "pct_tc": 0.01087,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-09-14",
+    "2026-10-09"
+   ],
    "toc": 0.67,
    "ton_pb": 2,
    "thang_het": 3.0,
@@ -1961,6 +2223,7 @@
    "lai_da_phat_sinh": 39035000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 769000000,
    "gia_toi_thieu": 695400000,
@@ -1989,6 +2252,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -1996,6 +2264,7 @@
    "lai_da_phat_sinh": 4683000,
    "ln_muc_tieu": null,
    "thuong_tvbh": 0,
+   "ln_tran": null,
    "mkt": 0,
    "niem_yet": 859000000,
    "gia_toi_thieu": null,
@@ -2024,6 +2293,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2031,6 +2305,7 @@
    "lai_da_phat_sinh": 4683000,
    "ln_muc_tieu": null,
    "thuong_tvbh": 0,
+   "ln_tran": null,
    "mkt": 0,
    "niem_yet": 859000000,
    "gia_toi_thieu": null,
@@ -2059,6 +2334,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2066,6 +2346,7 @@
    "lai_da_phat_sinh": 3011000,
    "ln_muc_tieu": null,
    "thuong_tvbh": 0,
+   "ln_tran": null,
    "mkt": 0,
    "niem_yet": 859000000,
    "gia_toi_thieu": null,
@@ -2094,6 +2375,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2101,6 +2387,7 @@
    "lai_da_phat_sinh": 1171000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 859000000,
    "gia_toi_thieu": 775600000,
@@ -2129,6 +2416,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2136,6 +2428,7 @@
    "lai_da_phat_sinh": 1171000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 859000000,
    "gia_toi_thieu": 775600000,
@@ -2164,6 +2457,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2171,6 +2469,7 @@
    "lai_da_phat_sinh": 1171000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 859000000,
    "gia_toi_thieu": 775600000,
@@ -2199,6 +2498,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2206,6 +2510,7 @@
    "lai_da_phat_sinh": 1171000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 859000000,
    "gia_toi_thieu": 775600000,
@@ -2234,6 +2539,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2241,6 +2551,7 @@
    "lai_da_phat_sinh": 1004000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 859000000,
    "gia_toi_thieu": 775600000,
@@ -2269,6 +2580,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2276,6 +2592,7 @@
    "lai_da_phat_sinh": 1004000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 859000000,
    "gia_toi_thieu": 775600000,
@@ -2304,6 +2621,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2311,6 +2633,7 @@
    "lai_da_phat_sinh": 1004000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 859000000,
    "gia_toi_thieu": 775600000,
@@ -2339,6 +2662,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2346,6 +2674,7 @@
    "lai_da_phat_sinh": 1004000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 859000000,
    "gia_toi_thieu": 775600000,
@@ -2374,6 +2703,11 @@
    "ht": 0,
    "ln_tc": 10147000,
    "pct_tc": 0.013059202059202059,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-26",
+    "2026-12-15"
+   ],
    "toc": 8.67,
    "ton_pb": 12,
    "thang_het": 1.4,
@@ -2381,6 +2715,7 @@
    "lai_da_phat_sinh": 0,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 859000000,
    "gia_toi_thieu": 775600000,
@@ -2409,6 +2744,11 @@
    "ht": 0,
    "ln_tc": -4940000,
    "pct_tc": -0.004766039556198746,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-11-17",
+    "2026-12-03"
+   ],
    "toc": 0.67,
    "ton_pb": 2,
    "thang_het": 3.0,
@@ -2416,6 +2756,7 @@
    "lai_da_phat_sinh": 7275000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": null,
    "gia_toi_thieu": 1053000000,
@@ -2444,6 +2785,11 @@
    "ht": 0,
    "ln_tc": -4940000,
    "pct_tc": -0.004766039556198746,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-11-17",
+    "2026-12-03"
+   ],
    "toc": 0.67,
    "ton_pb": 2,
    "thang_het": 3.0,
@@ -2451,6 +2797,7 @@
    "lai_da_phat_sinh": 7275000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": null,
    "gia_toi_thieu": 1053000000,
@@ -2479,6 +2826,11 @@
    "ht": 0,
    "ln_tc": 18342000,
    "pct_tc": 0.019991280653950953,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-09-04",
+    "2026-12-05"
+   ],
    "toc": 2.67,
    "ton_pb": 2,
    "thang_het": 0.8,
@@ -2486,6 +2838,7 @@
    "lai_da_phat_sinh": 12778000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 989000000,
    "gia_toi_thieu": 909300000,
@@ -2514,6 +2867,11 @@
    "ht": 0,
    "ln_tc": 18342000,
    "pct_tc": 0.019991280653950953,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-09-04",
+    "2026-12-05"
+   ],
    "toc": 2.67,
    "ton_pb": 2,
    "thang_het": 0.8,
@@ -2521,6 +2879,7 @@
    "lai_da_phat_sinh": 8846000,
    "ln_muc_tieu": 0.01,
    "thuong_tvbh": 1000000,
+   "ln_tran": 0.03,
    "mkt": 1000000,
    "niem_yet": 989000000,
    "gia_toi_thieu": 909300000,
@@ -2549,6 +2908,11 @@
    "ht": 0,
    "ln_tc": -4537000,
    "pct_tc": -0.008826848249027238,
+   "gia_cu": false,
+   "gb_ky": [
+    "2026-08-24",
+    "2026-11-16"
+   ],
    "toc": 1.0,
    "ton_pb": 1,
    "thang_het": 1.0,
@@ -2556,6 +2920,7 @@
    "lai_da_phat_sinh": 30491000,
    "ln_muc_tieu": 0.0,
    "thuong_tvbh": 3000000,
+   "ln_tran": 0.01,
    "mkt": 2000000,
    "niem_yet": 539000000,
    "gia_toi_thieu": 521500000,
@@ -2569,7 +2934,7 @@
     "niem_yet": 539000000,
     "ln": -9337000,
     "pct": -0.01852579365079365,
-    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026)"
+    "nguon": "Anh Nam trình, chị Đào duyệt (người dùng báo 14/11/2026); Accent mức tháng 12/2026 (chốt 21/12/2026)"
    },
    "ghi": ""
   }
