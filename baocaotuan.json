@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T08:37:03+07:00",
+ "updated_at": "2026-12-22T09:37:03+07:00",
  "nguon": "sheet",
  "branches": [
   {
@@ -4052,6 +4052,34 @@
      "gdXuLy": "",
      "duyetTT": "",
      "loaiHD": "2. Phát sinh không thường xuyên",
+     "maTCT": "",
+     "nguoiCapNhat": ""
+    },
+    {
+     "boPhan": "BH",
+     "dong": 21,
+     "ma": "BH-013",
+     "nguon": "Bộ phận bổ sung",
+     "thang": 12,
+     "linhVuc": "",
+     "noiDung": "Tuyển dụng thêm TVBH",
+     "phuTrach": "Thuận",
+     "han": "2026-12-31",
+     "hanRaw": "",
+     "trangThai": "Kế hoạch",
+     "capNhat": "Đề xuất tuyển thêm 05 TVBH",
+     "tuanCN": 53,
+     "vuongMac": "khó khăn trong việc tuyển dụng TVBH do mức lương học việc thấp, Cty xa trung tâm, xe đang khó bán",
+     "deXuat": "",
+     "keHoach": "",
+     "ngayHT": "",
+     "ngayHTRaw": "",
+     "ketQua": "",
+     "trongTamTuan": "",
+     "ghiChuGD": "",
+     "gdXuLy": "",
+     "duyetTT": "",
+     "loaiHD": "",
      "maTCT": "",
      "nguoiCapNhat": ""
     },
