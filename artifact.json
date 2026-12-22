@@ -69,7 +69,7 @@
   },
   {
    "ten": "Đóng góp của AI trong công việc – Hyundai Tín Thanh",
-   "noi_dung": "Báo cáo trình chị Đào: việc có AI góp phần 10–12/2026, việc tự chạy định kỳ, mốc sắp tới (dashboard/dong-gop-ai.html, sinh bằng dashboard/dong_gop_ai.py, danh sách việc sửa trong script)",
+   "noi_dung": "Báo cáo trình chị Đào: việc tự động hóa toàn phần, một phần theo đầu vào, hành trình tự động hóa 10/2026 – quý 1/2027 (dashboard/dong-gop-ai.html, sinh bằng dashboard/dong_gop_ai.py, danh sách việc sửa trong script)",
    "link": "https://claude.ai/artifact/AohrN3GWwHSL7uRg9JpHC8",
    "cap_nhat": "22/12/2026"
   }
