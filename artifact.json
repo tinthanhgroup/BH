@@ -1,5 +1,5 @@
 {
- "cap_nhat": "18/12/2026",
+ "cap_nhat": "22/12/2026",
  "artifact": [
   {
    "ten": "Tiến độ Project A",
@@ -66,6 +66,12 @@
    "noi_dung": "Project 41: nhận định bản đăng ký bottom-up 3 chi nhánh, trình chị Đào (41. Chi tieu BH 2027/nhan-dinh-ke-hoach-2027.html)",
    "link": "https://claude.ai/artifact/CXpkfr9wAbLqBuff9jx4z6",
    "cap_nhat": "17/12/2026"
+  },
+  {
+   "ten": "Mốc triển khai các project",
+   "noi_dung": "Infographic mốc sắp tới và nhịp báo cáo định kỳ, tổng hợp từ STATUS.md (dashboard/moc-trien-khai.html, dựng tay, không tự sinh)",
+   "link": "https://claude.ai/artifact/AohrN3GWwHSL7uRg9JpHC8",
+   "cap_nhat": "22/12/2026"
   }
  ]
 }
