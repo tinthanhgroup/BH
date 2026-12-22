@@ -3,9 +3,9 @@
  "artifact": [
   {
    "ten": "Tiến độ Project A",
-   "noi_dung": "Tiến độ các project, sinh từ STATUS.md (dashboard/build.py)",
+   "noi_dung": "Tiến độ các project và tab Mốc (sắp tới, đã qua, nhịp định kỳ), sinh từ STATUS.md (dashboard/build.py)",
    "link": "https://claude.ai/artifact/M5fUzLNN94VCsSgvc3ZnVW",
-   "cap_nhat": "18/12/2026"
+   "cap_nhat": "22/12/2026"
   },
   {
    "ten": "Hệ thống agent",
@@ -68,8 +68,8 @@
    "cap_nhat": "17/12/2026"
   },
   {
-   "ten": "Mốc triển khai các project",
-   "noi_dung": "Infographic mốc sắp tới và nhịp báo cáo định kỳ, tổng hợp từ STATUS.md (dashboard/moc-trien-khai.html, dựng tay, không tự sinh)",
+   "ten": "Đóng góp của AI trong công việc – Hyundai Tín Thanh",
+   "noi_dung": "Báo cáo trình chị Đào: việc có AI góp phần 10–12/2026, việc tự chạy định kỳ, mốc sắp tới (dashboard/dong-gop-ai.html, sinh bằng dashboard/dong_gop_ai.py, danh sách việc sửa trong script)",
    "link": "https://claude.ai/artifact/AohrN3GWwHSL7uRg9JpHC8",
    "cap_nhat": "22/12/2026"
   }
