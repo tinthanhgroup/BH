@@ -379,7 +379,7 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
           <div id="tvbh-wrap"></div>
         </div>
       </div>
-      <div class="bh-ct-luoi" style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:stretch;">
+      <div class="bh-ct-luoi" style="grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;">
         <div class="card" style="display:flex;flex-direction:column;">
           <div class="card-title">9. Thực hiện chỉ tiêu Tháng <span class="badge" id="dms-progress-badge-m">Theo tháng</span></div>
           <div id="dms-progress-wrap" style="flex:1;display:flex;flex-direction:column;overflow-x:auto;"></div>
@@ -3452,9 +3452,9 @@ function renderDMSBars(wrapId, groupData, unitLabel, show90, noteText, trackW, s
       ${th('Đã phân xe')}
       ${hasSplit?(th('Chờ đóng tiền')+th('Chưa có xe')):th('Chờ phân xe')}
       ${show60?th('60% (MKT)',BORD_STRONG):''}
-      ${show70?th(unitLabel==='quý'?'70%':'70% (0.7)'):''}
-      ${show80?th(unitLabel==='quý'?'80%':'80% (0.8)'):''}
-      ${show90?th(unitLabel==='quý'?'90%':'90% (0.9)'):''}
+      ${show70?th('70%'):''}
+      ${show80?th('80%'):''}
+      ${show90?th('90%'):''}
       ${show95?th('95%'):''}
       ${th('Chỉ tiêu')}
     </tr></thead>
