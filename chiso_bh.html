@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar chỉ số Bán hàng</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="chung.css">
+<style>
+  body{margin:0;}
+  .wrap{margin:0 auto;padding:20px 24px 40px;}
+  .dau{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+  .dau h2{margin:0;font-size:18px;}
+  .dau .nguon{font-size:12px;color:var(--muted);}
+  .loc{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+  .loc label{font-size:12px;color:var(--muted);margin-right:6px;}
+  .loc select{font-size:13px;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:#fff;}
+  .chips{display:flex;gap:6px;}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 12px;border:1px solid var(--border);border-radius:16px;background:#fff;cursor:pointer;user-select:none;}
+  .chip .dau-mau{width:10px;height:10px;border-radius:50%;}
+  .chip.tat{color:var(--hint);background:var(--card2);}
+  .chip.tat .dau-mau{background:#d0d4dc !important;}
+  .bo-cuc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;}
+  .panel h3 .phu{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px;}
+  .khung-bd{position:relative;height:500px;}
+  .ghi-chu{font-size:12px;color:var(--muted);margin:8px 0 0;padding-left:18px;}
+  .ghi-chu li{margin-bottom:4px;}
+  table.bang{width:100%;border-collapse:collapse;}
+  table.bang th,table.bang td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap;}
+  table.bang th:nth-child(-n+2),table.bang td:nth-child(-n+2){text-align:left;}
+  table.bang td.stt,table.bang th.stt{text-align:center;width:36px;color:var(--muted);}
+  table.bang td.ten{white-space:normal;}
+  table.bang td.ten small{display:block;color:var(--hint);font-size:11px;line-height:1.35;margin-top:2px;}
+  table.bang td.nhat{font-weight:500 !important;color:var(--text);}
+  table.bang td.trong{color:var(--hint);}
+  table.bang tr.nhom td{background:var(--card2);color:var(--muted);font-size:12px;padding:5px 8px;}
+  table.bang td.stt:empty::after{content:'';}
+  .loi{padding:24px;color:var(--red);}
+  .it-cn{margin:0 0 8px;padding:8px 12px;border-radius:6px;background:var(--amber-bg);color:var(--amber);font-size:12px;}
+  .canh-bao{color:var(--amber);}
+  @media (max-width:1100px){.bo-cuc{grid-template-columns:1fr;}}
+</style>
+<link rel="stylesheet" href="giao-dien-1.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="dau">
+    <h2>Radar chỉ số Bán hàng</h2>
+    <div class="nguon" id="nguon"></div>
+  </div>
+  <div class="loc">
+    <div><label for="chon-thang">Kỳ (lũy kế 3 tháng đến)</label><select id="chon-thang"></select></div>
+    <div style="display:flex;align-items:center;"><label>Chi nhánh</label><div class="chips" id="chips"></div></div>
+  </div>
+  <p class="it-cn" id="it-cn" hidden>Chọn từ 2 chi nhánh trở lên để so sánh: với 1 chi nhánh, mọi chỉ số đều được 100 điểm.</p>
+  <div class="bo-cuc" id="bo-cuc">
+    <div class="panel">
+      <h3>Điểm so sánh<span class="phu" id="phu"></span></h3>
+      <div class="khung-bd"><canvas id="radar" role="img" aria-label="Biểu đồ radar chỉ số bán hàng theo chi nhánh"></canvas></div>
+    </div>
+    <div class="panel">
+      <h3>Số liệu gốc</h3>
+      <table class="bang khong-stt" id="bang"></table>
+      <ul class="ghi-chu" id="ghi-chu"></ul>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  // Chi nhánh theo chỉ tiêu HTV (như bảng 9–11 tab 2): NT gồm PR; ĐL gồm BL, ĐN; PY.
+  var CN=['NT','ĐL','PY'], MA_CT={NT:'NT','ĐL':'DL',PY:'PY'};
+  var NHOM={NT:'NT',PR:'NT','ĐL':'ĐL',BL:'ĐL','ĐN':'ĐL',PY:'PY'};
+  var MAU={NT:'#257de0',PY:'#f47230','ĐL':'#00b894'};
+  var HINH={NT:'circle',PY:'rect','ĐL':'triangle'};
+  var TEN_CN={NT:'Nha Trang (gồm PR)',PY:'Phú Yên','ĐL':'Đà Lạt (gồm BL)'};
+  var XEM_LN=new URLSearchParams(location.search).get('ln')==='1';   // quyền 'ln' do trang chính truyền (khoá client-side như ô KPI Lợi nhuận)
+  var CHI_SO=[ // id, tên, đơn vị, hướng, trần quy điểm, nhóm, cách tính
+    ['dat_ct','% đạt chỉ tiêu','%','cao',100,'Kết quả','Xe báo bán DMS ÷ chỉ tiêu HTV của 3 tháng, đếm như bảng 9–11 (chuyển chỉ tiêu, xe ngập bán nội bộ, bỏ Palisade LX3). Quy điểm chặn ở 100%.'],
+    ['ln_xe','Lợi nhuận gộp bình quân/xe','triệu đồng','cao',null,'Kết quả','(Giá bán − giá vốn − chi phí KM − hoa hồng môi giới + hỗ trợ HTV còn nhận) ÷ số xe báo bán; bỏ xe nội bộ. Số của mục Lợi nhuận, có xe tạm tính.'],
+    ['km_gb','Chi phí KM/giá bán','%','thap',null,'Chi phí','Tổng chi phí khuyến mãi ÷ tổng giá bán của xe báo bán trong kỳ; bỏ xe nội bộ.'],
+    ['ton_kho','Số ngày tồn kho bình quân','ngày','thap',null,'Chi phí','Từ ngày nhập kho đến ngày báo bán, bình quân các xe báo bán trong kỳ có đủ hai ngày.'],
+    ['xe_tvbh','Xe ký/TVBH/tháng','xe','cao',null,'Năng suất','Xe ký (ngày đặt cọc) ÷ số TVBH có ký trong kỳ ÷ 3. Đọc như mức tải: cao quá là quá tải, thấp là dư người.']
+  ].filter(function(k){ return XEM_LN || k[0]!=='ln_xe'; })
+   .map(function(k){ return {id:k[0],ten:k[1],don_vi:k[2],huong:k[3],tran:k[4],nhom:k[5],cach_tinh:k[6]}; });
+  var THAM_KHAO=[['n_bb','Xe báo bán DMS (tính chỉ tiêu)','xe'],['ct','Chỉ tiêu 3 tháng','xe'],['n_ky','Xe ký','xe'],['n_tv','Số TVBH có ký','người']];
+  var DATA=null, LN=null, KQ={}, chart, bat={NT:true,'ĐL':true,PY:true};
+  Chart.defaults.font.family='Inter, system-ui, sans-serif';
+
+  function ym(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+  function ba(th){ var y=+th.slice(0,4), m=+th.slice(5), r=[]; for(var i=2;i>=0;i--){ var d=new Date(y,m-1-i,1); r.push(ym(d)); } return r; }
+  function so(v,u){
+    if(v==null) return '—';
+    if(u==='%') return v.toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
+    if(u==='triệu đồng') return v.toLocaleString('vi-VN',{maximumFractionDigits:1});
+    return v.toLocaleString('vi-VN',{maximumFractionDigits:1});
+  }
+
+  // Tính chỉ số cho kỳ 3 tháng kết thúc ở tháng th
+  function tinh(th){
+    var ks=ba(th), out={};
+    CN.forEach(function(c){ out[c]={n_bb:0,ct:0,n_ky:0,tv:{},ln:0,n_ln:0,km:0,gb:0,ton:0,n_ton:0}; });
+    // 1. % đạt chỉ tiêu: số bảng 9–11 của trang chính
+    var P=KQ.bb;
+    if(P){ ks.forEach(function(k){ var m=+k.slice(5);
+      CN.forEach(function(c){ out[c].n_bb+=((P.bbMap[k]||{})[MA_CT[c]]||0); out[c].ct+=((P.targets[MA_CT[c]]||[])[m-1]||0); }); }); }
+    // 2. Xe ký, TVBH, tồn kho: data.json (bỏ xe ngập nước như tab 2)
+    DATA.forEach(function(r){
+      if((r.khDatCoc||'').toString().toLowerCase().indexOf('ngập nước')>=0) return;
+      var c=NHOM[(r.nguonKhach||'').trim()]; if(!c) return;
+      if(r.ngayDatCoc && ks.indexOf(r.ngayDatCoc.slice(0,7))>=0){ out[c].n_ky++; if(r.tvbh) out[c].tv[r.tvbh]=1; }
+      if(r.ngayBaoBan && ks.indexOf(r.ngayBaoBan.slice(0,7))>=0 && r.ngayNhapKho){
+        var t=(new Date(r.ngayBaoBan)-new Date(r.ngayNhapKho))/864e5;
+        if(t>=0){ out[c].ton+=t; out[c].n_ton++; }
+      }
+    });
+    // 3. Lợi nhuận, KM: loinhuan.json theo xe báo bán, bỏ xe nội bộ
+    if(LN) LN.forEach(function(x){
+      if(x.nb || !x.d || ks.indexOf(x.d.slice(0,7))<0) return;
+      var c=NHOM[x.c]; if(!c || !x.gb) return;
+      out[c].ln+=(x.gb-(x.gv||0)-(x.km||0)-(x.hh||0)+(x.ht||0)); out[c].n_ln++;
+      out[c].km+=(x.km||0); out[c].gb+=x.gb;
+    });
+    var kq={};
+    CN.forEach(function(c){ var o=out[c], nTv=Object.keys(o.tv).length;
+      kq[c]={dat_ct:o.ct?Math.round(o.n_bb/o.ct*1000)/10:null,
+        ln_xe:o.n_ln?Math.round(o.ln/o.n_ln/1e5)/10:null,
+        km_gb:o.gb?Math.round(o.km/o.gb*1000)/10:null,
+        ton_kho:o.n_ton?Math.round(o.ton/o.n_ton):null,
+        xe_tvbh:nTv?Math.round(o.n_ky/nTv/3*10)/10:null,
+        n_bb:P?o.n_bb:null, ct:P?o.ct:null, n_ky:o.n_ky, n_tv:nTv};
+    });
+    return kq;
+  }
+
+  function diem(k, vals){
+    var v=vals.map(function(x){ return x==null?null:(k.tran!=null?Math.min(x,k.tran):x); });
+    var co=v.filter(function(x){return x!=null;});
+    if(k.huong==='thap'){ var mn=Math.min.apply(null, co.filter(function(x){return x>0;}));
+      return v.map(function(x){ return x==null?null:(x>0&&isFinite(mn)?Math.round(mn/x*1000)/10:100); }); }
+    var mx=Math.max.apply(null, co.concat([0]));
+    return v.map(function(x){ return x==null||mx<=0?null:Math.round(Math.max(0,x)/mx*1000)/10; });
+  }
+  function catNhan(t){ if(t.length<=16) return t;
+    var w=t.split(' '), a='', j=0; while(j<w.length && (a+' '+w[j]).trim().length<=Math.ceil(t.length/2)+2){ a=(a+' '+w[j]).trim(); j++; }
+    return [a, w.slice(j).join(' ')]; }
+
+  function ve(){
+    var th=document.getElementById('chon-thang').value, T=tinh(th);
+    var cns=CN.filter(function(c){return bat[c];});
+    document.getElementById('it-cn').hidden=cns.length>=2;
+    document.getElementById('phu').textContent=CHI_SO.length+' chỉ số · lũy kế 3 tháng · chi nhánh tốt nhất = 100';
+    var raw=cns.map(function(c){ return CHI_SO.map(function(k){ return T[c][k.id]; }); });
+    var dz=CHI_SO.map(function(k,i){ return diem(k, raw.map(function(r){return r[i];})); });
+    var ds=cns.map(function(c,j){ return {label:c, data:CHI_SO.map(function(k,i){return dz[i][j];}), raw:raw[j],
+      borderColor:MAU[c], backgroundColor:MAU[c]+'14', borderWidth:2, pointStyle:HINH[c], pointRadius:5, pointHoverRadius:7,
+      pointBackgroundColor:MAU[c], pointBorderColor:'#fff', pointBorderWidth:2, spanGaps:false}; });
+    var nhan=CHI_SO.map(function(k,i){ return catNhan((i+1)+'. '+k.ten+(k.huong==='thap'?' ↓':'')); });
+    if(chart){ chart.data.labels=nhan; chart.data.datasets=ds; chart.update(); }
+    else chart=new Chart(document.getElementById('radar'),{type:'radar', data:{labels:nhan, datasets:ds},
+      options:{maintainAspectRatio:false, animation:{duration:250}, layout:{padding:{left:8,right:8}}, interaction:{mode:'nearest',intersect:false},
+        scales:{r:{min:0,max:100,ticks:{stepSize:20,backdropColor:'transparent',color:'#9aa1ad',font:{size:10}},
+          grid:{color:'#e6e8ee'}, angleLines:{color:'#e6e8ee'}, pointLabels:{color:'#1f2329',font:{size:12}}}},
+        plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:10,color:'#1f2329',
+            generateLabels:function(c){ return c.data.datasets.map(function(d,i){ return {text:TEN_CN[d.label], fillStyle:d.borderColor, strokeStyle:d.borderColor, pointStyle:d.pointStyle, lineWidth:2, datasetIndex:i, fontColor:'#1f2329'}; }); }},
+            onClick:function(){}},
+          tooltip:{backgroundColor:'#fff',titleColor:'#1f2329',bodyColor:'#1f2329',borderColor:'#e6e8ee',borderWidth:1,padding:10,usePointStyle:true,
+            callbacks:{title:function(it){ return it[0].label; },
+              label:function(it){ var k=CHI_SO[it.dataIndex], r=it.dataset.raw[it.dataIndex];
+                return TEN_CN[it.dataset.label]+': '+(r==null?'chưa đủ dữ liệu':so(r,k.don_vi)+(k.don_vi==='%'?'':' '+k.don_vi))+(it.raw==null?'':'  (điểm '+it.raw+')'); },
+              labelColor:function(it){ return {borderColor:it.dataset.borderColor,backgroundColor:it.dataset.borderColor}; }}}}}});
+    bang(T, cns); ghiChu(th);
+  }
+
+  function bang(T, cns){
+    var h='<thead><tr><th class="stt">STT</th><th>Chỉ số</th>'+cns.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>', nhom='';
+    CHI_SO.forEach(function(k,i){
+      if(k.nhom!==nhom){ nhom=k.nhom; h+='<tr class="nhom"><td class="stt"></td><td colspan="'+(cns.length+1)+'">'+nhom+'</td></tr>'; }
+      var v=cns.map(function(c){return T[c][k.id];}), co=v.filter(function(x){return x!=null;});
+      var tot=k.huong==='thap'?Math.min.apply(null,co):Math.max.apply(null,co);
+      h+='<tr><td class="stt">'+(i+1)+'</td><td class="ten">'+k.ten+' <span style="color:var(--hint)">('+k.don_vi+(k.huong==='thap'?', thấp là tốt':'')+')</span><small>'+k.cach_tinh+'</small></td>'+
+        v.map(function(x){ return '<td class="'+(x==null?'trong':(x===tot&&cns.length>1?'nhat':''))+'">'+so(x,k.don_vi)+'</td>'; }).join('')+'</tr>';
+    });
+    h+='<tr class="nhom"><td class="stt"></td><td colspan="'+(cns.length+1)+'">Tham khảo</td></tr>';
+    THAM_KHAO.forEach(function(k){
+      h+='<tr><td class="stt"></td><td class="ten">'+k[1]+' <span style="color:var(--hint)">('+k[2]+')</span></td>'+
+        cns.map(function(c){ var x=T[c][k[0]]; return '<td class="'+(x==null?'trong':'')+'">'+so(x,'')+'</td>'; }).join('')+'</tr>';
+    });
+    document.getElementById('bang').innerHTML=h+'</tbody>';
+  }
+
+  function ghiChu(th){
+    var ks=ba(th), g=[], nay=ym(new Date());
+    g.push('Kỳ tháng '+ks.map(function(k){return k.slice(5)+'/'+k.slice(0,4);}).join(', ')+'. Mỗi chỉ số: chi nhánh tốt nhất trong các chi nhánh đang chọn được 100 điểm; ↓ thấp là tốt (thấp nhất = 100). % đạt chỉ tiêu chặn ở 100% trước khi quy điểm. Chênh dưới khoảng 5 điểm coi như tương đương.');
+    if(ks.indexOf(nay)>=0) g.push('<span class="canh-bao">Kỳ có tháng đang chạy ('+nay.slice(5)+'/'+nay.slice(0,4)+'): số chưa đủ tháng, % đạt chỉ tiêu và xe ký/TVBH thấp hơn thực tế.</span>');
+    g.push('Chi nhánh theo nguồn khách, gộp như chỉ tiêu HTV: NT gồm PR, ĐL gồm BL và ĐN. Bỏ xe ngập nước và xe bán ngang.');
+    if(!KQ.bb) g.push('<span class="canh-bao">Mở trang qua tab 2 để có % đạt chỉ tiêu (lấy số bảng 9–11 của trang chính).</span>');
+    if(!XEM_LN) g.push('Lợi nhuận gộp chỉ hiện với người có quyền xem Lợi nhuận.');
+    document.getElementById('ghi-chu').innerHTML=g.map(function(x){return '<li>'+x+'</li>';}).join('');
+  }
+
+  // Số chỉ tiêu: lấy từ trang chính (cùng thư mục, cùng nguồn) để khớp bảng 9–11
+  function layBB(){ try{ var f=parent!==window&&parent.getRadarBH; return f?f():null; }catch(e){ return null; } }
+  function cho(n){ return new Promise(function(ok){ (function lap(i){ var x=layBB(); if(x||i>=n) ok(x); else setTimeout(function(){lap(i+1);},500); })(0); }); }
+
+  Promise.all([
+    fetch('data.json?v='+Date.now()).then(function(r){ if(!r.ok) throw new Error('data.json '+r.status); return r.json(); }),
+    fetch('loinhuan.json?v='+Date.now()).then(function(r){ return r.ok?r.json():null; }).catch(function(){return null;}),   // chi phí KM lấy từ đây (có định mức tạm tính); trục Lợi nhuận chỉ vẽ khi XEM_LN
+    cho(20)
+  ]).then(function(a){
+    DATA=a[0].records||[]; LN=a[1]&&a[1].bb?a[1].bb.xe:null; KQ.bb=a[2];
+    document.getElementById('nguon').textContent='Dữ liệu bán hàng cập nhật '+(a[0].updated_vn||'')+(LN?' · chi phí KM, lợi nhuận '+a[1].bb.updated:'');
+    var sel=document.getElementById('chon-thang'), nay=new Date(), ks=[];
+    for(var d=new Date(2026,2,1); d<=nay; d=new Date(d.getFullYear(),d.getMonth()+1,1)) ks.push(ym(d));
+    ks.reverse();
+    sel.innerHTML=ks.map(function(k){ var b=ba(k); return '<option value="'+k+'">T'+(+b[0].slice(5))+'–T'+(+k.slice(5))+'/'+k.slice(0,4)+(k===ym(nay)?' (đang chạy)':'')+'</option>'; }).join('');
+    if(ks.length>1) sel.value=ks[1];   // mặc định: kỳ kết thúc ở tháng đã đủ
+    sel.onchange=ve;
+    var chips=document.getElementById('chips');
+    CN.forEach(function(c){
+      var el=document.createElement('span'); el.className='chip'; el.setAttribute('role','button'); el.setAttribute('aria-pressed','true');
+      el.innerHTML='<span class="dau-mau" style="background:'+MAU[c]+'"></span>'+c;
+      el.onclick=function(){ var dem=CN.filter(function(x){return bat[x];}).length; if(bat[c]&&dem<=1) return;
+        bat[c]=!bat[c]; el.classList.toggle('tat',!bat[c]); el.setAttribute('aria-pressed',bat[c]); ve(); };
+      chips.appendChild(el);
+    });
+    ve();
+  }).catch(function(e){ document.getElementById('bo-cuc').innerHTML='<div class="loi">Không tải được dữ liệu ('+e.message+').</div>'; });
+})();
+</script>
+</body>
+</html>
