@@ -106,3 +106,7 @@ Chỉ áp cho model Creta, xử lý ngay lúc đọc dữ liệu bằng `_crNorm
 - Tên phiên bản KCK (HTV) cũng bỏ FACELIFT trong `_kckSanitize()` và trong `KCK_DATA` dự phòng, để `_kckColorsFor()` vẫn khớp. Từ 02/11/2026 KCK có Creta CKD (mã model `SU2ID-CKD`): phiên bản ghi thêm đuôi " CKD" ngay khi lập `kck.json` để khớp phiên bản CKD trên trang; Creta mã `-CBU` giữ tên không đuôi.
 - Chữ "CKD" trong tên phiên bản hiện **xanh đậm** qua `_pbHtml()`. Chỉ dùng khi ghép vào HTML, không dùng trong `<option>`, title hay khoá so khớp.
 - Mảng đặt hàng (`DAT_HANG_ORDERS*`) phải dùng tên đã chuẩn hoá: '1.5 ĐẶC BIỆT', '1.5 N LINE', '1.5 N LINE CKD'.
+
+## "Giá & hỗ trợ HTV" (`renderGiaHT()`, thêm 24/12/2026)
+
+Ô KPI ngay sau nhóm Chi tiết TK/SX 2025/Tồn >60 ngày/Xe Nhà máy (anh Khanh chọn vị trí). Bấm mở bảng 3 nhóm: xe SX 2026 & Tucson 2025 nhóm Nam Trung Bộ (giá khuyến nghị, hỗ trợ, giá trừ hỗ trợ), xe tồn kho trước 01/12 (toàn quốc), Palisade LX3 (giá HTV bán đại lý). Dữ liệu hardcode `GIA_HT_HTV`, cập nhật tay hằng tháng (xem `docs/cap-nhat-thu-cong.md`). Không phụ thuộc bộ lọc kho/năm.

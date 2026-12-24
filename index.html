@@ -4193,8 +4193,70 @@ function mkStats(totS,totB,totL,totD,totDaPhan){
     +`<div class="stat clickable${typeFilter==='nhamay'?' active-filter':''}" onclick="toggleType('nhamay')" style="border-radius:0;border:none;border-left:3px solid ${typeFilter==='nhamay'?'#0d7c66':'transparent'};background:${typeFilter==='nhamay'?'#e6faf5':'#fff'}"><div class="stat-label" style="display:flex;align-items:center;gap:4px;color:#0d7c66">Xe Nhà máy${typeFilter==='nhamay'?'<span class="pulse-dot" style="background:#0d7c66"></span>':''}</div><div class="stat-num" style="color:#0d7c66">${totNM}</div></div>`
     +'</div>'
     +'<div class="stat-sep"></div>'
+    +`<div class="stat clickable${typeFilter==='giaht'?' active-filter':''}" onclick="toggleType('giaht')" title="Giá bán lẻ khuyến nghị và mức hỗ trợ HTV tháng hiện hành" style="border-left:3px solid ${typeFilter==='giaht'?'#b45309':'transparent'};background:${typeFilter==='giaht'?'#fffbeb':'#fff'}"><div class="stat-label" style="display:flex;align-items:center;gap:4px;color:#b45309">Giá & hỗ trợ HTV${typeFilter==='giaht'?'<span class="pulse-dot" style="background:#b45309"></span>':''}</div><div class="stat-num" style="font-size:13px;color:#b45309;font-weight:600">${GIA_HT_HTV.thang}</div></div>`
+    +'<div class="stat-sep"></div>'
     +'<div class="stat clickable" id="btn-gsheet" onclick="fetchGSheet()" title="Bấm để cập nhật dữ liệu mới nhất" style="min-width:110px;cursor:pointer"><div class="stat-label">Cập nhật</div><div id="stat-timestamp" style="font-size:10px;font-weight:400;color:#999;margin-top:3px;line-height:1.3">'+fmtMod+'</div><div id="stat-timeago" style="font-size:14px;font-weight:500;color:'+timeAgoColor(fileLastModified)+';margin-top:2px">'+timeAgoStr(fileLastModified)+'</div></div>'
     +'</div>';
+}
+
+// ═══════════════════════════════════════════════════════════
+// GIÁ KHUYẾN NGHỊ & HỖ TRỢ HTV (ô KPI sau "Xe Nhà máy", thêm 24/12/2026 theo anh Khanh)
+// Cập nhật tay mỗi tháng theo công văn HTV (xem docs/cap-nhat-thu-cong.md).
+// Đơn vị: triệu đồng, đã gồm VAT. gia=null: chưa có giá khuyến nghị trong dữ liệu.
+// ═══════════════════════════════════════════════════════════
+var GIA_HT_HTV={
+  thang:'T12/2026', hetHan:'31/12/2026',
+  nguon:'Giá bán lẻ khuyến nghị: CV 38/2026/CV-HTV (11/06/2026), Tucson Hybrid CV 139/2026, Palisade LX3 CV 125 & 126/2026. Hỗ trợ: CV 165/2026/CV-HTV (03/12/2026).',
+  nhom:[
+    {ten:'Xe SX 2026 & Tucson 2025 — nhóm Nam Trung Bộ & ĐNB (Khánh Hòa, Lâm Đồng, Đắk Lắk…)', cotHT:'Hỗ trợ HTV', dong:[
+      ['Accent','1.5 MT',439,40],['Accent','1.5 AT',489,40],['Accent','1.5 AT Đặc biệt',529,40],['Accent','1.5 AT Cao cấp',569,40],
+      ['Creta','Tiêu chuẩn FL',599,35],['Creta','Đặc biệt FL',659,55],['Creta','Cao cấp FL',705,45],['Creta','N Line FL',715,50],
+      ['Stargazer','Tiêu chuẩn',489,20],['Stargazer','Đặc biệt FL 2026',569,30],['Stargazer','Cao cấp FL 2026',615,20],
+      ['Tucson','2.0 Xăng Tiêu chuẩn',769,45],['Tucson','2.0 Xăng Đặc biệt',859,55],['Tucson','1.6 Turbo',979,45],['Tucson','N Line',989,45]
+    ]},
+    {ten:'Xe tồn kho tại đại lý trước 01/12/2026 — toàn quốc (hỗ trợ thực tế = mức T12 − phần đã giảm vào giá bán buôn khi xuất xe)', cotHT:'Hỗ trợ HTV', dong:[
+      ['Tucson Hybrid FWD','Mọi năm SX',1089,52.954,'HTV cho bán lẻ 999 (email 04/12, số lượng có hạn)'],
+      ['Palisade LX2','Exclusive 6, 7 chỗ (mọi năm SX)',null,30],
+      ['Stargazer 2025','X',null,69],['Stargazer 2025','X Cao cấp',null,79],
+      ['Santa Fe 2025','2.5 Prestige, Turbo Calligraphy',null,120],
+      ['Grand i10 Sedan 2025','1.2 AT, AT Tiêu chuẩn',null,15]
+    ]},
+    {ten:'Palisade LX3 Hybrid — giá HTV bán đại lý (chương trình CV 125 & 126 đến 25/12/2026)', cotHT:'Giá HTV bán ĐL', laGiaDL:true, dong:[
+      ['Palisade LX3','Prestige 8 chỗ',1499,1427.6],['Palisade LX3','Calligraphy 8 chỗ',1689,1608.6],['Palisade LX3','Calligraphy 7 chỗ',1699,1618.1]
+    ]}
+  ]
+};
+function renderGiaHT(){
+  var d=GIA_HT_HTV;
+  function so(v){return v===null||v===undefined?'<span style="color:#aaa;font-weight:400">chưa có</span>':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:3});}
+  var td='padding:7px 10px;border-bottom:1px solid #f0f0f0;';
+  var tdSo=td+'text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;';
+  var html='<div class="sec-title">Giá bán lẻ khuyến nghị & hỗ trợ HTV — '+d.thang+' <span style="font-weight:400;font-size:11px;color:var(--muted)">(triệu đồng, đã gồm VAT · chương trình hết hạn '+d.hetHan+')</span></div>';
+  d.nhom.forEach(function(g){
+    var span={};g.dong.forEach(function(r){span[r[0]]=(span[r[0]]||0)+1;});
+    var prev='',body='';
+    g.dong.forEach(function(r,i){
+      var modelTd='';
+      if(r[0]!==prev){modelTd='<td class="model" rowspan="'+span[r[0]]+'" style="'+td+'vertical-align:middle;border-right:1px solid #e8e8e8;font-weight:600;white-space:nowrap">'+r[0]+'</td>';prev=r[0];}
+      var conLai=(!g.laGiaDL&&r[2]!==null)?Math.round((r[2]-r[3])*1000)/1000:null;
+      body+='<tr><td style="'+td+'color:#aaa;font-size:11px">'+(i+1)+'</td>'+modelTd
+        +'<td style="'+td+'">'+r[1]+(r[4]?'<div style="font-size:10.5px;color:var(--muted)">'+r[4]+'</div>':'')+'</td>'
+        +'<td style="'+tdSo+'">'+so(r[2])+'</td>'
+        +'<td style="'+tdSo+'font-weight:700;color:#0d7c66">'+so(r[3])+'</td>'
+        +(g.laGiaDL?'':'<td style="'+tdSo+'color:#555">'+(conLai===null?'—':so(conLai))+'</td>')
+        +'</tr>';
+    });
+    html+='<div style="font-size:12px;font-weight:600;margin:14px 0 6px">'+g.ten+'</div>'
+      +'<div class="table-wrap"><div class="table-scroll"><table><thead><tr>'
+      +'<th style="width:36px">STT</th><th>Model</th><th>Phiên bản</th><th style="text-align:right;white-space:nowrap">Giá khuyến nghị</th><th style="text-align:right;white-space:nowrap">'+g.cotHT+'</th>'
+      +(g.laGiaDL?'':'<th style="text-align:right;white-space:nowrap">Giá trừ hỗ trợ</th>')
+      +'</tr></thead><tbody>'+body+'</tbody></table></div></div>';
+  });
+  html+='<div style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6">'
+    +'* Hỗ trợ HTV là mức giảm giá bán buôn/thưởng cho đại lý, không phải giảm giá cho khách; "Giá trừ hỗ trợ" chỉ để tham khảo.<br>'
+    +'* Điều kiện: báo bán lẻ DMS, xuất hóa đơn trong tháng, khai báo hợp đồng CRM trong ngày ký; mức theo nhóm tỉnh của địa chỉ khách trên hóa đơn.<br>'
+    +'* '+d.nguon+' Chi tiết: tab 6.1 Chính sách HTV.</div>';
+  return html;
 }
 
 function setCHDKho(k){window._chuaHDKho=k;renderHH();}
@@ -4639,6 +4701,11 @@ function renderHH(){
     bodyContent=renderDatHang();
     document.getElementById('hh-content').innerHTML=mkStats(totS,totB,totL,totD,totDaPhan)+mkHHFilters()+bodyContent;
     setTimeout(initResizers,0);
+    return;
+  }
+  if(typeFilter==='giaht'){
+    bodyContent=renderGiaHT();
+    document.getElementById('hh-content').innerHTML=mkStats(totS,totB,totL,totD,totDaPhan)+mkHHFilters()+bodyContent;
     return;
   }
   if(typeFilter==='chuaGiao'){
