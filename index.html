@@ -4229,10 +4229,12 @@ var GIA_HT_HTV={
 function renderGiaHT(){
   var d=GIA_HT_HTV;
   function so(v){return v===null||v===undefined?'<span style="color:#aaa;font-weight:400">chưa có</span>':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:3});}
-  var td='padding:7px 10px;border-bottom:1px solid #f0f0f0;';
+  var td='padding:3px 8px;border-bottom:1px solid #f0f0f0;font-size:12px;line-height:1.35;';
   var tdSo=td+'text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;';
-  var html='<div class="sec-title">Giá bán lẻ khuyến nghị & hỗ trợ HTV — '+d.thang+' <span style="font-weight:400;font-size:11px;color:var(--muted)">(triệu đồng, đã gồm VAT · chương trình hết hạn '+d.hetHan+')</span></div>';
+  var html='<style>table.giaht th{padding:4px 8px!important;font-size:11.5px}</style><div class="sec-title">Giá bán lẻ khuyến nghị & hỗ trợ HTV — '+d.thang+' <span style="font-weight:400;font-size:11px;color:var(--muted)">(triệu đồng, đã gồm VAT · chương trình hết hạn '+d.hetHan+')</span></div>';
+  var khoi=[];
   d.nhom.forEach(function(g){
+    var gh='';
     var span={};g.dong.forEach(function(r){span[r[0]]=(span[r[0]]||0)+1;});
     var prev='',body='';
     g.dong.forEach(function(r,i){
@@ -4240,18 +4242,21 @@ function renderGiaHT(){
       if(r[0]!==prev){modelTd='<td class="model" rowspan="'+span[r[0]]+'" style="'+td+'vertical-align:middle;border-right:1px solid #e8e8e8;font-weight:600;white-space:nowrap">'+r[0]+'</td>';prev=r[0];}
       var conLai=(!g.laGiaDL&&r[2]!==null)?Math.round((r[2]-r[3])*1000)/1000:null;
       body+='<tr><td style="'+td+'color:#aaa;font-size:11px">'+(i+1)+'</td>'+modelTd
-        +'<td style="'+td+'">'+r[1]+(r[4]?'<div style="font-size:10.5px;color:var(--muted)">'+r[4]+'</div>':'')+'</td>'
+        +'<td style="'+td+'">'+r[1]+(r[4]?' <span style="font-size:10.5px;color:var(--muted)">· '+r[4]+'</span>':'')+'</td>'
         +'<td style="'+tdSo+'">'+so(r[2])+'</td>'
         +'<td style="'+tdSo+'font-weight:700;color:#0d7c66">'+so(r[3])+'</td>'
         +(g.laGiaDL?'':'<td style="'+tdSo+'color:#555">'+(conLai===null?'—':so(conLai))+'</td>')
         +'</tr>';
     });
-    html+='<div style="font-size:12px;font-weight:600;margin:14px 0 6px">'+g.ten+'</div>'
-      +'<div class="table-wrap"><div class="table-scroll"><table><thead><tr>'
+    gh+='<div style="font-size:12px;font-weight:600;margin:10px 0 4px;max-width:560px">'+g.ten+'</div>'
+      +'<div class="table-wrap" style="display:inline-block;max-width:100%"><div class="table-scroll"><table class="giaht" style="width:auto"><thead><tr>'
       +'<th style="width:36px">STT</th><th>Model</th><th>Phiên bản</th><th style="text-align:right;white-space:nowrap">Giá khuyến nghị</th><th style="text-align:right;white-space:nowrap">'+g.cotHT+'</th>'
       +(g.laGiaDL?'':'<th style="text-align:right;white-space:nowrap">Giá trừ hỗ trợ</th>')
       +'</tr></thead><tbody>'+body+'</tbody></table></div></div>';
+    khoi.push(gh);
   });
+  // Nhóm 1 bên trái, nhóm 2–3 xếp chồng bên phải (gọn trên màn hình rộng, tự xuống dòng khi hẹp)
+  html+='<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start"><div>'+khoi[0]+'</div><div>'+khoi.slice(1).join('')+'</div></div>';
   html+='<div style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6">'
     +'* Hỗ trợ HTV là mức giảm giá bán buôn/thưởng cho đại lý, không phải giảm giá cho khách; "Giá trừ hỗ trợ" chỉ để tham khảo.<br>'
     +'* Điều kiện: báo bán lẻ DMS, xuất hóa đơn trong tháng, khai báo hợp đồng CRM trong ngày ký; mức theo nhóm tỉnh của địa chỉ khách trên hóa đơn.<br>'
