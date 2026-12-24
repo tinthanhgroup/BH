@@ -1,5 +1,5 @@
 {
-  "updated_vn": "23/12/2026 09:30",
+  "updated_vn": "24/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -247,6 +247,10 @@
   ],
   "thay_doi": [
     {
+      "ngay": "2026-12-24",
+      "noi_dung": "Không có KM mới, đổi hay hết hạn. 8 nguồn A/B Khánh Hòa đọc lại không đổi; VinFast gia hạn 9% đến 31/12 vẫn chưa có hãng, báo chí xác nhận (TVBH Khúc Anh 23/12 nói trong video VF3 \"chương trình… kết thúc 19 tháng 12\", nhận giọng tự động, ngược với poster gia hạn 20/12). TikTok: 7 video mới, không video nào nêu giá đối thủ đang theo dõi."
+    },
+    {
       "ngay": "2026-12-23",
       "noi_dung": "Không có KM mới, đổi hay hết hạn. 8 nguồn A/B Khánh Hòa đọc lại không đổi; VinFast gia hạn 9% đến 31/12 vẫn chưa có hãng, báo chí xác nhận. TikTok: TVBH Sang Toyota (22/12) chào Veloz Cross \"Hỗ trợ hơn 100 triệu\", lãi 0% 2 năm, tặng bảo hiểm + phụ kiện; TVBH Mỹ Quyên Ford (22/12, nghe từ video) Territory ưu đãi tháng 12 \"lên tới 100% lệ phí trước bạ\" + phụ kiện, bảo hiểm."
     },
@@ -361,10 +365,6 @@
     {
       "ngay": "2026-11-21",
       "noi_dung": "Không có KM mới, đổi hay hết hạn"
-    },
-    {
-      "ngay": "2026-11-20",
-      "noi_dung": "Mitsubishi (hãng) chương trình mới đăng 19/11: giảm trực tiếp 1% giá bán lẻ đề xuất cho bác sĩ, giáo viên, công an, quân đội, nhà báo, KOL/KOC, khách sạn từ 4 sao, mọi dòng xe (Destinator, Xforce, Xpander), không ghi hạn, có thể không cộng dồn KM khác. Đối thủ khác không đổi."
     }
   ],
   "nguon": [
@@ -373,49 +373,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-23"
+      "ngay": "2026-12-24"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-23"
+      "ngay": "2026-12-24"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-23"
+      "ngay": "2026-12-24"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-23"
+      "ngay": "2026-12-24"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-23"
+      "ngay": "2026-12-24"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-23"
+      "ngay": "2026-12-24"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-23"
+      "ngay": "2026-12-24"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -436,7 +436,7 @@
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-23"
+      "ngay": "2026-12-24"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
