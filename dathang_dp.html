@@ -13,7 +13,7 @@ body{display:flex;flex-direction:column;}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue);}
 .dau .sub{font-size:12px;color:var(--muted);margin-left:auto;}
 #v1{flex:1;min-height:0;} #v1 iframe{width:100%;height:100%;border:none;display:block;}
-#v2,#v3,#v0,#v4{flex:1;min-height:0;overflow:auto;display:none;}
+#v2,#v3,#v0,#v4,#v5{flex:1;min-height:0;overflow:auto;display:none;}
 .tt{display:inline-block;padding:1px 8px;border-radius:9px;font-size:11.5px;border:1px solid var(--border);white-space:nowrap;}
 .tt.kho{background:#FBE5D6;border-color:#F4C7A8;} .tt.lxx{background:#F2F2F2;} .tt.phan{background:#E8F0E8;border-color:#C8DCC8;}
 .wrap{padding:12px 18px 24px;}
@@ -31,6 +31,10 @@ ul.ds,ol.ds{margin:0 0 8px;padding-left:20px;font-size:12.5px;line-height:1.6;}
 .g2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-bottom:12px;}
 .g2 .panel{margin-bottom:0;}
 .table-wrap{overflow-x:auto;}
+#cgp .sec-title{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:10px;}
+#cgp .table-scroll{overflow-x:auto;}
+#cgp .table-wrap{margin-bottom:14px;}
+#cgp thead th{background:#fff;color:#111;border-bottom:1px solid var(--border);font-size:12.5px;}
 @media (max-width:1100px){.g2{grid-template-columns:1fr;} .kpi-row{grid-template-columns:repeat(2,1fr)!important;}}
 .hk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
 .vd td:first-child{width:34px;} .vd td{vertical-align:top;} .vd td b{color:var(--blue);}
@@ -46,6 +50,7 @@ a.lk{color:var(--blue);cursor:pointer;text-decoration:underline;}
 <button class="chip" data-v="v4">Kế hoạch 2027 gửi HTV</button>
 <button class="chip" data-v="v2">2. Đặt hàng gộp T12 + T1 (nội bộ BGĐ)</button>
 <button class="chip" data-v="v3">3. LX3 cần báo bán tháng 12</button>
+<button class="chip" data-v="v5">4. Xe chưa báo cáo DMS</button>
 <span class="sub">13:00–17:00 tại Hyundai Nha Trang · kết quả 11 tháng, KH T12/Q4, định hướng 2027</span></div>
 <div id="v1"><iframe src="hop_htv.html" title="Kết quả và kế hoạch"></iframe></div>
 <div id="v0"><div class="wrap">
@@ -89,6 +94,10 @@ a.lk{color:var(--blue);cursor:pointer;text-decoration:underline;}
 </div>
 <details class="panel"><summary id="lx3bs">Đang chờ HTV giao (BO)</summary><div class="table-wrap" style="margin-top:6px"><table><thead><tr><th class="stt">STT</th><th>Đại lý</th><th>Phiên bản</th><th>Màu</th><th>Ngày XN đơn</th><th>Khách</th></tr></thead><tbody id="lx3o"></tbody></table></div>
 <p class="note">Email 22/12: HTV mapvin hằng ngày; xe nào chưa sẵn sàng báo bán ngay trong tháng 12 thì báo QLBH để HTV điều cho khách tiên phong khác.</p></details>
+</div></div>
+<div id="v5"><div class="wrap">
+<div class="panel" id="cgp"><p class="muted">Đang tải…</p></div>
+<p class="note">Bảng lấy trực tiếp từ tab Hàng hóa (trang chính), cùng dữ liệu và cách tính, nên số luôn khớp; lọc nguồn xe ở đây không đổi bộ lọc bên tab Hàng hóa.</p>
 </div></div>
 <div id="v2"><div class="wrap">
 <div class="hdr"><div><h2 style="margin:0;font-size:18px;display:inline">Đặt hàng gộp tháng 12 và tháng 1</h2>
@@ -139,9 +148,21 @@ a.lk{color:var(--blue);cursor:pointer;text-decoration:underline;}
 <script>
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
-  ['v1','v0','v4','v2','v3'].forEach(v=>document.getElementById(v).style.display=(v===b.dataset.v?'block':'none'));
+  ['v1','v0','v4','v2','v3','v5'].forEach(v=>document.getElementById(v).style.display=(v===b.dataset.v?'block':'none'));
   if(b.dataset.v==='v3') napLX3();
+  if(b.dataset.v==='v5') napCG();
 });
+// Mục 4 (24/12/2026, anh Khanh): bảng "Xe chưa báo cáo DMS" của tab Hàng hóa, gọi renderChuaGiao() của trang cha (cùng dữ liệu, cùng quyền xem cột 8–11)
+var _cgK=null;
+function setCGKho(k){ _cgK=k; napCG(); }
+function napCG(){
+  var el=document.getElementById('cgp'), P=null;
+  try{ P=window.parent!==window? window.parent : null; if(P&&!P.renderChuaGiao) P=null; }catch(e){ P=null; }
+  if(!P){ el.innerHTML='<p class="muted">Mở trang này từ tab 2.5 trên trang BH để xem bảng.</p>'; return; }
+  var cu=P._chuaGiaoKho; P._chuaGiaoKho=_cgK;
+  try{ el.innerHTML=P.renderChuaGiao(); }catch(e){ el.innerHTML='<p class="muted">Chưa tải được dữ liệu, thử lại sau ít giây.</p>'; }
+  P._chuaGiaoKho=cu;
+}
 // Mục 3: LX3 = Palisade có chữ HYBRID trong phiên bản (anh Khanh 24/12/2026); bỏ xe mua ngang (KHÁC)
 var _lx3=false;
 function d8(s){ if(!s) return ''; var m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/); return m? m[3]+'/'+m[2] : s; }
