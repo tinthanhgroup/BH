@@ -4221,8 +4221,8 @@ var GIA_HT_HTV={
       ['Santa Fe 2025','2.5 Prestige, Turbo Calligraphy',null,120],
       ['Grand i10 Sedan 2025','1.2 AT, AT Tiêu chuẩn',null,15]
     ]},
-    {ten:'Palisade LX3 Hybrid — giá HTV bán đại lý (chương trình CV 125 & 126 đến 25/12/2026)', cotHT:'Giá HTV bán ĐL', laGiaDL:true, dong:[
-      ['Palisade LX3','Prestige 8 chỗ',1499,1427.6],['Palisade LX3','Calligraphy 8 chỗ',1689,1608.6],['Palisade LX3','Calligraphy 7 chỗ',1699,1618.1]
+    {ten:'Palisade LX3 Hybrid — giá bán lẻ khuyến nghị (CV 125 & 126/2026)', chiGia:true, dong:[
+      ['Palisade LX3','Prestige 8 chỗ',1499],['Palisade LX3','Calligraphy 8 chỗ',1689],['Palisade LX3','Calligraphy 7 chỗ',1699]
     ]}
   ]
 };
@@ -4240,18 +4240,18 @@ function renderGiaHT(){
     g.dong.forEach(function(r,i){
       var modelTd='';
       if(r[0]!==prev){modelTd='<td class="model" rowspan="'+span[r[0]]+'" style="'+td+'vertical-align:middle;border-right:1px solid #e8e8e8;font-weight:600;white-space:nowrap">'+r[0]+'</td>';prev=r[0];}
-      var conLai=(!g.laGiaDL&&r[2]!==null)?Math.round((r[2]-r[3])*1000)/1000:null;
+      var conLai=(!g.chiGia&&r[2]!==null)?Math.round((r[2]-r[3])*1000)/1000:null;
       body+='<tr><td style="'+td+'color:#aaa;font-size:11px">'+(i+1)+'</td>'+modelTd
         +'<td style="'+td+'">'+r[1]+(r[4]?' <span style="font-size:10.5px;color:var(--muted)">· '+r[4]+'</span>':'')+'</td>'
         +'<td style="'+tdSo+'">'+so(r[2])+'</td>'
-        +'<td style="'+tdSo+'font-weight:700;color:#0d7c66">'+so(r[3])+'</td>'
-        +(g.laGiaDL?'':'<td style="'+tdSo+'color:#555">'+(conLai===null?'—':so(conLai))+'</td>')
+        +(g.chiGia?'':'<td style="'+tdSo+'font-weight:700;color:#0d7c66">'+so(r[3])+'</td>')
+        +(g.chiGia?'':'<td style="'+tdSo+'color:#555">'+(conLai===null?'—':so(conLai))+'</td>')
         +'</tr>';
     });
     gh+='<div style="font-size:12px;font-weight:600;margin:10px 0 4px;max-width:560px">'+g.ten+'</div>'
       +'<div class="table-wrap" style="display:inline-block;max-width:100%"><div class="table-scroll"><table class="giaht" style="width:auto"><thead><tr>'
-      +'<th style="width:36px">STT</th><th>Model</th><th>Phiên bản</th><th style="text-align:right;white-space:nowrap">Giá khuyến nghị</th><th style="text-align:right;white-space:nowrap">'+g.cotHT+'</th>'
-      +(g.laGiaDL?'':'<th style="text-align:right;white-space:nowrap">Giá trừ hỗ trợ</th>')
+      +'<th style="width:36px">STT</th><th>Model</th><th>Phiên bản</th><th style="text-align:right;white-space:nowrap">Giá khuyến nghị</th>'+(g.chiGia?'':'<th style="text-align:right;white-space:nowrap">'+g.cotHT+'</th>')
+      +(g.chiGia?'':'<th style="text-align:right;white-space:nowrap">Giá trừ hỗ trợ</th>')
       +'</tr></thead><tbody>'+body+'</tbody></table></div></div>';
     khoi.push(gh);
   });
