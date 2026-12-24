@@ -4214,8 +4214,8 @@ var GIA_HT_HTV={
       ['Stargazer','Tiêu chuẩn',489,20],['Stargazer','Đặc biệt FL 2026',569,30],['Stargazer','Cao cấp FL 2026',615,20],
       ['Tucson','2.0 Xăng Tiêu chuẩn',769,45],['Tucson','2.0 Xăng Đặc biệt',859,55],['Tucson','1.6 Turbo',979,45],['Tucson','N Line',989,45]
     ]},
-    {ten:'Xe tồn kho tại đại lý trước 01/12/2026 — toàn quốc (hỗ trợ thực tế = mức T12 − phần đã giảm vào giá bán buôn khi xuất xe)', cotHT:'Hỗ trợ HTV', dong:[
-      ['Tucson Hybrid FWD','Mọi năm SX',1089,52.954,'HTV cho bán lẻ 999 (email 04/12, số lượng có hạn)'],
+    {ten:'Xe tồn kho tại đại lý trước 01/12/2026 — toàn quốc (hỗ trợ thực tế = mức T12 − phần đã giảm khi xuất xe)', cotHT:'Hỗ trợ HTV', dong:[
+      ['Tucson Hybrid FWD','Mọi năm SX',1089,52.954],
       ['Palisade LX2','Exclusive 6, 7 chỗ (mọi năm SX)',null,30],
       ['Stargazer 2025','X',null,69],['Stargazer 2025','X Cao cấp',null,79],
       ['Santa Fe 2025','2.5 Prestige, Turbo Calligraphy',null,120],
@@ -4231,6 +4231,15 @@ function renderGiaHT(){
   function so(v){return v===null||v===undefined?'<span style="color:#aaa;font-weight:400">chưa có</span>':Number(v).toLocaleString('vi-VN',{maximumFractionDigits:3});}
   var td='padding:3px 8px;border-bottom:1px solid #f0f0f0;font-size:12px;line-height:1.35;';
   var tdSo=td+'text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;';
+  // Thời gian bảo lãnh LC: dùng chung getLCBaoLanh() (như cột "Hiệu lực LC" ở Chi tiết tồn kho), quy tên model của bảng này về tên model dữ liệu
+  function lc(r){
+    var m=r[0],pb=r[1];
+    if(/^Grand i10 Sedan/.test(m)){m='Grand i10';pb='Sedan '+pb;}
+    else if(/^Santa Fe/.test(m)) m='Santafe';
+    else m=m.replace(/ (2025|LX2|LX3|Hybrid.*)$/,'');
+    if(m==='Stargazer'&&/^X\b/.test(pb)) pb='X '+pb;
+    var v=getLCBaoLanh(m,pb); return v==='—'?v:v.replace('n',' ngày');
+  }
   var html='<style>table.giaht th{padding:4px 8px!important;font-size:11.5px}</style><div class="sec-title">Giá bán lẻ khuyến nghị & hỗ trợ HTV — '+d.thang+' <span style="font-weight:400;font-size:11px;color:var(--muted)">(triệu đồng, đã gồm VAT · chương trình hết hạn '+d.hetHan+')</span></div>';
   var khoi=[];
   d.nhom.forEach(function(g){
@@ -4246,12 +4255,14 @@ function renderGiaHT(){
         +'<td style="'+tdSo+'">'+so(r[2])+'</td>'
         +(g.chiGia?'':'<td style="'+tdSo+'font-weight:700;color:#0d7c66">'+so(r[3])+'</td>')
         +(g.chiGia?'':'<td style="'+tdSo+'color:#555">'+(conLai===null?'—':so(conLai))+'</td>')
+        +'<td style="'+td+'text-align:center;white-space:nowrap;color:#555">'+lc(r)+'</td>'
         +'</tr>';
     });
     gh+='<div style="font-size:12px;font-weight:600;margin:10px 0 4px;max-width:560px">'+g.ten+'</div>'
       +'<div class="table-wrap" style="display:inline-block;max-width:100%"><div class="table-scroll"><table class="giaht" style="width:auto"><thead><tr>'
       +'<th style="width:36px">STT</th><th>Model</th><th>Phiên bản</th><th style="text-align:right;white-space:nowrap">Giá khuyến nghị</th>'+(g.chiGia?'':'<th style="text-align:right;white-space:nowrap">'+g.cotHT+'</th>')
       +(g.chiGia?'':'<th style="text-align:right;white-space:nowrap">Giá trừ hỗ trợ</th>')
+      +'<th style="text-align:center;white-space:nowrap">Bảo lãnh LC</th>'
       +'</tr></thead><tbody>'+body+'</tbody></table></div></div>';
     khoi.push(gh);
   });
@@ -4259,6 +4270,7 @@ function renderGiaHT(){
   html+='<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start"><div>'+khoi[0]+'</div><div>'+khoi.slice(1).join('')+'</div></div>';
   html+='<div style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6">'
     +'* Hỗ trợ HTV là mức giảm giá bán buôn/thưởng cho đại lý, không phải giảm giá cho khách; "Giá trừ hỗ trợ" chỉ để tham khảo.<br>'
+    +'* Tucson Hybrid: HTV cho bán lẻ 999 triệu/xe (email 04/12/2026, số lượng có hạn).<br>'
     +'* Điều kiện: báo bán lẻ DMS, xuất hóa đơn trong tháng, khai báo hợp đồng CRM trong ngày ký; mức theo nhóm tỉnh của địa chỉ khách trên hóa đơn.<br>'
     +'* '+d.nguon+' Chi tiết: tab 6.1 Chính sách HTV.</div>';
   return html;
