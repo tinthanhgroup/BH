@@ -192,7 +192,7 @@ function ngay(s){ var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function napLX3(){
   if(_lx3) return; _lx3=true;
-  fetch('https://raw.githubusercontent.com/tinthanhgroup/BH/main/data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
     var rs=(d.records||[]).filter(r=>/palisade/i.test(r.model||'') && /hybrid/i.test(r.phienBan||'') && !r.baoCaoDMS && r.daiLyDatHang!=='KHÁC');
     var od={'NT':1,'ĐL':2,'PY':3}, ot={'Xe đã về kho':1,'Đã bán':2,'LXX':3,'Chờ XN':4};
     var nhan=rs.filter(r=>ot[r.trangThai]).sort((a,b)=>(od[a.daiLyDatHang]||9)-(od[b.daiLyDatHang]||9)||ot[a.trangThai]-ot[b.trangThai]||String(a.ngayNhapKho||a.ngayXacNhanDH).localeCompare(String(b.ngayNhapKho||b.ngayXacNhanDH)));

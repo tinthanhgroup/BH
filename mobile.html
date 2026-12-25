@@ -229,7 +229,7 @@ body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--te
 <div class="toast" id="toast"></div>
 
 <script>
-var GSHEET_URL = 'https://raw.githubusercontent.com/tinthanhgroup/BH/main/data.json';
+var GSHEET_URL = 'data.json';
 var AUTH_URL = 'https://script.google.com/macros/s/AKfycbz5XXcYQyqc2VlQBLN9R2v5bAKTVcj7JL4VV6QBHUklmJkTV9cuuiqxQLtUzDI5W9T6/exec';
 
 function logMobileView(){
@@ -324,7 +324,7 @@ function _kckSanitize(j){
   return j;
 }
 function _loadKCK(){
-  return fetch('https://raw.githubusercontent.com/tinthanhgroup/BH/main/kck.json?t='+Date.now())
+  return fetch('kck.json?t='+Date.now())
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(j){
       if(j && Array.isArray(j.data) && j.data.length && j.date){
@@ -538,7 +538,7 @@ function loadData(){
   setProgress(10,'Đang kết nối...');
   document.getElementById('loading').classList.remove('hidden');
 
-  var BASE = 'https://raw.githubusercontent.com/tinthanhgroup/BH/main/';
+  var BASE = '';
   Promise.all([
     fetch(BASE+'data.json?t='+Date.now()).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }),
     fetch(BASE+'data_history.json').then(function(r){ if(!r.ok) return {records:[]}; return r.json(); }),
