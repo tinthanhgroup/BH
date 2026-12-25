@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://raw.githubusercontent.com">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -582,7 +581,7 @@ var BRANCH_NAMES = {BL:'Bảo Lộc',NT:'Nha Trang',ĐL:'Đà Lạt',PR:'Phan Ra
 // BH data
 var _bhData = null;
 // HH data — đọc JSON từ GitHub (được tạo tự động bởi Google Apps Script mỗi 60 phút)
-var GSHEET_URL='https://raw.githubusercontent.com/tinthanhgroup/BH/main/data.json';
+var GSHEET_URL='data.json';
 var allData = {stock:[],debt:[],bo:[],lxx:[],chuaXN:[],chuaGiao:[],chuaHD:[]};
 var allSales = [];
 var allCoc = [];
@@ -768,7 +767,7 @@ function fetchGSheet(){
   if(upScreen && upScreen.style.display!=='none'){
     upScreen.innerHTML='<div style="text-align:center;color:#555;font-size:16px;margin-top:40vh"><div class="spinner" style="width:32px;height:32px;border-width:3px;margin:0 auto 16px"></div><div>Đang tải dữ liệu...</div></div>';
   }
-  var BASE = 'https://raw.githubusercontent.com/tinthanhgroup/BH/main/';
+  var BASE = '';
 
   function _initFromRecords(allRecords, current){
     var floodRecords = allRecords.filter(function(r){
@@ -1702,7 +1701,7 @@ function _kckSanitize(j){
   return j;
 }
 function _loadKCK(){
-  return fetch('https://raw.githubusercontent.com/tinthanhgroup/BH/main/kck.json?t='+Date.now())
+  return fetch('kck.json?t='+Date.now())
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(j){
       if(j && Array.isArray(j.data) && j.data.length && j.date){
@@ -4364,7 +4363,7 @@ function renderChuaHD(){
   if(!window._weeklySnapsLoaded){
     window._weeklySnapsLoaded=true;
     window._weeklySnaps=[];
-    fetch('https://raw.githubusercontent.com/tinthanhgroup/BH/main/data_weekly.json?t='+Date.now())
+    fetch('data_weekly.json?t='+Date.now())
       .then(function(r){return r.ok?r.json():null;})
       .then(function(d){if(d&&d.snapshots){window._weeklySnaps=(d.snapshots||[]).slice().reverse();renderHH();}})
       .catch(function(){});
@@ -4372,7 +4371,7 @@ function renderChuaHD(){
   if(!window._monthlySnapsLoaded){
     window._monthlySnapsLoaded=true;
     window._monthlySnaps=[];
-    fetch('https://raw.githubusercontent.com/tinthanhgroup/BH/main/data_monthly.json?t='+Date.now())
+    fetch('data_monthly.json?t='+Date.now())
       .then(function(r){return r.ok?r.json():null;})
       .then(function(d){if(d&&d.snapshots){window._monthlySnaps=(d.snapshots||[]).slice().reverse();renderHH();}})
       .catch(function(){});
@@ -4548,7 +4547,7 @@ function hhSelectWeek(week){
     renderHH();
   } else {
     // Tải lại data_weekly.json nếu chưa có records
-    fetch('https://raw.githubusercontent.com/tinthanhgroup/BH/main/data_weekly.json?t='+Date.now())
+    fetch('data_weekly.json?t='+Date.now())
       .then(function(r){return r.json();})
       .then(function(d){
         var found=(d.snapshots||[]).find(function(s){return s.week===week;});
@@ -4571,7 +4570,7 @@ function hhSelectMonth(month){
     window._monthlySnapData=snap.records;
     renderHH();
   } else {
-    fetch('https://raw.githubusercontent.com/tinthanhgroup/BH/main/data_monthly.json?t='+Date.now())
+    fetch('data_monthly.json?t='+Date.now())
       .then(function(r){return r.json();})
       .then(function(d){
         var found=(d.snapshots||[]).find(function(s){return s.month===month;});
