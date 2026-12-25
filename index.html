@@ -651,9 +651,10 @@ function normModel(m){
 }
 // Chuẩn hoá phiên bản/màu Creta (08/10/2026, người dùng chốt) — CHỈ áp cho model Creta:
 //  - Bỏ chữ "FACELIFT" khỏi mọi phiên bản Creta (dòng trước facelift đã hết tồn, giữ cho gọn).
-//  - Xe Creta có màu chứa "CKD" (vd. "Trắng CKD") = xe lắp ráp trong nước: màu bỏ chữ CKD
-//    ("Trắng"), phiên bản thêm đuôi " CKD" ("1.5 ĐẶC BIỆT CKD", "1.5 N LINE CKD"...).
-//    Màu không có CKD = xe nhập khẩu (CBU), giữ nguyên phiên bản.
+//  - Xe Creta có màu chứa "CKD" (vd. "Trắng CKD") = xe lắp ráp trong nước: màu bỏ chữ CKD ("Trắng").
+//    Tính toán KHÔNG tách CKD/CBU (người dùng chốt 25/12/2026): phienBan giữ nguyên ("1.5 ĐẶC BIỆT");
+//    chỉ bảng Hàng hóa hiện đuôi " CKD" qua trường pbHH (buildHierarchy, bảng chi tiết trong renderHH)
+//    để khách hàng, TVBH biết xe lắp ráp trong nước.
 //  - KHÔNG gộp phiên bản cũ kiểu DMS "1.5AT XĂNG CAO CẤP CKD" vào "1.5 CAO CẤP CKD" (người dùng 08/10).
 // Dùng ở mọi chỗ đọc dữ liệu thô (parseJsonRecords, nhánh đọc Sheet, snapshot chưa xuất HĐ) +
 // _kckSanitize (tên phiên bản KCK). mobile.html có bản sao y hệt — sửa 1 nơi nhớ sửa nơi kia.
@@ -663,11 +664,12 @@ function _crPb(model,pb){
 function _crNorm(model,pb,mau){
   if(model!=='Creta') return [pb,mau];
   pb=_crPb(model,pb);
+  var ckd=false;
   if(/CKD/i.test(mau||'')){
     mau=mau.replace(/[\s\-–(]*CKD\)?/ig,'').replace(/\s+/g,' ').trim()||mau;
-    if(!/CKD/i.test(pb)) pb=pb+' CKD';
+    ckd=!/CKD/i.test(pb);
   }
-  return [pb,mau];
+  return [pb,mau,ckd];
 }
 // Hiện chữ "CKD" trong tên phiên bản màu xanh đậm cho dễ nhận diện (08/10/2026). Chỉ dùng khi
 // ghép vào HTML (không dùng trong <option>, title, key so khớp).
@@ -895,7 +897,7 @@ function parseJsonRecords(records, fileDate){
     var model    = normModel(r.model||'');
     var phienBan = (r.phienBan||'').trim() || '—';
     var mau      = normMau(r.mau||'');
-    var _cn=_crNorm(model,phienBan,mau); phienBan=_cn[0]; mau=_cn[1]; // Creta: bỏ FACELIFT, tách CKD
+    var _cn=_crNorm(model,phienBan,mau); phienBan=_cn[0]; mau=_cn[1]; var pbHH=phienBan+(_cn[2]?' CKD':''); // Creta: bỏ FACELIFT; CKD chỉ hiện ở Hàng hóa
     var namSX    = r.namSX ? String(r.namSX) : '';
     var kho      = normKhoStr(r.khoXe||'');
     var soKhung  = (r.soKhung||'').trim();
@@ -913,7 +915,7 @@ function parseJsonRecords(records, fileDate){
     var isNhaMay = (tt==='Xe đã về kho' && !ngayPhan && !daly);
     var baoCaoDMS = r.baoCaoDMS === true;
 
-    var base = {model:model,phienBan:phienBan,mau:mau,namSX:namSX,kho:kho,
+    var base = {model:model,phienBan:phienBan,pbHH:pbHH,mau:mau,namSX:namSX,kho:kho,
                 soKhung:soKhung,ngayNhap:ngayNhap,ngayCoc:ngayCoc,
                 ngayXN:ngayXN,khach:khach,tvbh:tvbh,isNhaMay:isNhaMay,
                 baoCaoDMS:baoCaoDMS,daly:daly,ngayPhan:ngayPhan,nguonKhach:nguonKhach};
@@ -1144,7 +1146,7 @@ function parseRawRows(rawRows,fileDate){
         var model=normModel((gc(row,'Model')||'').toString());
         var phienBan=((gc(row,'Phiênbản')||'').toString().trim())||'—';
         var mau=normMau((gc(row,'Màu')||'').toString().trim());
-        var _cn=_crNorm(model,phienBan,mau); phienBan=_cn[0]; mau=_cn[1];
+        var _cn=_crNorm(model,phienBan,mau); phienBan=_cn[0]; mau=_cn[1]; var pbHH=phienBan+(_cn[2]?' CKD':'');
         var namSXRaw=gc(row,'NĂMSX');
         var namSX=namSXRaw!=null&&namSXRaw!==''?String(Math.round(parseFloat(namSXRaw))||'').replace('NaN',''):'';
         if(!namSX||namSX==='0') namSX='';
@@ -1164,7 +1166,7 @@ function parseRawRows(rawRows,fileDate){
         });
         var khach=khachKey?((row[hMap[khachKey]]||'').toString().trim()):'';
         var isNhaMay=(tt==='Xe đã về kho'&&daly==='');  // Đại lý đặt hàng trống = Nhà máy cho mượn
-        var base={model:model,phienBan:phienBan,mau:mau,namSX:namSX,kho:kho,soKhung:soKhung,ngayNhap:ngayNhap,ngayCoc:ngayCoc,ngayXN:ngayXN,khach:khach,tvbh:tvbh,isNhaMay:isNhaMay};
+        var base={model:model,phienBan:phienBan,pbHH:pbHH,mau:mau,namSX:namSX,kho:kho,soKhung:soKhung,ngayNhap:ngayNhap,ngayCoc:ngayCoc,ngayXN:ngayXN,khach:khach,tvbh:tvbh,isNhaMay:isNhaMay};
         if(tt==='Xe đã về kho'&&!ngayPhan){
           allData.stock.push(Object.assign({type:'stock'},base));
         } else if(tt==='DS nợ'){
@@ -4042,8 +4044,9 @@ function buildHierarchy(){
       if(!mMap[m]) mMap[m]={name:m,stock:0,bo:0,lxx:0,debt:0,versions:{}};
       mMap[m][r.type]++;
       var namSXStr=r.namSX?String(r.namSX):'';
-      var vKey=r.phienBan+'||'+namSXStr;  // group by phiên bản + năm SX
-      if(!mMap[m].versions[vKey]) mMap[m].versions[vKey]={name:r.phienBan,namSX:namSXStr,stock:0,bo:0,lxx:0,debt:0,colors:{}};
+      var pbH=r.pbHH||r.phienBan;  // Hàng hóa: Creta hiện đuôi CKD
+      var vKey=pbH+'||'+namSXStr;  // group by phiên bản + năm SX
+      if(!mMap[m].versions[vKey]) mMap[m].versions[vKey]={name:pbH,namSX:namSXStr,stock:0,bo:0,lxx:0,debt:0,colors:{}};
       mMap[m].versions[vKey][r.type]++;
       var cKey=r.mau;  // group by màu only
       if(!mMap[m].versions[vKey].colors[cKey]) mMap[m].versions[vKey].colors[cKey]={name:r.mau,namSXSet:{},stock:0,bo:0,lxx:0,debt:0,byKho:{}};
@@ -4820,8 +4823,8 @@ function renderHH(){
       // Group by: model + phienBan + mau + kho
       var cxnMap={};
       dRows.forEach(function(r){
-        var key=r.model+'||'+(r.phienBan||'—')+'||'+(r.mau||'—')+'||'+(r.kho||'?');
-        if(!cxnMap[key]) cxnMap[key]={model:r.model,phienBan:r.phienBan,mau:r.mau,namSX:r.namSX,kho:r.kho,sl:0};
+        var key=r.model+'||'+(r.pbHH||r.phienBan||'—')+'||'+(r.mau||'—')+'||'+(r.kho||'?');
+        if(!cxnMap[key]) cxnMap[key]={model:r.model,phienBan:r.pbHH||r.phienBan,mau:r.mau,namSX:r.namSX,kho:r.kho,sl:0};
         cxnMap[key].sl++;
       });
       var cxnRows=Object.values(cxnMap).sort(function(a,b){
@@ -4848,7 +4851,7 @@ function renderHH(){
         dtbody+='<tr>'
           +'<td style="color:#aaa;font-size:11px;white-space:nowrap">'+(i+1)+'</td>'
           +modelTd
-          +'<td>'+_pbHtml(r.phienBan||'—')+'</td>'
+          +'<td>'+_pbHtml(r.pbHH||r.phienBan||'—')+'</td>'
           +'<td style="white-space:nowrap"><span class="cdot" style="background:'+colorDot(r.mau)+'"></span>'+(r.mau||'—')+'</td>'
           +yrCell(r.namSX)
           +'<td style="white-space:nowrap">'+khoLabel(r.kho)+'</td>'
@@ -4869,7 +4872,7 @@ function renderHH(){
       if(doMerge){if(r.model!==prevModel){var span=modelSpanMap[r.model];var modelLabel=r.model+(showModelCount?' <span style="font-weight:700;color:#666">('+span+')</span>':'');modelTd='<td class="model" rowspan="'+span+'" style="vertical-align:middle;border-right:1px solid #e8e8e8">'+modelLabel+'</td>';prevModel=r.model;}}
       else modelTd='<td class="model">'+r.model+'</td>';
       var nmBadge=r.isNhaMay?'<span style=\"font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;background:#dcfce7;color:#166534;border:1px solid #bbf7d0;margin-left:4px;white-space:nowrap\">Nhà máy</span>':'';
-      dtbody+='<tr><td style="color:#aaa;font-size:11px;white-space:nowrap">'+(i+1)+'</td>'+modelTd+'<td>'+_pbHtml(r.phienBan||'—')+nmBadge+'</td><td style="white-space:nowrap"><span class="cdot" style="background:'+colorDot(r.mau)+'"></span>'+(r.mau||'—')+'</td>'+yrCell(r.namSX)+'<td style="white-space:nowrap">'+khoLabel(r.kho)+'</td>';
+      dtbody+='<tr><td style="color:#aaa;font-size:11px;white-space:nowrap">'+(i+1)+'</td>'+modelTd+'<td>'+_pbHtml(r.pbHH||r.phienBan||'—')+nmBadge+'</td><td style="white-space:nowrap"><span class="cdot" style="background:'+colorDot(r.mau)+'"></span>'+(r.mau||'—')+'</td>'+yrCell(r.namSX)+'<td style="white-space:nowrap">'+khoLabel(r.kho)+'</td>';
       if(isDebt){var dd=daysSince(r.ngayCoc);var ds=dd>90?'color:#a32d2d;font-weight:700':dd>30?'color:#b8860b':'';dtbody+='<td style="font-weight:500;white-space:nowrap">'+(r.khach||'—')+'</td><td style="font-size:11px;color:#555;white-space:nowrap">'+(r.tvbh||'—')+'</td><td style="white-space:nowrap">'+fmtDateHH(r.ngayCoc)+'</td><td style="text-align:center;white-space:nowrap"><span style="'+ds+'">'+(dd!==null?dd+'n':'—')+'</span></td>';}
       else if(isDaPhan&&r.isLxxPhan) dtbody+='<td class="vin" style="white-space:nowrap">'+(r.soKhung||'—')+'</td><td style="font-weight:500;white-space:nowrap">'+(r.khach||'—')+'</td><td style="font-size:11px;color:#555;white-space:nowrap">'+(r.tvbh||'—')+'</td><td style="white-space:nowrap;color:#b45309">LXX – đang về</td><td style="text-align:center">—</td>';
       else if(isDaPhan){var dp=daysSince(r.ngayPhan);var dsp=dp>30?'color:#a32d2d;font-weight:700':dp>15?'color:#b8860b':'';dtbody+='<td class="vin" style="white-space:nowrap">'+(r.soKhung||'—')+'</td><td style="font-weight:500;white-space:nowrap">'+(r.khach||'—')+'</td><td style="font-size:11px;color:#555;white-space:nowrap">'+(r.tvbh||'—')+'</td><td style="white-space:nowrap">'+fmtDateHH(r.ngayPhan)+'</td><td style="text-align:center;white-space:nowrap"><span style="'+dsp+'">'+(dp!==null?dp+'n':'—')+'</span></td>';}
@@ -4956,7 +4959,7 @@ function renderInventoryTab(){
       tbody+=`<tr>
         <td style="color:#aaa;font-size:11px">${i+1}</td>
         ${modelTd}
-        <td>${_pbHtml(r.phienBan||'—')}</td>
+        <td>${_pbHtml(r.pbHH||r.phienBan||'—')}</td>
         <td><span class="cdot" style="background:${colorDot(r.mau)}"></span>${r.mau||'—'}</td>
         ${yrCell(r.namSX)}
         <td>${khoLabel(r.kho)}</td>
