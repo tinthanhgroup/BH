@@ -307,8 +307,16 @@ function _kckIsYearKey(c){ return /^\d{4}(\.0)?$/.test((c||'').toString().trim()
 function _kckSanitize(j){
   j.data=j.data.map(function(e){
     var cols={};Object.keys(e[2]||{}).forEach(function(c){ if(!_kckIsYearKey(c)) cols[c]=e[2][c]; });
-    return [e[0],_crPb(e[0],e[1]),cols]; // Creta: bỏ FACELIFT (08/10/2026)
+    var pb=_crPb(e[0],e[1]); if(e[0]==='Creta') pb=pb.replace(/\s*CKD$/i,''); // Creta: bỏ FACELIFT (08/10); gộp CKD/CBU (25/12/2026)
+    return [e[0],pb,cols];
   }).filter(function(e){ return Object.keys(e[2]).length>0; });
+  var _gop={},_ds=[];  // Creta CKD và CBU cùng phiên bản → gộp màu (cộng số)
+  j.data.forEach(function(e){
+    var k=e[0]+'|'+e[1];
+    if(!_gop[k]){ _gop[k]=e; _ds.push(e); return; }
+    Object.keys(e[2]).forEach(function(c){ var o=_gop[k][2]; o[c]=(typeof o[c]==='number'&&typeof e[2][c]==='number')?o[c]+e[2][c]:(o[c]||e[2][c]); });
+  });
+  j.data=_ds;
   if(j.changeNote){
     ['removed','added'].forEach(function(k){
       j.changeNote[k]=(j.changeNote[k]||[]).map(function(x){

@@ -97,15 +97,15 @@ Bảng đánh số cột 1–7 (mọi người xem; cột "Ngập nước" đã 
 - **11 Tỉ lệ** = 9 ÷ 10 (số tháng bán). Chia cho 0 thì hiện `∞` (hoặc `–` nếu cả 2 đều 0).
 Sang đợt đặt hàng mới, nếu đổi phương án làm chuẩn thì sửa nguồn ở cột 9 (hiện đang cố định `DAT_HANG_ORDERS_PA2`).
 
-## Creta: bỏ "FACELIFT", tách phiên bản CKD (08/10/2026)
+## Creta: bỏ "FACELIFT", CKD chỉ hiện ở Hàng hóa (08/10/2026, sửa 25/12/2026)
 
 Chỉ áp cho model Creta, xử lý ngay lúc đọc dữ liệu bằng `_crNorm()`/`_crPb()`. Có bản sao y hệt trong `mobile.html`, sửa một nơi thì sửa cả nơi kia.
 - Bỏ chữ "FACELIFT" khỏi mọi phiên bản Creta: "1.5 ĐẶC BIỆT FACELIFT" → "1.5 ĐẶC BIỆT". Dòng trước facelift đã hết tồn.
-- Xe Creta có **màu chứa "CKD"** (vd. "Trắng CKD") là xe lắp ráp trong nước. Màu được bỏ chữ CKD ("Trắng"), phiên bản được thêm đuôi " CKD" ("1.5 ĐẶC BIỆT CKD", "1.5 CAO CẤP CKD", "1.5 N LINE CKD"). Màu không có CKD là xe nhập khẩu (CBU).
+- Xe Creta có **màu chứa "CKD"** (vd. "Trắng CKD") là xe lắp ráp trong nước. Màu được bỏ chữ CKD ("Trắng"). Màu không có CKD là xe nhập khẩu (CBU). **Từ 25/12/2026 tính toán không tách CKD/CBU** (người dùng chốt): `phienBan` giữ "1.5 ĐẶC BIỆT"; trường `pbHH` = phiên bản + " CKD" chỉ dùng ở bảng Hàng hóa (`buildHierarchy`, bảng chi tiết trong `renderHH`, `renderInventoryTab`; mobile: `buildHierarchy`, danh sách BO/LXX/nợ) để khách, TVBH biết.
 - **Không gộp** phiên bản cũ kiểu DMS "1.5AT XĂNG CAO CẤP CKD" (3 xe đã bán) vào "1.5 CAO CẤP CKD", theo quyết định người dùng.
-- Tên phiên bản KCK (HTV) cũng bỏ FACELIFT trong `_kckSanitize()` và trong `KCK_DATA` dự phòng, để `_kckColorsFor()` vẫn khớp. Từ 02/11/2026 KCK có Creta CKD (mã model `SU2ID-CKD`): phiên bản ghi thêm đuôi " CKD" ngay khi lập `kck.json` để khớp phiên bản CKD trên trang; Creta mã `-CBU` giữ tên không đuôi.
+- Tên phiên bản KCK (HTV) cũng bỏ FACELIFT trong `_kckSanitize()` và trong `KCK_DATA` dự phòng, để `_kckColorsFor()` vẫn khớp. Từ 02/11/2026 KCK có Creta CKD (mã model `SU2ID-CKD`), `kck.json` có thể ghi đuôi " CKD"; từ 25/12/2026 `_kckSanitize()` bỏ đuôi CKD của Creta và gộp màu với dòng CBU cùng phiên bản.
 - Chữ "CKD" trong tên phiên bản hiện **xanh đậm** qua `_pbHtml()`. Chỉ dùng khi ghép vào HTML, không dùng trong `<option>`, title hay khoá so khớp.
-- Mảng đặt hàng (`DAT_HANG_ORDERS*`) phải dùng tên đã chuẩn hoá: '1.5 ĐẶC BIỆT', '1.5 N LINE', '1.5 N LINE CKD'.
+- Mảng đặt hàng (`DAT_HANG_ORDERS*`) phải dùng tên đã chuẩn hoá, không có đuôi CKD: '1.5 ĐẶC BIỆT', '1.5 N LINE'.
 
 ## "Giá & hỗ trợ HTV" (`renderGiaHT()`, thêm 24/12/2026)
 
