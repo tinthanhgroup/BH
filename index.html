@@ -4016,9 +4016,21 @@ function renderLX3(data){
   const ds=lx3DS||[];
   const soBB=ds.filter(x=>x.bb).length;
   const fTr=v=>(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
-  let lnT=0,gbT=0,lnN=0;
-  if(coLN&&_lx3LN) ds.forEach(x=>{ const v=lnXe(x); if(v){ lnT+=v.ln; gbT+=v.gb; lnN++; } });
-  const lnHead=coLN?(_lx3LN?` · <span style="color:#1F3864">LN gộp tạm tính ${fTr(lnT)} triệu (${lnN} xe có giá${gbT?', '+(lnT/gbT*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':''})</span>`:' · LN gộp: đang tải…'):'';
+  // Xe chưa có giá (LXX đang về…): ước theo xe bán lẻ cùng phiên bản (anh Khanh 26/12/2026) — giá bán, giá vốn = mức phổ biến nhất,
+  // chi phí KM = trung vị; ghi "≈", tự thay bằng số thật khi admin nhập giá
+  const uoc={};
+  if(coLN&&_lx3LN){
+    const g={}; ds.forEach(x=>{ const v=lnXe(x), l=_lx3LN[x.khung]; if(!v||v.ngang) return;
+      const gv=(l&&l.gb>0)?l.gv:x.gvD, km=(l&&l.gb>0)?(l.km||0):x.kmD, k=x.pb;
+      (g[k]=g[k]||{gb:{},gv:{},km:[]}); g[k].gb[v.gb]=(g[k].gb[v.gb]||0)+1; g[k].gv[gv]=(g[k].gv[gv]||0)+1; g[k].km.push(km); });
+    const mode=o=>Number(Object.keys(o).sort((a,b)=>o[b]-o[a])[0]);
+    Object.keys(g).forEach(k=>{ const km=g[k].km.slice().sort((a,b)=>a-b); uoc[k]={gb:mode(g[k].gb),gv:mode(g[k].gv),km:km[Math.floor(km.length/2)],n:km.length}; });
+  }
+  const lnXe2=x=>{ const v=lnXe(x); if(v) return v; if(x.cn==='KHÁC'||x.gbD>0) return null; const u=uoc[x.pb]; if(!u) return null;
+    return {ln:u.gb-u.gv-u.km,gb:u.gb,uoc:1,u}; };
+  let lnT=0,gbT=0,lnN=0,uocT=0,uocN=0;
+  if(coLN&&_lx3LN) ds.forEach(x=>{ const v=lnXe2(x); if(v){ lnT+=v.ln; gbT+=v.gb; lnN++; if(v.uoc){uocT+=v.ln;uocN++;} } });
+  const lnHead=coLN?(_lx3LN?` · <span style="color:#1F3864">LN gộp tạm tính ${fTr(lnT)} triệu (${lnN} xe${gbT?', '+(lnT/gbT*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':''}${uocN?'; trong đó ước tính '+fTr(uocT)+' triệu, '+uocN+' xe chưa có giá':''})</span>`:' · LN gộp: đang tải…'):'';
   h+=`<div style="font-size:12.5px;font-weight:700;color:var(--text);margin:16px 0 6px">Xe đã phân cho khách (${ds.length} xe: ${soBB} đã báo bán, ${ds.length-soBB} chưa báo bán)${lnHead}</div>`;
   if(ds.length){
     const L=['STT','Chi nhánh','Phiên bản','Màu','Số khung','Khách hàng','TVBH','Ngày cọc','Ngày phân xe','Ngày báo bán'].concat(coLN?['LN gộp (triệu)','Tỷ lệ']:[]);
@@ -4029,15 +4041,15 @@ function renderLX3(data){
         +`<td style="${TL}font-family:'JetBrains Mono',monospace;font-size:11.5px">${esc(x.khung)||'–'}</td><td style="${TL}white-space:normal">${esc(x.kh)||'–'}</td><td style="${TL}">${esc(x.tvbh)||'–'}</td>`
         +`<td style="${TL}">${fd(x.coc)}</td><td style="${TL}">${x.lxxDangVe&&!x.px?'LXX – đang về':fd(x.px)}</td>`
         +`<td style="${TL}${x.bb?'':'color:#b45309;font-weight:600'}">${x.bb?fd(x.bb):'Chưa báo bán'}</td>`;
-      if(coLN){ const v=_lx3LN?lnXe(x):null, TR=TL+'text-align:right;font-variant-numeric:tabular-nums;';
-        h+=v?`<td style="${TR}font-weight:600${v.ln<0?';color:#c00000':''}" title="${v.ngang?'Bán ngang cho đại lý khác':(v.dl?'Lấy từ data.json, chi phí KM theo số admin nhập (có thể thiếu)':(v.tam?'Chi phí KM tạm tính theo định mức':''))}">${fTr(v.ln)}${v.tam?'*':''}${v.ngang?' <span style="color:var(--muted);font-weight:400">(ngang)</span>':''}</td><td style="${TR}">${(v.ln/v.gb*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})}%</td>`
+      if(coLN){ const v=_lx3LN?lnXe2(x):null, TR=TL+'text-align:right;font-variant-numeric:tabular-nums;';
+        h+=v?`<td style="${TR}font-weight:600${v.ln<0?';color:#c00000':''}" title="${v.uoc?'Ước tính theo '+v.u.n+' xe bán lẻ cùng phiên bản: giá bán '+fTr(v.u.gb)+', giá vốn '+fTr(v.u.gv)+', chi phí KM '+fTr(v.u.km)+' triệu':v.ngang?'Bán ngang cho đại lý khác':(v.dl?'Lấy từ data.json, chi phí KM theo số admin nhập (có thể thiếu)':(v.tam?'Chi phí KM tạm tính theo định mức':''))}">${v.uoc?'≈ ':''}${fTr(v.ln)}${v.tam?'*':''}${v.ngang?' <span style="color:var(--muted);font-weight:400">(ngang)</span>':''}</td><td style="${TR}">${(v.ln/v.gb*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})}%</td>`
              :`<td style="${TR}color:var(--muted)">${_lx3LN?'Chưa có giá':'…'}</td><td style="${TR}"></td>`; }
       h+='</tr>';
     });
     if(coLN&&_lx3LN){ const TR='padding:6px 8px;'+BD+'text-align:right;font-weight:800;font-variant-numeric:tabular-nums;';
-      h+=`<tr style="background:#f8fafc"><td style="padding:6px 8px;${BD}"></td><td colspan="9" style="padding:6px 8px;${BD}font-weight:700">Tổng (${lnN} xe có giá)</td><td style="${TR}">${fTr(lnT)}</td><td style="${TR}">${gbT?(lnT/gbT*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':''}</td></tr>`; }
+      h+=`<tr style="background:#f8fafc"><td style="padding:6px 8px;${BD}"></td><td colspan="9" style="padding:6px 8px;${BD}font-weight:700">Tổng (${lnN} xe${uocN?', '+uocN+' xe ước tính':''})</td><td style="${TR}">${fTr(lnT)}</td><td style="${TR}">${gbT?(lnT/gbT*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':''}</td></tr>`; }
     h+='</tbody></table>';
-    if(coLN) h+='<div style="font-size:10.5px;color:var(--muted);margin-top:6px;font-style:italic;">LN gộp = giá bán − giá vốn − chi phí KM − hoa hồng môi giới + hỗ trợ HTV (loinhuan.json, cập nhật 6h hằng ngày); chưa trừ lãi vay tồn kho. (*) chi phí KM tạm tính theo định mức. Xe phân sau lần làm mới loinhuan.json hoặc bán ngang (ghi "ngang"): lấy giá bán − giá vốn − chi phí KM trong data.json. Xe chưa có giá bán (hoặc bán lẻ có giá bán bằng giá vốn) ghi "Chưa có giá", không tính vào tổng.</div>';
+    if(coLN) h+='<div style="font-size:10.5px;color:var(--muted);margin-top:6px;font-style:italic;">LN gộp = giá bán − giá vốn − chi phí KM − hoa hồng môi giới + hỗ trợ HTV (loinhuan.json, cập nhật 6h hằng ngày); chưa trừ lãi vay tồn kho. (*) chi phí KM tạm tính theo định mức. Xe phân sau lần làm mới loinhuan.json hoặc bán ngang (ghi "ngang"): lấy giá bán − giá vốn − chi phí KM trong data.json. (≈) xe chưa có giá (LXX đang về…): ước tính theo xe bán lẻ cùng phiên bản — giá bán, giá vốn phổ biến nhất, chi phí KM trung vị; tự thay bằng số thật khi admin nhập giá. Xe có giá bán bằng giá vốn (vd. xe lái thử) ghi "Chưa có giá", không tính vào tổng.</div>';
   }
   h+='<div style="font-size:10.5px;color:var(--muted);margin-top:8px;font-style:italic;">* Palisade LX3 = All New Palisade Hybrid (phiên bản có "Hybrid"). HTV không tính vào chỉ tiêu bán hàng, chỉ tiêu đặt hàng (CV 82/2026, CV 125/2026 mục 2.3) nên bảng 9, 10, 11 không gồm LX3; Palisade đời cũ vẫn tính. Báo bán theo Ngày báo bán và nhóm đại lý chỉ tiêu; Tồn, BO, LXX theo kho / đại lý đặt hàng, cùng số tab Hàng hóa. Đặt hàng, dự báo tồn LX3: tab Hàng hóa › Giả định đặt hàng › Palisade LX3.</div>';
   wrap.innerHTML=h;
