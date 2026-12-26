@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T14:37:03+07:00",
+ "updated_at": "2026-12-26T15:37:03+07:00",
  "nguon": "sheet",
  "branches": [
   {
@@ -7715,7 +7715,7 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "2. Phát sinh không thường xuyên",
      "maTCT": "",
      "nguoiCapNhat": "",
      "nhom": "HCNS"
@@ -7744,7 +7744,7 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "2. Phát sinh không thường xuyên",
      "maTCT": "",
      "nguoiCapNhat": "",
      "nhom": "HCNS"
@@ -7773,7 +7773,7 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "2. Phát sinh không thường xuyên",
      "maTCT": "",
      "nguoiCapNhat": "",
      "nhom": "HCNS"
@@ -7781,15 +7781,15 @@
     {
      "boPhan": "VP",
      "dong": 81,
-     "ma": "",
-     "nguon": "",
-     "thang": null,
+     "ma": "VP-073",
+     "nguon": "Bộ phận bổ sung",
+     "thang": 12,
      "linhVuc": "",
-     "noiDung": "Hỗ trợ tổ bảo vệ trong việc triển khai việc khai báo xe ra vào cổng mới",
-     "phuTrach": "",
+     "noiDung": "Hỗ trợ, nhắc nhở và điều chỉnh tổ bảo vệ trong việc triển khai việc khai báo xe ra vào cổng mới",
+     "phuTrach": "Nhi",
      "han": "",
      "hanRaw": "",
-     "trangThai": "",
+     "trangThai": "Đang làm",
      "capNhat": "",
      "tuanCN": null,
      "vuongMac": "",
@@ -7802,7 +7802,7 @@
      "ghiChuGD": "",
      "gdXuLy": "",
      "duyetTT": "",
-     "loaiHD": "",
+     "loaiHD": "4. Cải tiến",
      "maTCT": "",
      "nguoiCapNhat": "",
      "nhom": "HCNS"
