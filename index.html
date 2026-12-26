@@ -866,6 +866,8 @@ function jsonRecordToBHRow(r){
     'Phiên bản':                     r.phienBan    || null,
     'Trạng thái':                    r.trangThai   || null,
     'Giá vốn':                       r.giaVon      || null,
+    'Giá bán':                       r.giaBan      || null,
+    'Chi phí KM':                    r.chiPhiKM    || null,
     'baoCaoDMS':                     r.baoCaoDMS===true,
     'fromHistory':                   !!r.fromHistory,
   };
@@ -2759,6 +2761,8 @@ function prepareBH(raw,fileDate){
   const cPhienBan=col(keys,['phien ban','phienban']);
   const cKhDatCoc=col(keys,['kh dat coc','khdatcoc']);
   const cGiaVon=col(keys,['gia von','giavon']);
+  const cGiaBan=col(keys,['gia ban','giaban']);
+  const cCPKM=col(keys,['chi phi km','chiphikm']);
   if(!cDate)   throw new Error('Không tìm thấy cột NGÀY ĐẶT CỌC.\nCác cột: '+keys.join(' | '));
   if(!cBranch) throw new Error('Không tìm thấy cột NGUỒN KHÁCH.\nCác cột: '+keys.join(' | '));
   if(!cModel)  throw new Error('Không tìm thấy cột Model.\nCác cột: '+keys.join(' | '));
@@ -2877,7 +2881,8 @@ function prepareBH(raw,fileDate){
     if(!px&&!lxxDangVe) continue;
     lx3DS.push({cn:r[cBranch]?String(r[cBranch]).trim():'',pb:String((cPhienBan&&r[cPhienBan])||'').trim(),
       mau:String((cMau&&r[cMau])||'').trim(),khung,kh:String((cKhDatCoc&&r[cKhDatCoc])||'').trim(),
-      tvbh:String((cTVBH&&r[cTVBH])||'').trim(),coc:dNgay(r[cDate]),px,bb:dNgay(cBaoBan&&r[cBaoBan]),lxxDangVe:!!lxxDangVe});
+      tvbh:String((cTVBH&&r[cTVBH])||'').trim(),coc:dNgay(r[cDate]),px,bb:dNgay(cBaoBan&&r[cBaoBan]),lxxDangVe:!!lxxDangVe,
+      gbD:cGiaBan?Number(r[cGiaBan])||0:0,gvD:cGiaVon?Number(r[cGiaVon])||0:0,kmD:cCPKM?Number(r[cCPKM])||0:0});
   }
   lx3DS.sort((a,b)=>(a.bb?0:1)-(b.bb?0:1)||((a.bb||a.px||0)-(b.bb||b.px||0)));
 
@@ -3960,8 +3965,11 @@ function renderLX3(data){
   _lx3Last=data;
   const coLN=!!(_authenticated&&_allowedTabs&&_allowedTabs.has('ln'));
   if(coLN&&!_lx3LN) _lx3LNLoad();
-  const lnXe=x=>{ const l=_lx3LN&&_lx3LN[x.khung]; if(!l||!(l.gb>0)||Math.abs(l.gb-l.gv)<1) return null;
-    return {ln:l.gb-l.gv-(l.km||0)-(l.hh||0)+(l.ht||0),gb:l.gb,tam:!!(l.tam||l.dm||l.miss)}; };
+  // loinhuan.json làm mới 6h sáng: xe phân/nhập giá sau đó (và xe bán ngang, không có trong loinhuan) lấy giá bán − giá vốn − chi phí KM từ data.json
+  const lnXe=x=>{ const l=_lx3LN&&_lx3LN[x.khung], ngang=x.cn==='KHÁC';
+    if(l&&l.gb>0&&(ngang||Math.abs(l.gb-l.gv)>=1)) return {ln:l.gb-l.gv-(l.km||0)-(l.hh||0)+(l.ht||0),gb:l.gb,tam:!!(l.tam||l.dm||l.miss),ngang};
+    if(x.gbD>0&&x.gvD>0&&(ngang||Math.abs(x.gbD-x.gvD)>=1)) return {ln:x.gbD-x.gvD-x.kmD,gb:x.gbD,tam:!ngang,ngang,dl:1};
+    return null; };
   const {lx3BB,lx3Khop,lx3No,lx3NoList,lx3DS,today}=data;
   if(!lx3BB){ wrap.innerHTML='<div style="font-size:12px;color:var(--muted)">–</div>'; return; }
   const y=today.getFullYear();
@@ -4022,14 +4030,14 @@ function renderLX3(data){
         +`<td style="${TL}">${fd(x.coc)}</td><td style="${TL}">${x.lxxDangVe&&!x.px?'LXX – đang về':fd(x.px)}</td>`
         +`<td style="${TL}${x.bb?'':'color:#b45309;font-weight:600'}">${x.bb?fd(x.bb):'Chưa báo bán'}</td>`;
       if(coLN){ const v=_lx3LN?lnXe(x):null, TR=TL+'text-align:right;font-variant-numeric:tabular-nums;';
-        h+=v?`<td style="${TR}font-weight:600${v.ln<0?';color:#c00000':''}"${v.tam?' title="Chi phí KM tạm tính theo định mức"':''}>${fTr(v.ln)}${v.tam?'*':''}</td><td style="${TR}">${(v.ln/v.gb*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})}%</td>`
-             :`<td style="${TR}color:var(--muted)">${_lx3LN?(x.cn==='KHÁC'?'Bán ngang':'Chưa có giá'):'…'}</td><td style="${TR}"></td>`; }
+        h+=v?`<td style="${TR}font-weight:600${v.ln<0?';color:#c00000':''}" title="${v.ngang?'Bán ngang cho đại lý khác':(v.dl?'Lấy từ data.json, chi phí KM theo số admin nhập (có thể thiếu)':(v.tam?'Chi phí KM tạm tính theo định mức':''))}">${fTr(v.ln)}${v.tam?'*':''}${v.ngang?' <span style="color:var(--muted);font-weight:400">(ngang)</span>':''}</td><td style="${TR}">${(v.ln/v.gb*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})}%</td>`
+             :`<td style="${TR}color:var(--muted)">${_lx3LN?'Chưa có giá':'…'}</td><td style="${TR}"></td>`; }
       h+='</tr>';
     });
     if(coLN&&_lx3LN){ const TR='padding:6px 8px;'+BD+'text-align:right;font-weight:800;font-variant-numeric:tabular-nums;';
       h+=`<tr style="background:#f8fafc"><td style="padding:6px 8px;${BD}"></td><td colspan="9" style="padding:6px 8px;${BD}font-weight:700">Tổng (${lnN} xe có giá)</td><td style="${TR}">${fTr(lnT)}</td><td style="${TR}">${gbT?(lnT/gbT*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':''}</td></tr>`; }
     h+='</tbody></table>';
-    if(coLN) h+='<div style="font-size:10.5px;color:var(--muted);margin-top:6px;font-style:italic;">LN gộp = giá bán − giá vốn − chi phí KM − hoa hồng môi giới + hỗ trợ HTV (loinhuan.json, cập nhật 6h hằng ngày); chưa trừ lãi vay tồn kho. (*) chi phí KM tạm tính theo định mức. Xe chưa có giá bán (hoặc giá bán bằng giá vốn) ghi "Chưa có giá"; xe bán ngang cho đại lý khác ghi "Bán ngang"; cả hai không tính vào tổng.</div>';
+    if(coLN) h+='<div style="font-size:10.5px;color:var(--muted);margin-top:6px;font-style:italic;">LN gộp = giá bán − giá vốn − chi phí KM − hoa hồng môi giới + hỗ trợ HTV (loinhuan.json, cập nhật 6h hằng ngày); chưa trừ lãi vay tồn kho. (*) chi phí KM tạm tính theo định mức. Xe phân sau lần làm mới loinhuan.json hoặc bán ngang (ghi "ngang"): lấy giá bán − giá vốn − chi phí KM trong data.json. Xe chưa có giá bán (hoặc bán lẻ có giá bán bằng giá vốn) ghi "Chưa có giá", không tính vào tổng.</div>';
   }
   h+='<div style="font-size:10.5px;color:var(--muted);margin-top:8px;font-style:italic;">* Palisade LX3 = All New Palisade Hybrid (phiên bản có "Hybrid"). HTV không tính vào chỉ tiêu bán hàng, chỉ tiêu đặt hàng (CV 82/2026, CV 125/2026 mục 2.3) nên bảng 9, 10, 11 không gồm LX3; Palisade đời cũ vẫn tính. Báo bán theo Ngày báo bán và nhóm đại lý chỉ tiêu; Tồn, BO, LXX theo kho / đại lý đặt hàng, cùng số tab Hàng hóa. Đặt hàng, dự báo tồn LX3: tab Hàng hóa › Giả định đặt hàng › Palisade LX3.</div>';
   wrap.innerHTML=h;
