@@ -1,5 +1,5 @@
 {
-  "updated_vn": "25/12/2026 09:30",
+  "updated_vn": "26/12/2026 09:30",
   "cong_thuc": {
     "truoc_ba_pct": 10,
     "phi_5_cho": 3.4,
@@ -247,6 +247,10 @@
   ],
   "thay_doi": [
     {
+      "ngay": "2026-12-26",
+      "noi_dung": "Không có KM mới, đổi hay hết hạn. 7 nguồn web A/B Khánh Hòa đọc lại không đổi, chưa hãng nào công bố KM tháng 1/2027; VinFast gia hạn 9% đến 31/12 vẫn chưa có hãng, báo chí xác nhận. TikTok: 13 video mới, không video nào nêu giá đối thủ đang theo dõi."
+    },
+    {
       "ngay": "2026-12-25",
       "noi_dung": "KM mới: Mazda CX-5 thế hệ mới tặng 01 năm bảo hiểm vật chất xe (TikTok đại lý THACO Auto Khánh Hòa 24/12, không ghi giá trị, hạn). 8 nguồn web A/B Khánh Hòa không đổi; VinFast gia hạn 9% đến 31/12 vẫn chưa có hãng, báo chí xác nhận. TikTok: TVBH Đạt Mitsubishi (24/12) Destinator \"Ưu đãi khủng lên đến 100🍠\". bonbanh: tin Yaris Cross 600 tr của Toyota Nha Trang hiện \"Xe đã bán\"."
     },
@@ -361,10 +365,6 @@
     {
       "ngay": "2026-11-24",
       "noi_dung": "Không có KM mới, đổi hay hết hạn"
-    },
-    {
-      "ngay": "2026-11-22",
-      "noi_dung": "Ford Territory: hết hạn phần bốc thăm vàng 9999 (hợp đồng ký 06/11–21/11/2026); KM chính T11 (Trend 100% trước bạ, Titanium giảm 58 tr) vẫn đến hết tháng 11. Đối thủ khác không đổi."
     }
   ],
   "nguon": [
@@ -373,49 +373,49 @@
       "loai": "B",
       "link": "kianhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-25"
+      "ngay": "2026-12-26"
     },
     {
       "ten": "Toyota Nha Trang",
       "loai": "B",
       "link": "toyotanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-25"
+      "ngay": "2026-12-26"
     },
     {
       "ten": "Honda Ôtô Khánh Hòa",
       "loai": "B",
       "link": "hondanhatrang.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-25"
+      "ngay": "2026-12-26"
     },
     {
       "ten": "Nha Trang Ford",
       "loai": "B",
       "link": "nhatrangford.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-25"
+      "ngay": "2026-12-26"
     },
     {
       "ten": "Mitsubishi Bitcar Khánh Hòa",
       "loai": "B",
       "link": "mitsubishibitcarkhanhhoa.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-25"
+      "ngay": "2026-12-26"
     },
     {
       "ten": "Mazda Nha Trang (Thaco)",
       "loai": "B",
       "link": "mazdanhatrang.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-25"
+      "ngay": "2026-12-26"
     },
     {
       "ten": "Mitsubishi Việt Nam (hãng)",
       "loai": "A",
       "link": "mitsubishi-motors.com.vn",
       "trang_thai": "doc_duoc",
-      "ngay": "2026-12-25"
+      "ngay": "2026-12-26"
     },
     {
       "ten": "Ford Việt Nam (hãng)",
@@ -436,7 +436,7 @@
       "loai": "C",
       "link": "bonbanh.com/khanh-hoa/oto",
       "trang_thai": "mot_phan",
-      "ngay": "2026-12-25"
+      "ngay": "2026-12-26"
     },
     {
       "ten": "Ngọc Hải – Kia Mazda Cam Ranh",
@@ -447,6 +447,30 @@
     }
   ],
   "tvbh": [
+    {
+      "ten": "Dưỡng MITSUBISHI NHA TRANG (@duongmitsubishinhatrang)",
+      "xe": "Mitsubishi – Xforce",
+      "gia": "không nêu số",
+      "noi_dung": "Bàn giao Xforce đen tại Mitsubishi Bitcar Khánh Hòa; khung hình không có giá",
+      "ngay": "2026-12-25",
+      "link": "https://www.tiktok.com/@duongmitsubishinhatrang/video/7723268003617377543"
+    },
+    {
+      "ten": "Mỹ Quyên Ford Nha Trang (@fordnhatrang_)",
+      "xe": "Ford – Territory Titanium X",
+      "gia": "không nêu số",
+      "noi_dung": "Nhận cọc Territory Titanium X trắng cho khách Diên Khánh dịp Giáng sinh",
+      "ngay": "2026-12-25",
+      "link": "https://www.tiktok.com/@fordnhatrang_/video/7723123133753969927"
+    },
+    {
+      "ten": "Minh Hoàng Nha Trang Ford (@minhhoang_nhatrangford)",
+      "xe": "Ford – Territory Titanium X, Platinum",
+      "gia": "không nêu số",
+      "noi_dung": "Giới thiệu gương chiếu hậu tích hợp camera trên Territory Titanium X, Platinum; Ford Nha Trang 51 Lê Hồng Phong",
+      "ngay": "2026-12-25",
+      "link": "https://www.tiktok.com/@minhhoang_nhatrangford/video/7723089085706931508"
+    },
     {
       "ten": "h.dailyfordnhatrang (Lâm Hải Hưng, Nha Trang Ford)",
       "xe": "Ford – Territory Titanium X",
@@ -742,30 +766,6 @@
       "noi_dung": "\"Cuối năm mua xe Vinfast quá hời\"; ảnh bìa ưu đãi tới 9%",
       "ngay": "2026-12-14",
       "link": "https://www.tiktok.com/@khucanhvinfast/video/7719139661444254983"
-    },
-    {
-      "ten": "Trọng Bán Vinfast Nha Trang (@trongbanvinfastnhatrang)",
-      "xe": "VinFast – VF 6",
-      "gia": "không nêu số",
-      "noi_dung": "\"VF6 bên em vẫn còn nhiều xe giao ngay, sẵn hồ sơ và khuyến mãi đang r…\"",
-      "ngay": "2026-12-14",
-      "link": "https://www.tiktok.com/@trongbanvinfastnhatrang/video/7718983672006839604"
-    },
-    {
-      "ten": "Văn Thuận Mitsubishi Nha Trang (@thuanng202)",
-      "xe": "Mitsubishi – Xpander Cross",
-      "gia": "không nêu số",
-      "noi_dung": "\"Em Thuận Mitsubishi Bitcar Khánh Hoà\"; khung hình: Xpander Cross tại showroom, poster \"4x4 AT PREMIUM\", không giá",
-      "ngay": "2026-12-10",
-      "link": "https://www.tiktok.com/@thuanng202/video/7717599849708784917"
-    },
-    {
-      "ten": "Mitsubishi Khánh Hòa - Mr Vũ (@vu_mitsubishi_nhatrang)",
-      "xe": "Mitsubishi – Destinator",
-      "gia": "không nêu số",
-      "noi_dung": "Lễ bàn giao Destinator tại Mitsubishi Bitcar Khánh Hòa; khung hình không có giá",
-      "ngay": "2026-12-10",
-      "link": "https://www.tiktok.com/@vu_mitsubishi_nhatrang/video/7717594976464489780"
     }
   ],
   "hyundai_niem_yet": {
