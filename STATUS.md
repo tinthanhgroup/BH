@@ -1,15 +1,16 @@
 # Status – Hệ thống báo cáo nội bộ Hyundai Tín Thanh (BH)
-Cập nhật: 25/12/2026
+Cập nhật: 26/12/2026
 
 ## Trạng thái: 🟡 Cần chú ý
 
-- **Việc gấp nhất:** Lợi nhuận xe: dán `TinThanh_AutoSync.gs` bản 05/12 (giá bán thực tế khách chưa có xe)
+- **Việc gấp nhất:** Công nợ BH Phú Yên: dán `TinThanh_CongNo_Sync.gs` (báo cáo tuần)
 - **Đang chờ:** Loan (KTT): gửi quy định cũ về lãi nội bộ / xe bán ngang (nếu có) để rà soát trùng lặp với QĐ 03.26
 
 Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng xe (đề xuất chi nhánh, công văn HTV, quy tắc đặt hàng) chuyển sang project `G:\My Drive\1. Project A\36. Dat hang` từ 09/12/2026; BH chỉ giữ bảng web "Giả định đặt hàng". Mô tả hệ thống: xem `CLAUDE.md` và `docs/`.
 
 ## Việc tiếp theo
-- [ ] Lợi nhuận xe – khách ký chưa có xe dùng giá bán thực tế: dán `TinThanh_AutoSync.gs` (bản 05/12, DS NỢ XE xuất thêm giá bán, quà KM, chi phí KM) vào script.google.com; admin nhập GIÁ BÁN cho khách nợ xe (vd. Cầm Thị Mỹ Nhân, Tucson Hybrid BL)
+- [x] Lợi nhuận xe – khách ký chưa có xe: đã dán `TinThanh_AutoSync.gs` bản 05/12 (26/12/2026), DS NỢ XE có giá bán 22/26, quà 19, chi phí KM 11
+- [ ] Admin kiểm tra giá bán DS NỢ XE: Palisade Calligraphy 7 chỗ PY (khung …001624) ghi 1.489 tr, thấp hơn mức 1.699 → lỗ ≈ 141 tr; 4 khách DS nợ chưa có giá bán
 - [ ] Công nợ BH Phú Yên (báo cáo tuần): dán `TinThanh_CongNo_Sync.gs` vào script.google.com (điền token, bật Drive API, chạy ▶ `congNoSyncNgay` rồi `setupCongNoTrigger`), kế toán trưởng cập nhật file mỗi thứ 7 (kể cả đổi ngày "ĐẾN" ở ô A1); push `baocaotuan.html` + `congno.json`
 - [ ] Báo cáo tuần: dán hàm `doanhThuDVTuDong()` vào script Báo cáo tuần, chạy 1 lần (xoá + bỏ tô cam ô C15, sửa mục J Hướng dẫn ở NT, PY, file mẫu)
 - [ ] Quy ước tên chiến dịch FB: chốt ý nghĩa VM (Vùng miền), CDR ghi theo quý, ngày áp dụng; phổ biến MKT chi nhánh; sau đó sửa `phanLoaiChienDich()` đọc theo mẫu
@@ -32,6 +33,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 26/12/2026 | Bảng 12 Palisade LX3 thêm cột LN gộp, tỷ lệ, dòng tổng (quyền ln; gồm bán ngang, khách chờ xe theo DS NỢ XE, giá vốn chưa có thì ước theo phiên bản): docs/module-hanghoa.md. Đã dán AutoSync 05/12 |
 | 25/12/2026 | Các trang tải JSON từ GitHub Pages thay raw.githubusercontent (raw trả 503; tac_vu qua API GitHub). Creta: tính toán không tách CKD/CBU, CKD chỉ hiện ở Hàng hóa: docs/module-hanghoa.md. 2.5 thêm bảng A đề xuất đặt hàng 3 chi nhánh |
 | 23/12/2026 | Tab 2 thêm sub-tab 2.4 Radar chỉ số bán hàng (5 trục, lũy kế 3 tháng; Lợi nhuận ẩn với MKT; `docs/module-chisobh.md`) |
 | 20/12/2026 | Thêm trang Giải kho (`giaikho.html`, ô "Giải kho" tab Hàng hóa, chỉ Admin và BGĐ; dữ liệu `giaikho.json` máy phụ ghi 7h thứ Hai): docs/module-giaikho.md |
