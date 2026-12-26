@@ -3968,16 +3968,18 @@ function _dinhMucKM(qua,gb,model){
   const VAT={film:2.0,film_st:2.0,film_3m:2.5,cam_ht:1.5,cam_miox:2.0,phu_gam:2.7,lot_san:0.5};
   const BHTX={'Accent':1.1,'Creta':1.0,'Custin':0.9,'Grand I10':1.15,'Stargazer':1.2,'Tucson':0.9};
   let c=0; it.forEach(k=>{c+=(VAT[k]||0)*1e6;});
-  if(it.has('bhtx')&&!/htv/.test(s)) c+=(BHTX[model]||1.0)/100*gb;
-  if(it.has('bhtv')) c+=1.0/100*gb;  // BH thân xe tạm 1% (anh Khanh 26/12/2026)
-  if(it.has('bhvc')) c+=1.0/100*gb;
+  const htv=/htv/.test(s);  // bảo hiểm HTV tặng: không phải chi phí đại lý (anh Khanh 26/12/2026)
+  if(it.has('bhtx')&&!htv) c+=(BHTX[model]||1.0)/100*gb;
+  if(it.has('bhtv')&&!htv) c+=0.85/100*gb;  // BH thân vỏ 0,85% (anh Khanh 26/12/2026)
+  if(it.has('bhvc')&&!htv) c+=1.0/100*gb;
   return Math.round(c/1000)*1000;
 }
 // BH thân xe (BHTX/BHTV/BHVC, không ghi HTV) chỉ có số thực sau khi khách nhận xe → chi phí KM admin nhập trước đó thường
 // mới gồm phụ kiện: nhập dưới 0,5% giá bán mà quà có BH thì cộng tạm 1% giá bán (anh Khanh 26/12/2026)
 function _kmCongBH(km,qua,gb){
   const s=String(qua||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  if(km>0&&gb>0&&/bhtx|bhxt|bhtv|bh tv|bhvc/.test(s)&&!/htv/.test(s)&&km<0.005*gb) return {km:km+0.01*gb,bh:1};
+  if(km>0&&gb>0&&/bhtx|bhxt|bhtv|bh tv|bhvc/.test(s)&&!/htv/.test(s)&&km<0.005*gb)
+    return {km:km+(/bhtx|bhxt|bhvc/.test(s)?0.01:0.0085)*gb,bh:1};  // BH thân xe 1%, chỉ BH thân vỏ 0,85%
   return {km,bh:0};
 }
 // Lợi nhuận gộp từng xe LX3 đã phân (26/12/2026, anh Khanh): chỉ nhóm có quyền 'ln'; số từ loinhuan.json (bb ưu tiên, rồi ky)
@@ -4084,7 +4086,7 @@ function renderLX3(data){
     if(coLN&&_lx3LN){ const TR='padding:6px 8px;'+BD+'text-align:right;font-weight:800;font-variant-numeric:tabular-nums;';
       h+=`<tr style="background:#f8fafc"><td style="padding:6px 8px;${BD}"></td><td colspan="9" style="padding:6px 8px;${BD}font-weight:700">Tổng (${lnN} xe${uocN?', '+uocN+' xe có số ước tính':''})</td><td style="${TR}">${fTr(lnT)}</td><td style="${TR}">${gbT?(lnT/gbT*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':''}</td></tr>`; }
     h+='</tbody></table>';
-    if(coLN) h+='<div style="font-size:10.5px;color:var(--muted);margin-top:6px;font-style:italic;">LN gộp = giá bán − giá vốn − chi phí KM − hoa hồng môi giới + hỗ trợ HTV (loinhuan.json, cập nhật 6h hằng ngày); chưa trừ lãi vay tồn kho. (*) chi phí KM tạm tính: theo định mức quà, hoặc quà có BH thân xe mà chi phí admin nhập dưới 0,5% giá bán (chưa có số BH thực, chỉ xuất sau khi khách nhận xe) thì cộng tạm 1% giá bán. Xe phân sau lần làm mới loinhuan.json hoặc bán ngang (ghi "ngang"): lấy giá bán − giá vốn − chi phí KM trong data.json. (≈) xe chưa có giá vốn (khách ký chờ xe, LXX đang về): giá bán, chi phí KM theo bảng DS NỢ XE (chưa có chi phí thì theo định mức quà), giá vốn ước theo xe bán lẻ cùng phiên bản (phổ biến nhất); chưa có cả giá bán thì ước cả giá bán, chi phí KM (trung vị). Tự thay bằng số thật khi có. Xe có giá bán bằng giá vốn (vd. xe lái thử) ghi "Chưa có giá", không tính vào tổng.</div>';
+    if(coLN) h+='<div style="font-size:10.5px;color:var(--muted);margin-top:6px;font-style:italic;">LN gộp = giá bán − giá vốn − chi phí KM − hoa hồng môi giới + hỗ trợ HTV (loinhuan.json, cập nhật 6h hằng ngày); chưa trừ lãi vay tồn kho. (*) chi phí KM tạm tính: theo định mức quà, hoặc quà có BH thân xe mà chi phí admin nhập dưới 0,5% giá bán (chưa có số BH thực, chỉ xuất sau khi khách nhận xe) thì cộng tạm 1% giá bán (chỉ BH thân vỏ: 0,85%). Xe phân sau lần làm mới loinhuan.json hoặc bán ngang (ghi "ngang"): lấy giá bán − giá vốn − chi phí KM trong data.json. (≈) xe chưa có giá vốn (khách ký chờ xe, LXX đang về): giá bán, chi phí KM theo bảng DS NỢ XE (chưa có chi phí thì theo định mức quà), giá vốn ước theo xe bán lẻ cùng phiên bản (phổ biến nhất); chưa có cả giá bán thì ước cả giá bán, chi phí KM (trung vị). Tự thay bằng số thật khi có. Xe có giá bán bằng giá vốn (vd. xe lái thử) ghi "Chưa có giá", không tính vào tổng.</div>';
   }
   h+='<div style="font-size:10.5px;color:var(--muted);margin-top:8px;font-style:italic;">* Palisade LX3 = All New Palisade Hybrid (phiên bản có "Hybrid"). HTV không tính vào chỉ tiêu bán hàng, chỉ tiêu đặt hàng (CV 82/2026, CV 125/2026 mục 2.3) nên bảng 9, 10, 11 không gồm LX3; Palisade đời cũ vẫn tính. Báo bán theo Ngày báo bán và nhóm đại lý chỉ tiêu; Tồn, BO, LXX theo kho / đại lý đặt hàng, cùng số tab Hàng hóa. Đặt hàng, dự báo tồn LX3: tab Hàng hóa › Giả định đặt hàng › Palisade LX3.</div>';
   wrap.innerHTML=h;
