@@ -3946,8 +3946,22 @@ function renderTarget(data){
 // Bảng 12 "Palisade LX3 – theo dõi riêng" (25/11/2026, anh Khanh yêu cầu): HTV không tính LX3 vào chỉ tiêu
 // bán hàng, đặt hàng (CV 82/2026, CV 125/2026 mục 2.3) nên bảng 9/10/11 đã bỏ; ở đây đếm riêng cùng cách
 // (báo bán theo Ngày báo bán + nhóm đại lý chỉ tiêu, Đã phân xe chưa báo bán, Đã ký chờ xe = DS nợ) — số từ prepareBH.
+// Lợi nhuận gộp từng xe LX3 đã phân (26/12/2026, anh Khanh): chỉ nhóm có quyền 'ln'; số từ loinhuan.json (bb ưu tiên, rồi ky)
+var _lx3LN=null, _lx3LNLoading=false, _lx3Last=null;
+function _lx3LNLoad(){
+  if(_lx3LN||_lx3LNLoading) return; _lx3LNLoading=true;
+  fetch('loinhuan.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+    var m={}; ['ky','bb'].forEach(function(k){ ((d[k]&&d[k].xe)||[]).forEach(function(x){ m[String(x.sk||'').toUpperCase()]=x; }); });
+    _lx3LN=m; if(_lx3Last) renderLX3(_lx3Last);
+  }).catch(function(){ _lx3LNLoading=false; });
+}
 function renderLX3(data){
   const wrap=document.getElementById('lx3-wrap'); if(!wrap) return;
+  _lx3Last=data;
+  const coLN=!!(_authenticated&&_allowedTabs&&_allowedTabs.has('ln'));
+  if(coLN&&!_lx3LN) _lx3LNLoad();
+  const lnXe=x=>{ const l=_lx3LN&&_lx3LN[x.khung]; if(!l||!(l.gb>0)||Math.abs(l.gb-l.gv)<1) return null;
+    return {ln:l.gb-l.gv-(l.km||0)-(l.hh||0)+(l.ht||0),gb:l.gb,tam:!!(l.tam||l.dm||l.miss)}; };
   const {lx3BB,lx3Khop,lx3No,lx3NoList,lx3DS,today}=data;
   if(!lx3BB){ wrap.innerHTML='<div style="font-size:12px;color:var(--muted)">–</div>'; return; }
   const y=today.getFullYear();
@@ -3993,18 +4007,29 @@ function renderLX3(data){
   const fd=d=>d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear():'–';
   const ds=lx3DS||[];
   const soBB=ds.filter(x=>x.bb).length;
-  h+=`<div style="font-size:12.5px;font-weight:700;color:var(--text);margin:16px 0 6px">Xe đã phân cho khách (${ds.length} xe: ${soBB} đã báo bán, ${ds.length-soBB} chưa báo bán)</div>`;
+  const fTr=v=>(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
+  let lnT=0,gbT=0,lnN=0;
+  if(coLN&&_lx3LN) ds.forEach(x=>{ const v=lnXe(x); if(v){ lnT+=v.ln; gbT+=v.gb; lnN++; } });
+  const lnHead=coLN?(_lx3LN?` · <span style="color:#1F3864">LN gộp tạm tính ${fTr(lnT)} triệu (${lnN} xe có giá${gbT?', '+(lnT/gbT*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':''})</span>`:' · LN gộp: đang tải…'):'';
+  h+=`<div style="font-size:12.5px;font-weight:700;color:var(--text);margin:16px 0 6px">Xe đã phân cho khách (${ds.length} xe: ${soBB} đã báo bán, ${ds.length-soBB} chưa báo bán)${lnHead}</div>`;
   if(ds.length){
-    const L=['STT','Chi nhánh','Phiên bản','Màu','Số khung','Khách hàng','TVBH','Ngày cọc','Ngày phân xe','Ngày báo bán'];
-    h+='<table style="border-collapse:collapse;font-size:12px;width:100%;"><thead><tr>'+L.map((l,k)=>`<th style="${TH}text-align:${k===0?'center;width:48px':'left'}">${l}</th>`).join('')+'</tr></thead><tbody>';
+    const L=['STT','Chi nhánh','Phiên bản','Màu','Số khung','Khách hàng','TVBH','Ngày cọc','Ngày phân xe','Ngày báo bán'].concat(coLN?['LN gộp (triệu)','Tỷ lệ']:[]);
+    h+='<table style="border-collapse:collapse;font-size:12px;width:100%;"><thead><tr>'+L.map((l,k)=>`<th style="${TH}text-align:${k===0?'center;width:48px':(k>=10?'right':'left')}">${l}</th>`).join('')+'</tr></thead><tbody>';
     const TL='padding:5px 8px;'+BD+'white-space:nowrap;';
     ds.forEach((x,i)=>{
       h+=`<tr><td style="${TL}text-align:center;color:var(--muted)">${i+1}</td><td style="${TL}">${esc(x.cn)||'–'}</td><td style="${TL}">${esc(toTitleCaseVN(x.pb))||'–'}</td><td style="${TL}">${esc(toTitleCaseVN(x.mau))||'–'}</td>`
         +`<td style="${TL}font-family:'JetBrains Mono',monospace;font-size:11.5px">${esc(x.khung)||'–'}</td><td style="${TL}white-space:normal">${esc(x.kh)||'–'}</td><td style="${TL}">${esc(x.tvbh)||'–'}</td>`
         +`<td style="${TL}">${fd(x.coc)}</td><td style="${TL}">${x.lxxDangVe&&!x.px?'LXX – đang về':fd(x.px)}</td>`
-        +`<td style="${TL}${x.bb?'':'color:#b45309;font-weight:600'}">${x.bb?fd(x.bb):'Chưa báo bán'}</td></tr>`;
+        +`<td style="${TL}${x.bb?'':'color:#b45309;font-weight:600'}">${x.bb?fd(x.bb):'Chưa báo bán'}</td>`;
+      if(coLN){ const v=_lx3LN?lnXe(x):null, TR=TL+'text-align:right;font-variant-numeric:tabular-nums;';
+        h+=v?`<td style="${TR}font-weight:600${v.ln<0?';color:#c00000':''}"${v.tam?' title="Chi phí KM tạm tính theo định mức"':''}>${fTr(v.ln)}${v.tam?'*':''}</td><td style="${TR}">${(v.ln/v.gb*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})}%</td>`
+             :`<td style="${TR}color:var(--muted)">${_lx3LN?(x.cn==='KHÁC'?'Bán ngang':'Chưa có giá'):'…'}</td><td style="${TR}"></td>`; }
+      h+='</tr>';
     });
+    if(coLN&&_lx3LN){ const TR='padding:6px 8px;'+BD+'text-align:right;font-weight:800;font-variant-numeric:tabular-nums;';
+      h+=`<tr style="background:#f8fafc"><td style="padding:6px 8px;${BD}"></td><td colspan="9" style="padding:6px 8px;${BD}font-weight:700">Tổng (${lnN} xe có giá)</td><td style="${TR}">${fTr(lnT)}</td><td style="${TR}">${gbT?(lnT/gbT*100).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':''}</td></tr>`; }
     h+='</tbody></table>';
+    if(coLN) h+='<div style="font-size:10.5px;color:var(--muted);margin-top:6px;font-style:italic;">LN gộp = giá bán − giá vốn − chi phí KM − hoa hồng môi giới + hỗ trợ HTV (loinhuan.json, cập nhật 6h hằng ngày); chưa trừ lãi vay tồn kho. (*) chi phí KM tạm tính theo định mức. Xe chưa có giá bán (hoặc giá bán bằng giá vốn) ghi "Chưa có giá"; xe bán ngang cho đại lý khác ghi "Bán ngang"; cả hai không tính vào tổng.</div>';
   }
   h+='<div style="font-size:10.5px;color:var(--muted);margin-top:8px;font-style:italic;">* Palisade LX3 = All New Palisade Hybrid (phiên bản có "Hybrid"). HTV không tính vào chỉ tiêu bán hàng, chỉ tiêu đặt hàng (CV 82/2026, CV 125/2026 mục 2.3) nên bảng 9, 10, 11 không gồm LX3; Palisade đời cũ vẫn tính. Báo bán theo Ngày báo bán và nhóm đại lý chỉ tiêu; Tồn, BO, LXX theo kho / đại lý đặt hàng, cùng số tab Hàng hóa. Đặt hàng, dự báo tồn LX3: tab Hàng hóa › Giả định đặt hàng › Palisade LX3.</div>';
   wrap.innerHTML=h;
