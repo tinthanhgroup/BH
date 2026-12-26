@@ -3999,7 +3999,8 @@ function renderLX3(data){
   // loinhuan.json làm mới 6h sáng: xe phân/nhập giá sau đó (và xe bán ngang, không có trong loinhuan) lấy giá bán − giá vốn − chi phí KM từ data.json
   const lnXe=x=>{ const l=_lx3LN&&_lx3LN[x.khung], ngang=x.cn==='KHÁC';
     if(l&&l.gb>0&&(ngang||Math.abs(l.gb-l.gv)>=1)){ const k=ngang?{km:l.km||0,bh:0}:_kmCongBH(l.km||0,l.qua,l.gb);
-      return {ln:l.gb-l.gv-k.km-(l.hh||0)+(l.ht||0),gb:l.gb,tam:!!(l.tam||l.dm||l.miss||k.bh),bh:k.bh,ngang}; }
+      return {ln:l.gb-l.gv-k.km-(l.hh||0)+(l.ht||0),gb:l.gb,tam:!!(l.tam||l.dm||l.miss||k.bh),bh:k.bh,ngang,
+        uoc:l.cx?1:0,u:l.cx?{gb:l.gb,gv:l.gv,km:k.km,chiGV:1}:null}; }  // cx: khách chưa có xe, giá vốn file lợi nhuận ước theo phiên bản
     if(x.gbD>0&&x.gvD>0&&(ngang||Math.abs(x.gbD-x.gvD)>=1)){ const k=ngang?{km:x.kmD,bh:0}:(x.kmD?_kmCongBH(x.kmD,x.quaD,x.gbD):{km:_dinhMucKM(x.quaD,x.gbD,'Palisade'),bh:0});
       return {ln:x.gbD-x.gvD-k.km,gb:x.gbD,tam:!ngang&&(!x.kmD&&k.km>0||k.bh),bh:k.bh,ngang,dl:1}; }
     return null; };
