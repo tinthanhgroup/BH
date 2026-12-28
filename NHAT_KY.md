@@ -6,6 +6,8 @@ Chuyển từ `STATUS.md` bằng `dashboard/luu_tru.py`. Chỉ thêm, không s�
 
 | Ngày | Sự kiện |
 |---|---|
+| 11/12/2026 | Chấm công: chỉ còn bảng công tháng + nút chi nhánh/phòng ban kèm số người; `.gs` đọc thêm folder `_thang truoc`, bỏ qua folder HCNS (docs/module-chamcong.md). Chờ dán `.gs` |
+| 11/12/2026 | Chấm công: bảng công tháng (người × ngày, chuyển tháng theo lịch), giữ khối Trong ngày, bỏ xu hướng/phòng ban/NV; `.gs` giữ 2 tháng + sửa ngày đảo (docs/module-chamcong.md). Chờ dán `.gs` vào Apps Script |
 | 09/12/2026 | Chuyển `2. Dat hang/` (33 file) và `docs/quy-tac-dat-hang.md` sang project Drive `36. Dat hang` (README = quy tắc đặt hàng); việc đặt hàng, CV 04 chuyển STATUS sang đó |
 | 07/12/2026 | Bỏ việc "Đặt bổ sung T10 (23 xe)": T10, T11 không đặt bổ sung (anh Khanh xác nhận, rà soát 07/12 #8) |
 | 05/12/2026 | Chính sách HTV: thêm CV 165/2026 (thúc đẩy bán hàng T12, 01–31/12), đánh dấu quan trọng; `POLICY_LATEST_UPDATE` = 04/12 |
@@ -153,3 +155,7 @@ Chuyển từ `STATUS.md` bằng `dashboard/luu_tru.py`. Chỉ thêm, không s�
 ### Lưu trữ 24/11/2026
 
 - [x] Đặt bổ sung T11 (18 xe: NT 9 · ĐL 7 · PY 2): đã đặt, tháng 11 tổng 30 xe
+
+### Lưu trữ 27/12/2026
+
+- [x] Lợi nhuận xe – khách ký chưa có xe: đã dán `TinThanh_AutoSync.gs` bản 05/12 (26/12/2026), DS NỢ XE có giá bán 22/26, quà 19, chi phí KM 11
