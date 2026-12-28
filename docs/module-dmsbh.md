@@ -1,6 +1,6 @@
-# Module 2.6 Đối chiếu DMS bán hàng (`dms_bh.html`)
+# Module Đối chiếu DMS bán hàng (`dms_bh.html`)
 
-Thêm 28/12/2026 (anh Khanh). Sub-tab 2.6 của tab 2, quyền `dms`: **chỉ Admin trang BH** (`_isAdmin`, cờ isAdmin trong Sheet Users — không phải "Admin bán hàng" là chức vụ trợ lý bán hàng ở chi nhánh), khóa client-side như các tab khác. Link `#dms`. Mở rộng cho GĐBH/GĐĐL khi chạy ổn định (anh Khanh 29/12/2026).
+Thêm 28/12/2026 (anh Khanh). Từ 29/12/2026 là nút **"Đối chiếu DMS"** ở tab 1 Hàng hóa, sau "Chưa xuất HD" (anh Khanh; 28/12 là sub-tab 2.6 của tab 2, đã bỏ, link `#dms` không còn). Bấm nút thì `index.html` nhúng `dms_bh.html` bằng iframe trong vùng nội dung tab 1 (`typeFilter==='dms'` trong `renderHH()`); số trên nút = tổng dòng lệch nhóm `lech` (`window._dmsBH`, nạp trong `_loadAdminNghi()`). Quyền: **chỉ Admin trang BH** (`_isAdmin`, cờ isAdmin trong Sheet Users — không phải "Admin bán hàng" là chức vụ trợ lý bán hàng ở chi nhánh), người khác không thấy nút (`toggleType` cũng chặn). Mở rộng cho GĐBH/GĐĐL khi chạy ổn định (anh Khanh 29/12/2026).
 
 ## Mục đích
 

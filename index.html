@@ -69,7 +69,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
 .subtab-panel{display:none;flex:1;min-height:0;}
 .subtab-panel.active{display:block;}
 #tab-ns.tab-panel.active{display:flex;flex-direction:column;}
-#tab-mkt.tab-panel.active,#tab-dv.tab-panel.active,#tab-policy.tab-panel.active,#tab-crm.tab-panel.active,#tab-gk.tab-panel.active,#tab-bhrd.tab-panel.active,#tab-dp.tab-panel.active,#tab-dms.tab-panel.active{display:flex;flex-direction:column;}
+#tab-mkt.tab-panel.active,#tab-dv.tab-panel.active,#tab-policy.tab-panel.active,#tab-crm.tab-panel.active,#tab-gk.tab-panel.active,#tab-bhrd.tab-panel.active,#tab-dp.tab-panel.active{display:flex;flex-direction:column;}
 
 /* ── CONTENT AREAS ── */
 .tab-panel{display:none;}
@@ -342,7 +342,6 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
       <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
       <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
-      <div class="subtab dms-sub" style="display:none" onclick="switchTab('dms')">2.6. Đối chiếu DMS</div>
     </div>
     <div class="bh-layout">
       <div class="kpi-row" id="kpi-row"></div>
@@ -479,7 +478,6 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
       <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
       <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
-      <div class="subtab dms-sub" style="display:none" onclick="switchTab('dms')">2.6. Đối chiếu DMS</div>
     </div>
     <div style="flex:1;min-height:0;">
     <iframe id="crm-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
@@ -493,7 +491,6 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab active">2.3. Giải kho</div>
       <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
       <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
-      <div class="subtab dms-sub" style="display:none" onclick="switchTab('dms')">2.6. Đối chiếu DMS</div>
     </div>
     <div style="flex:1;min-height:0;">
     <iframe id="gk-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
@@ -507,7 +504,6 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
       <div class="subtab active">2.4. Radar chỉ số</div>
       <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
-      <div class="subtab dms-sub" style="display:none" onclick="switchTab('dms')">2.6. Đối chiếu DMS</div>
     </div>
     <div style="flex:1;min-height:0;">
     <iframe id="bhrd-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
@@ -521,24 +517,9 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
       <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
       <div class="subtab active">2.5. Họp với HTV 24.12</div>
-      <div class="subtab dms-sub" style="display:none" onclick="switchTab('dms')">2.6. Đối chiếu DMS</div>
     </div>
     <div style="flex:1;min-height:0;">
     <iframe id="dp-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
-    </div>
-  </div>
-  <!-- 2.6 Đối chiếu DMS bán hàng (28/12/2026, anh Khanh): dữ liệu DMS bán hàng do máy phụ tải, đối chiếu với DATA TỔNG; chỉ Admin (docs/module-dmsbh.md) -->
-  <div id="tab-dms" class="tab-panel" style="padding:0;">
-    <div class="subtabs bh-crm-sub" style="display:none">
-      <div class="subtab" onclick="switchTab('bh')">2.1. Báo cáo bán hàng</div>
-      <div class="subtab crm-sub" onclick="switchTab('crm')">2.2. CRM</div>
-      <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
-      <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
-      <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
-      <div class="subtab active">2.6. Đối chiếu DMS</div>
-    </div>
-    <div style="flex:1;min-height:0;">
-    <iframe id="dms-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
     </div>
   </div>
   <div id="tab-bct" class="tab-panel" style="padding:0;">
@@ -865,7 +846,10 @@ function fetchGSheet(){
 // Chỉ hiện khi ngày trong file là hôm nay. Không ghi tên người (tab 1 không khoá).
 function _loadAdminNghi(){
   fetch('dms_bh.json?t='+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(d){
-    if(!d||!d.admin_nghi||!d.admin_nghi.length) return;
+    if(!d) return;
+    window._dmsBH=d;
+    if(_authenticated&&_isAdmin){ try{ renderHH(); }catch(e){} }
+    if(!d.admin_nghi||!d.admin_nghi.length) return;
     var t=new Date(), hn=String(t.getDate()).padStart(2,'0')+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+t.getFullYear();
     var ds=d.admin_nghi.filter(function(x){return x.ngay===hn;}).map(function(x){return KHO_LABEL[x.cn]||x.cn;});
     if(!ds.length) return;
@@ -1086,6 +1070,7 @@ function toggleType(t){
   // typeFilter còn sót lại từ trước khi đăng xuất/hết hạn session — không báo lỗi
   // gì để không lộ có mục này.
   if(t==='dathang' && !_canSeeDatHang()) return;
+  if(t==='dms' && !(_authenticated && _isAdmin)) return;
   if(t!=='bo') boDateFilter=null;
   typeFilter=(typeFilter===t?null:t);drillModel=null;drillVersion=null;renderHH();
 }
@@ -1306,7 +1291,6 @@ function _applyAuthSession(pass, res){
   _isGD = (function(n){ n=_stripDiacritics(n); return n.indexOf('gd')>=0||n.indexOf('giam doc')>=0; })(res.nhom);
   if(_isAdmin||_isGD) _allowedTabs.add('gk');   // 2.3 Giải kho: Admin + BGĐ (cùng điều kiện ô Giải kho cũ, 21/12/2026)
   if(_isAdmin||_isGD) _allowedTabs.add('dp');   // 2.5 Đàm phán đặt hàng: Admin + BGĐ (23/12/2026)
-  if(_isAdmin) _allowedTabs.add('dms');   // 2.6 Đối chiếu DMS bán hàng: chỉ Admin (28/12/2026)
   if(/(^|\s)kieu$/.test(_stripDiacritics(res.name))) _allowedTabs.add('pbi');   // 3.5 Power BI: Kiều (admin DV PY) làm báo cáo này, 28/12/2026
   if(_allowedTabs.has('bh')) _allowedTabs.add('bhrd');   // 2.4 Radar chỉ số bán hàng: cùng quyền tab 2 (23/12/2026)
   var badge=document.getElementById('user-badge');
@@ -1323,7 +1307,7 @@ function _applyAuthSession(pass, res){
     if(!_allowedTabs.has('crm')) document.querySelectorAll('.crm-sub').forEach(function(el){ el.style.display='none'; });
   }
   if(_allowedTabs.has('dp')) document.querySelectorAll('.dp-sub').forEach(function(el){ el.style.display=''; });
-  if(_allowedTabs.has('dms')) document.querySelectorAll('.dms-sub').forEach(function(el){ el.style.display=''; });
+  if(_isAdmin){ try{ renderHH(); }catch(e){} }   // hiện nút "Đối chiếu DMS" tab 1 (chỉ Admin) ngay sau khi đăng nhập
   if(_allowedTabs.has('gk')) document.querySelectorAll('.gk-sub').forEach(function(el){ el.style.display=''; });
   if(_allowedTabs.has('bct')){
     var bctBtn=document.getElementById('tab-bct-btn');
@@ -1385,7 +1369,7 @@ function _classifyGroup(nhomRaw, isAdmin){
   return new Set(['bct']);
 }
 function _tabLabel(t){
-  return {bh:'BC Bán hàng', dv:'BC Dịch vụ', ns:'HCNS', mkt:'MKT', crm:'CRM', gk:'Giải kho', dp:'Họp với HTV 24.12', dms:'Đối chiếu DMS bán hàng', bhrd:'Radar chỉ số bán hàng', bct:'BC tuần', kqkd:'KQKD', pbi:'Power BI'}[t];
+  return {bh:'BC Bán hàng', dv:'BC Dịch vụ', ns:'HCNS', mkt:'MKT', crm:'CRM', gk:'Giải kho', dp:'Họp với HTV 24.12', bhrd:'Radar chỉ số bán hàng', bct:'BC tuần', kqkd:'KQKD', pbi:'Power BI'}[t];
 }
 // "Giả định đặt hàng" (dathang) — mở cho Admin + đúng nhóm được xem CRM (PGĐ, Bán
 // hàng thường, MKT — 3 nhóm này dùng chung 1 bộ quyền ['bh','mkt','crm'] nên không
@@ -1442,8 +1426,6 @@ function _fixEmbedPanelHeights(){
   if(bhrd) bhrd.style.height=h;
   var dpP=document.getElementById('tab-dp');
   if(dpP) dpP.style.height=h;
-  var dmsP=document.getElementById('tab-dms');
-  if(dmsP) dmsP.style.height=h;
   if(bct) bct.style.height=h;
   var kqkd=document.getElementById('tab-kqkd');
   if(kqkd) kqkd.style.height=h;
@@ -1457,7 +1439,7 @@ function _doSwitchTab(t){
   document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
   const tabOrder=['hh','bh','dv','ns','mkt','policy','bct','kqkd','admin'];   // 'crm', 'gk', 'bhrd' không có nút riêng: tô nút tab 2
   const tabEls=document.querySelectorAll('.tab');
-  var idx=tabOrder.indexOf((t==='crm'||t==='gk'||t==='bhrd'||t==='dp'||t==='dms')?'bh':t);
+  var idx=tabOrder.indexOf((t==='crm'||t==='gk'||t==='bhrd'||t==='dp')?'bh':t);
   if(idx>=0 && tabEls[idx]) tabEls[idx].classList.add('active');
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('tab-'+t).classList.add('active');
@@ -1498,13 +1480,6 @@ function _doSwitchTab(t){
       dpIframe.setAttribute('data-loaded','1');
     }
   }
-  if(t==='dms'){
-    var dmsIframe=document.getElementById('dms-iframe');
-    if(!dmsIframe.getAttribute('data-loaded')){
-      dmsIframe.src='dms_bh.html?v='+Date.now();
-      dmsIframe.setAttribute('data-loaded','1');
-    }
-  }
   if(t==='bhrd'){
     var rdIframe=document.getElementById('bhrd-iframe');
     if(!rdIframe.getAttribute('data-loaded')){
@@ -1543,7 +1518,7 @@ function _doSwitchTab(t){
 // Địa chỉ trang luôn mang tab đang xem: #bct, #kqkd, #ns-noiquy, #dv-dvrd, #mkt-kmdt… (tab 1 không có #).
 // Chép thanh địa chỉ gửi đi là người nhận mở đúng tab (tab khoá thì hỏi mật khẩu trước); tải lại trang giữ tab.
 // Danh sách khoá: docs/giao-dien-va-phan-quyen.md mục "Link mở thẳng tab".
-var _TAB_KEYS=['hh','bh','dv','ns','mkt','policy','crm','gk','bhrd','dp','dms','bct','kqkd','admin'];
+var _TAB_KEYS=['hh','bh','dv','ns','mkt','policy','crm','gk','bhrd','dp','bct','kqkd','admin'];
 var _SUB_KEYS={ns:['ns','cc'],dv:['dvth','dvrd','dvlt','dvls','dvpbi'],mkt:['mkt','fbads','kmdt'],policy:['cs','noiquy','ncc']};
 function _ghiHashTab(){
   var t=currentTab||'hh';
@@ -4253,11 +4228,20 @@ function mkHHFilters(){
   var hdBtn = canSeeChuaHD
     ? `<button class="fbtn${isHD?' active-kho':''}" onclick="toggleType('chuaHD')" style="${isHD?'border-color:#7c3aed;color:#6d28d9;background:#f5f3ff':''}"><span class="fbtn-dot" style="background:#7c3aed;${isHD?'':'opacity:.35'}"></span>Chưa xuất HD <span style="font-size:10px;background:${isHD?'#7c3aed':'#e0e7ff'};color:${isHD?'#fff':'#4338ca'};border-radius:8px;padding:1px 5px;margin-left:2px">${totChuaHD}</span></button>`
     : `<button class="fbtn" onclick="toggleType('chuaHD')" title="Chỉ Admin/Ban GĐ được xem mục này"><span class="fbtn-dot" style="background:#9ca3af;opacity:.35"></span>Chưa xuất HD 🔒</button>`;
+  // "Đối chiếu DMS" (29/12/2026, anh Khanh; trước đó là sub-tab 2.6): chỉ Admin trang BH, người khác không thấy nút.
+  // Số trên nút = dòng lệch với BH (dms_bh.json, project 43 máy phụ ghi mỗi giờ). docs/module-dmsbh.md
+  var isDMS=typeFilter==='dms';
+  var dmsLech=(function(d){ if(!d) return null; if(d.tong_hop) return (d.tong_hop.loai_lech||[]).filter(function(x){return x.nhom==='lech';}).reduce(function(t,x){return t+x.tong;},0);
+    var k=(d.tom_tat||[]).filter(function(x){return x.nhan==='Lệch với BH';})[0]; return k?k.so:null; })(window._dmsBH);
+  var dmsBtn=(_authenticated&&_isAdmin)
+    ? `<button class="fbtn${isDMS?' active-kho':''}" onclick="toggleType('dms')" title="So DMS bán hàng HTV với dữ liệu admin nhập (chỉ Admin)" style="${isDMS?'border-color:#0d7c66;color:#0f5f50;background:#e6faf5':''}"><span class="fbtn-dot" style="background:#0d7c66;${isDMS?'':'opacity:.35'}"></span>Đối chiếu DMS`+(dmsLech!=null?` <span style="font-size:10px;background:${isDMS?'#0d7c66':'#d1fae5'};color:${isDMS?'#fff':'#065f46'};border-radius:8px;padding:1px 5px;margin-left:2px">${dmsLech}</span>`:'')+`</button>`
+    : '';
   var hasActive=(khoActive()||typeFilter);
   return `<div class="filters">`
     +(khoBtns?`<span class="filter-group-label">Chọn Chi nhánh</span><div class="filter-group">${khoBtns}</div>`:'')
     +cgBtn
     +hdBtn
+    +dmsBtn
     +(hasActive?`<button class="btn-clear" onclick="hhClearFilters()">✕ Xóa lọc</button>`:'')
     +`</div>`;
 }
@@ -4869,6 +4853,13 @@ function renderHH(){
     bodyContent=renderChuaGiao();
     document.getElementById('hh-content').innerHTML=mkStats(totS,totB,totL,totD,totDaPhan)+mkHHFilters()+bodyContent;
     setTimeout(initResizers,0);
+    return;
+  }
+  if(typeFilter==='dms'){
+    // Trang dms_bh.html nhúng nguyên (Tổng hợp + các mục chi tiết); giữ src cố định trong phiên để vẽ lại tab không tải lại số mới giữa chừng
+    window._dmsSrc=window._dmsSrc||('dms_bh.html?v='+Date.now());
+    bodyContent='<iframe id="hh-dms-iframe" src="'+window._dmsSrc+'" style="width:100%;height:calc(100vh - 250px);min-height:640px;border:1px solid var(--border);border-radius:10px;background:#fff;display:block"></iframe>';
+    document.getElementById('hh-content').innerHTML=mkStats(totS,totB,totL,totD,totDaPhan)+mkHHFilters()+bodyContent;
     return;
   }
   if(typeFilter==='chuaHD'){
