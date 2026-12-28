@@ -12,7 +12,7 @@ Admin bán hàng vẫn nhập tay DATA TỔNG / ĐƠN HÀNG (đặt hàng, đổ
 | 2 | Đối chiếu với BH | So với DATA TỔNG / ĐƠN HÀNG theo số khung, số đơn hàng; dòng lệch là việc admin xem lại |
 | 3 | Tự động hóa một phần | Phần khớp ổn định thì tự cập nhật, bắt đầu với LXX |
 
-Làm trước với tài khoản DMS Phú Yên. Script tải đặt ở Project A (cùng cách với DMS dịch vụ: `13. DV - Master Data/DMS tu dong/`), chạy trên máy phụ vì DMS chỉ vào được từ mạng công ty.
+Làm trước với tài khoản DMS Phú Yên.
 
 ## Dữ liệu `dms_bh.json`
 
@@ -37,6 +37,11 @@ Chưa có file thì trang hiện "Chưa có dữ liệu" và lộ trình. Trang 
 - `cot_so`: cột số (căn phải, định dạng vi-VN). `cot_lech`: cột có giá trị thì tô dòng là lệch.
 - Cột STT do trang tự thêm.
 
+## Nguồn dữ liệu
+
+`dms_bh.json` do tác vụ máy phụ `ProjectA - Tai DMS ban hang` ghi qua GitHub API, **mỗi giờ 7h–18h** (`G:\My Drive\1. Project A\43. DMS ban hang\scripts\tai_dms_bh.py`). Quy tắc chỉ xem, không ghi vào DMS; API, báo cáo DMS, cách đối chiếu: `43. DMS ban hang/README.md`. 7 mục: Xe chưa bán, Báo bán, Tình trạng xe, LXX/xuất kho, Trên đường, Back order, Đơn hàng.
+
 ## Lưu ý
 
+- Tài khoản, mật khẩu: `C:\Users\Nemo\.projecta\dms_bh.json` (ngoài Drive, không chép vào repo).
 - Repo công khai: `dms_bh.json` tải được bằng đường dẫn trực tiếp như `data.json`. Không ghi tài khoản, mật khẩu DMS.
