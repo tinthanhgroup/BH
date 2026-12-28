@@ -4,6 +4,8 @@
 <link rel="stylesheet" href="chung.css">
 <style>
 /* Trang 2.6 Đối chiếu DMS bán hàng (28/12/2026, anh Khanh). Chỉ Admin (khóa ở index.html, quyền 'dms').
+   Mục 0 "Tổng hợp" (29/12/2026): hai mốc thời gian DMS/BH, KPI như tab 1 (Tồn kho, BO, LXX, Palisade) + Xe trên đường,
+   phân loại lệch, diễn biến mới từ HTV, ghi chú admin nghỉ (theo chấm công). Dữ liệu: khóa tong_hop trong dms_bh.json.
    Dữ liệu dms_bh.json do máy phụ Project A ghi (tải DMS bán hàng, làm trước với tài khoản PY).
    Giai đoạn 1: báo cáo riêng từ DMS, độc lập với DATA TỔNG. Giai đoạn 2: đối chiếu với DATA TỔNG / ĐƠN HÀNG.
    Giai đoạn 3: tự động hóa một phần (vd. LXX). Cấu trúc JSON: docs/module-dmsbh.md. */
@@ -38,7 +40,21 @@ td.so{text-align:right;white-space:nowrap;}
 tr.lech td{background:#FFF4EC;}
 .note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:6px 0 0;}
 .trong{padding:28px 18px;text-align:center;color:var(--muted);font-size:13px;}
-@media (max-width:1100px){.hk{grid-template-columns:repeat(2,1fr);} .gd{grid-template-columns:1fr;}}
+/* Mục Tổng hợp (29/12/2026) */
+.moc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.moc .o{border:1px solid var(--border);border-radius:10px;background:var(--card);padding:9px 13px;font-size:12.5px;line-height:1.55;}
+.moc .o b{font-size:15px;font-variant-numeric:tabular-nums;}
+.moc .o .nguon{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);}
+.kpi .bh{font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums;}
+.kpi .pal{font-size:12px;font-weight:600;color:#9a6b12;font-family:'Be Vietnam Pro',sans-serif;}
+.kpi .cnl{font-size:11.5px;color:var(--muted);margin-top:6px;border-top:1px dashed var(--border);padding-top:5px;font-variant-numeric:tabular-nums;}
+.lech-so{color:#C0392B;font-weight:600;}
+.khop{color:#2E7D32;}
+.kpi.moi{border-top:3px solid #0d7c66;}
+tr.nhom td{background:#F3F5F9;font-weight:600;font-size:12px;color:var(--muted);}
+tr.bam{cursor:pointer;} tr.bam:hover td{background:#EEF4FF;}
+td.bam-so{cursor:pointer;text-decoration:underline dotted;}
+@media (max-width:1100px){.hk{grid-template-columns:repeat(2,1fr);} .moc{grid-template-columns:1fr;} .gd{grid-template-columns:1fr;}}
 </style></head><body>
 <div class="dau"><b style="font-size:15px;margin-right:6px">Đối chiếu DMS bán hàng</b>
 <span id="chips"></span>
@@ -52,7 +68,9 @@ var GIAI_DOAN=[
   {so:2,ten:'Đối chiếu với BH',mo:'So DMS với DATA TỔNG / ĐƠN HÀNG theo số khung, số đơn hàng: trạng thái, ngày báo bán, phiên bản, màu, ngày nhập kho. Dòng lệch là việc admin cần xem lại.'},
   {so:3,ten:'Tự động hóa một phần',mo:'Phần nào khớp ổn định nhiều tuần thì tự cập nhật thay nhập tay, bắt đầu với LXX. Admin vẫn chịu trách nhiệm các thao tác đặt hàng, đổi màu, thanh toán, hủy.'}
 ];
-var D=null, mucDang=null, cnDang=null;
+var D=null, mucDang=null, cnDang=null, timSan='';
+var TH='_th';   // mã mục Tổng hợp (không nằm trong D.muc)
+var TEN_CN={NT:'Nha Trang',PY:'Phú Yên','ĐL':'Đà Lạt'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function soVN(v){return (typeof v==='number')?v.toLocaleString('vi-VN'):esc(v);}
 
@@ -74,7 +92,7 @@ function veMuc(){
   var m=(D.muc||[]).filter(function(x){return x.id===mucDang;})[0];
   var box=document.getElementById('bang');
   if(!m){ box.innerHTML=''; return; }
-  var q=(document.getElementById('tim')||{}).value||'';
+  var q=timSan||(document.getElementById('tim')||{}).value||''; timSan='';
   q=q.trim().toLowerCase();
   var rows=(m.dong||[]).filter(function(r){
     if(cnDang && m.cot_cn!=null && r[m.cot_cn]!==cnDang) return false;
@@ -99,32 +117,116 @@ function veMuc(){
   t.oninput=function(){ var pos=t.selectionStart; veMuc(); var n=document.getElementById('tim'); n.focus(); n.setSelectionRange(pos,pos); };
 }
 
+function lanToi(){
+  // Tác vụ máy phụ: 7h10 rồi mỗi giờ đến 18h10
+  var d=new Date(), h=d.getHours(), m=d.getMinutes();
+  if(h<7||(h===7&&m<10)) return '07:10 hôm nay';
+  if(h<18||(h===18&&m<10)) return String(m<10?h:h+1).padStart(2,'0')+':10';
+  return '07:10 sáng mai';
+}
+function cnXem(){ var cn=D.chi_nhanh||[]; return cnDang?cn.filter(function(c){return c===cnDang;}):cn; }
+function cong(o,ds){ var t=0; ds.forEach(function(c){ t+=(o&&o[c])||0; }); return t; }
+function palTxt(n){ return n?' <span class="pal">('+n+' Palisade)</span>':''; }
+
+function veTongHop(){
+  var T=D.tong_hop, ds=cnXem(), h='';
+  // 1. Hai mốc thời gian
+  h+='<div class="moc">'
+    +'<div class="o"><div class="nguon">DMS bán hàng HTV</div>Tải lúc <b>'+esc(D.updated_vn||'—')+'</b> · tự tải mỗi giờ 7h–18h, lần tới '+lanToi()+'</div>'
+    +'<div class="o"><div class="nguon">BH (Google Sheet admin nhập)</div>Bản đối chiếu <b>'+esc(D.bh_updated_vn||'—')+'</b> · trang BH đồng bộ 30 phút/lần</div>'
+    +'</div><p class="note" style="margin:-6px 0 12px">Cả hai nguồn đều có độ trễ: DMS chỉ tải theo giờ, BH chỉ có số khi admin đã nhập. Một dòng lệch có thể chỉ do một bên chưa kịp cập nhật — xem lại ở lần tải sau trước khi sửa.</p>';
+  // 2. KPI như tab 1 Hàng hóa + Xe trên đường
+  h+='<div class="hk">'+(T.kpi||[]).map(function(k){
+    var dms=cong(k.dms,ds), dp=cong(k.dms_pal,ds), sub='';
+    if(k.bh){
+      var bh=cong(k.bh,ds), bp=cong(k.bh_pal,ds), c=dms-bh;
+      sub='<div class="bh">BH: <b>'+bh+'</b>'+palTxt(bp)+' · '+(c?'<span class="lech-so">chênh '+(c>0?'+':'')+c+'</span>':'<span class="khop">khớp</span>')+'</div>';
+    } else sub='<div class="bh" style="color:var(--muted)">BH không theo dõi</div>';
+    var cnl=ds.length>1?'<div class="cnl">'+ds.map(function(c){
+      return c+' '+((k.dms||{})[c]||0)+(k.bh?' / BH '+((k.bh||{})[c]||0):'');
+    }).join(' · ')+'</div>':'';
+    return '<div class="kpi'+(k.bh?'':' moi')+'" title="'+esc(k.dinh_nghia)+'"><div class="kpi-label">'+esc(k.nhan)+' (DMS)</div>'
+      +'<div class="kpi-num">'+soVN(dms)+palTxt(dp)+'</div>'+sub+cnl+'</div>';
+  }).join('')+'</div>';
+  h+='<p class="note" style="margin:-4px 0 12px">'+(T.kpi||[]).map(function(k){return '<b>'+esc(k.nhan)+'</b>: '+esc(k.dinh_nghia);}).join('. ')+'.</p>';
+  // 3. Phân loại lệch
+  var nhom={lech:'Lệch với BH — admin xem lại',bl:'Bảo lãnh cần theo dõi (một xe có thể thuộc nhiều dòng)'};
+  var bang='<table><thead><tr><th class="stt">STT</th><th>Loại</th>'+ds.map(function(c){return '<th style="text-align:right">'+c+'</th>';}).join('')+(ds.length>1?'<th style="text-align:right">Tổng</th>':'')+'</tr></thead><tbody>';
+  var stt=0, coDong=false;
+  ['lech','bl'].forEach(function(g){
+    var rows=(T.loai_lech||[]).filter(function(x){return x.nhom===g && cong(x.so,ds)>0;});
+    if(!rows.length) return;
+    coDong=true;
+    bang+='<tr class="nhom"><td></td><td colspan="'+(ds.length+(ds.length>1?2:1))+'">'+nhom[g]+'</td></tr>';
+    rows.forEach(function(x){
+      stt++;
+      bang+='<tr class="bam" data-muc="'+esc(x.muc)+'" data-tim="'+esc(x.tim)+'"><td class="stt">'+stt+'</td><td>'+esc(x.loai)+'</td>'
+        +ds.map(function(c){var n=(x.so||{})[c]||0; return '<td class="so'+(n?' bam-so':'')+'" data-cn="'+c+'">'+(n||'—')+'</td>';}).join('')
+        +(ds.length>1?'<td class="so"><b>'+cong(x.so,ds)+'</b></td>':'')+'</tr>';
+    });
+  });
+  if(!coDong) bang+='<tr><td colspan="'+(ds.length+3)+'" class="trong">Không thấy lệch với BH.</td></tr>';
+  bang+='</tbody></table>';
+  h+='<div class="panel"><h3><span class="chart-num">A</span> Phân loại lệch</h3><p class="note" style="margin:0 0 8px">Bấm một dòng để xem danh sách xe; bấm số của chi nhánh để xem riêng chi nhánh đó.</p><div class="table-wrap">'+bang+'</div></div>';
+  // 4. Diễn biến mới từ HTV
+  var dbr=(T.dien_bien||[]).filter(function(x){return cong(x.so,ds)>0;});
+  var b2='<table><thead><tr><th class="stt">STT</th><th>Diễn biến</th>'+ds.map(function(c){return '<th style="text-align:right">'+c+'</th>';}).join('')+'</tr></thead><tbody>';
+  if(!dbr.length) b2+='<tr><td colspan="'+(ds.length+2)+'" class="trong">Chưa có diễn biến mới từ ngày làm việc trước.</td></tr>';
+  dbr.forEach(function(x,i){
+    b2+='<tr class="bam" data-muc="dien_bien" data-tim="'+esc(x.loai)+'"><td class="stt">'+(i+1)+'</td><td>'+esc(x.loai)+'</td>'
+      +ds.map(function(c){var n=(x.so||{})[c]||0; return '<td class="so'+(n?' bam-so':'')+'" data-cn="'+c+'">'+(n||'—')+'</td>';}).join('')+'</tr>';
+  });
+  b2+='</tbody></table>';
+  h+='<div class="panel"><h3><span class="chart-num">B</span> Diễn biến mới từ HTV</h3><p class="note" style="margin:0 0 8px">Sự kiện trên DMS từ ngày làm việc trước (thứ Hai: từ thứ Bảy): duyệt LXX, xuất kho, giao đến đại lý, báo bán, đơn được duyệt, mở bảo lãnh. Xem được ngay, không cần chờ admin cập nhật BH.</p><div class="table-wrap">'+b2+'</div></div>';
+  if((D.admin_nghi||[]).length) h+='<p class="nhan-dinh" style="border-left-color:#d97706">Admin bán hàng '+D.admin_nghi.map(function(x){return x.cn;}).join(', ')+' không có chấm công hôm nay (chấm công '+esc(D.cham_cong_vn||'')+'): dữ liệu BH của chi nhánh này có thể chưa được cập nhật. Tab 1 Hàng hóa đang hiện ghi chú.</p>';
+  return h;
+}
+
+function batBam(){
+  document.querySelectorAll('tr.bam').forEach(function(tr){
+    tr.onclick=function(e){
+      var td=e.target.closest('td[data-cn]');
+      if(td && td.textContent!=='—') cnDang=td.getAttribute('data-cn');
+      mucDang=tr.getAttribute('data-muc'); timSan=tr.getAttribute('data-tim')||''; ve();
+    };
+  });
+}
+
 function ve(){
   var cn=D.chi_nhanh||[];
   document.getElementById('trang-thai').textContent='DMS '+cn.join(', ')+' · cập nhật '+(D.updated_vn||D.updated_at||'—');
-  document.getElementById('chips').innerHTML=(D.muc||[]).map(function(m,i){
-    return '<button class="chip'+(m.id===mucDang?' on':'')+'" data-m="'+esc(m.id)+'">'+(i+1)+'. '+esc(m.ten||m.tieu_de)+'</button>';
+  if(D.bh_updated_vn) document.getElementById('trang-thai').textContent='DMS tải '+(D.updated_vn||'—')+' · BH bản '+D.bh_updated_vn;
+  var dsMuc=(D.tong_hop?[{id:TH,ten:'Tổng hợp'}]:[]).concat(D.muc||[]);
+  document.getElementById('chips').innerHTML=dsMuc.map(function(m,i){
+    return '<button class="chip'+(m.id===mucDang?' on':'')+'" data-m="'+esc(m.id)+'">'+(D.tong_hop?i:i+1)+'. '+esc(m.ten||m.tieu_de)+'</button>';
   }).join('');
-  document.getElementById('cn-chips').innerHTML=['', 'NT','PY','DL'].map(function(c){
+  document.getElementById('cn-chips').innerHTML=['', 'NT','PY','ĐL'].map(function(c){
     var co=!c || cn.indexOf(c)>=0;
-    return '<button class="chip'+((cnDang||'')===c?' on':'')+'" data-cn="'+c+'"'+(co?'':' disabled title="Chưa tải chi nhánh này"')+'>'+(c?({NT:'Nha Trang',PY:'Phú Yên',DL:'Đà Lạt'}[c]):'Tất cả')+'</button>';
+    return '<button class="chip'+((cnDang||'')===c?' on':'')+'" data-cn="'+c+'"'+(co?'':' disabled title="Chưa tải chi nhánh này"')+'>'+(c?TEN_CN[c]:'Tất cả')+'</button>';
   }).join('');
+  if(mucDang===TH){
+    document.getElementById('noidung').innerHTML='<div class="wrap">'+(D.nhan_dinh?'<p class="nhan-dinh">'+esc(D.nhan_dinh)+'</p>':'')+veTongHop()+giaiDoanHTML(D.giai_doan||1,'C')+'</div>';
+    document.querySelectorAll('#chips [data-m]').forEach(function(b){ b.onclick=function(){ mucDang=b.getAttribute('data-m'); ve(); }; });
+    document.querySelectorAll('#cn-chips [data-cn]').forEach(function(b){ b.onclick=function(){ if(b.disabled) return; cnDang=b.getAttribute('data-cn')||null; ve(); }; });
+    batBam();
+    return;
+  }
   var kpi=(D.tom_tat||[]).map(function(k){
     return '<div class="kpi'+(k.canh_bao?' canh':'')+'"><div class="kpi-label">'+esc(k.nhan)+'</div><div class="kpi-num">'+soVN(k.so)+'</div><div class="kpi-sub">'+esc(k.ghi_chu||'')+'</div></div>';
   }).join('');
   document.getElementById('noidung').innerHTML='<div class="wrap">'+
-    (D.nhan_dinh?'<p class="nhan-dinh">'+esc(D.nhan_dinh)+'</p>':'')+
-    (kpi?'<div class="hk">'+kpi+'</div>':'')+
-    '<div id="bang"></div>'+giaiDoanHTML(D.giai_doan||1,'B')+'</div>';
-  document.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){ mucDang=b.getAttribute('data-m'); ve(); }; });
-  document.querySelectorAll('[data-cn]').forEach(function(b){ b.onclick=function(){ if(b.disabled) return; cnDang=b.getAttribute('data-cn')||null; ve(); }; });
+    (D.nhan_dinh&&!D.tong_hop?'<p class="nhan-dinh">'+esc(D.nhan_dinh)+'</p>':'')+
+    (kpi&&!D.tong_hop?'<div class="hk">'+kpi+'</div>':'')+
+    '<div id="bang"></div>'+(D.tong_hop?'':giaiDoanHTML(D.giai_doan||1,'B'))+'</div>';
+  document.querySelectorAll('#chips [data-m]').forEach(function(b){ b.onclick=function(){ mucDang=b.getAttribute('data-m'); ve(); }; });
+  document.querySelectorAll('#cn-chips [data-cn]').forEach(function(b){ b.onclick=function(){ if(b.disabled) return; cnDang=b.getAttribute('data-cn')||null; ve(); }; });
   veMuc();
 }
 
 fetch('dms_bh.json?v='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
   D=j;
   if(!D.muc || !D.muc.length){ veTrong(); return; }
-  mucDang=D.muc[0].id;
+  mucDang=D.tong_hop?TH:D.muc[0].id;
   ve();
 }).catch(veTrong);
 </script>

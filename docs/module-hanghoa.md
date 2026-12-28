@@ -110,3 +110,7 @@ Chỉ áp cho model Creta, xử lý ngay lúc đọc dữ liệu bằng `_crNorm
 ## "Giá & hỗ trợ HTV" (`renderGiaHT()`, thêm 24/12/2026)
 
 Ô KPI ngay sau nhóm Chi tiết TK/SX 2025/Tồn >60 ngày/Xe Nhà máy (anh Khanh chọn vị trí). Bấm mở bảng 3 nhóm: xe SX 2026 & Tucson 2025 nhóm Nam Trung Bộ (giá khuyến nghị, hỗ trợ, giá trừ hỗ trợ), xe tồn kho trước 01/12 (toàn quốc), Palisade LX3 (chỉ giá bán lẻ khuyến nghị; **không đưa giá HTV bán đại lý lên trang**, anh Khanh 24/12/2026). Dữ liệu hardcode `GIA_HT_HTV`, cập nhật tay hằng tháng (xem `docs/cap-nhat-thu-cong.md`). Không phụ thuộc bộ lọc kho/năm.
+
+## Ghi chú "admin bán hàng nghỉ" (`_loadAdminNghi()`, thêm 29/12/2026)
+
+Dòng vàng nhạt trên hàng KPI khi admin bán hàng một chi nhánh không có chấm công hôm nay: dữ liệu chi nhánh đó có thể chưa cập nhật trong ngày. Nguồn và cách hiện: [module-dmsbh.md](module-dmsbh.md) mục "Ghi chú admin nghỉ".
