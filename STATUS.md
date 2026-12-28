@@ -1,5 +1,5 @@
 # Status – Hệ thống báo cáo nội bộ Hyundai Tín Thanh (BH)
-Cập nhật: 26/12/2026
+Cập nhật: 28/12/2026
 
 ## Trạng thái: 🟡 Cần chú ý
 
@@ -9,6 +9,7 @@ Cập nhật: 26/12/2026
 Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng xe (đề xuất chi nhánh, công văn HTV, quy tắc đặt hàng) chuyển sang project `G:\My Drive\1. Project A\36. Dat hang` từ 09/12/2026; BH chỉ giữ bảng web "Giả định đặt hàng". Mô tả hệ thống: xem `CLAUDE.md` và `docs/`.
 
 ## Việc tiếp theo
+- [ ] 2.6 Đối chiếu DMS: khảo sát DMS bán hàng PY (địa chỉ, tài khoản, API), viết script máy phụ ghi `dms_bh.json`
 - [ ] Admin kiểm tra giá bán DS NỢ XE: Palisade Calligraphy 7 chỗ PY (khung …001624) ghi 1.489 tr, thấp hơn mức 1.699 → lỗ ≈ 141 tr; 4 khách DS nợ chưa có giá bán
 - [ ] Công nợ BH Phú Yên (báo cáo tuần): dán `TinThanh_CongNo_Sync.gs` vào script.google.com (điền token, bật Drive API, chạy ▶ `congNoSyncNgay` rồi `setupCongNoTrigger`), kế toán trưởng cập nhật file mỗi thứ 7 (kể cả đổi ngày "ĐẾN" ở ô A1); push `baocaotuan.html` + `congno.json`
 - [ ] Báo cáo tuần: dán hàm `doanhThuDVTuDong()` vào script Báo cáo tuần, chạy 1 lần (xoá + bỏ tô cam ô C15, sửa mục J Hướng dẫn ở NT, PY, file mẫu)
@@ -32,6 +33,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 28/12/2026 | Thêm 2.6 Đối chiếu DMS bán hàng (`dms_bh.html`, chỉ Admin, chưa có dữ liệu; làm trước với PY): docs/module-dmsbh.md |
 | 26/12/2026 | Bảng 12 Palisade LX3 thêm cột LN gộp, tỷ lệ, dòng tổng (quyền ln; gồm bán ngang, khách chờ xe theo DS NỢ XE, giá vốn chưa có thì ước theo phiên bản): docs/module-hanghoa.md. Đã dán AutoSync 05/12 |
 | 25/12/2026 | Các trang tải JSON từ GitHub Pages thay raw.githubusercontent (raw trả 503; tac_vu qua API GitHub). Creta: tính toán không tách CKD/CBU, CKD chỉ hiện ở Hàng hóa: docs/module-hanghoa.md. 2.5 thêm bảng A đề xuất đặt hàng 3 chi nhánh |
 | 23/12/2026 | Tab 2 thêm sub-tab 2.4 Radar chỉ số bán hàng (5 trục, lũy kế 3 tháng; Lợi nhuận ẩn với MKT; `docs/module-chisobh.md`) |
@@ -51,4 +53,3 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 | 18/12/2026 | Tab 3 tách 2 sub-tab: 3.2 Radar chỉ số Dịch vụ (`chiso_dv.html`, `docs/module-chisodv.md`); tab 9 thêm tab con 7 Radar xưởng (`docs/module-kqkd.md`) |
 | 18/12/2026 | KQKD (tab 9): thêm kỳ T11/2026, thẻ Lưu ý 5 "Số liệu cần lưu ý khi đọc", đánh số 6 tab con (push 03f25fbf, 7672b474; `docs/module-kqkd.md`) |
 | 15/12/2026 | Bỏ việc "Báo cáo tuần W47 chốt 25/11" (tuần đã qua; anh Khanh đồng ý, rà soát 14/12 #8) |
-| 15/12/2026 | Chấm công: sửa giao diện theo chấm điểm Giao diện 1 (6,5/10): nút lọc cao 25px bo 6px, rê chuột xem giờ chấm, dòng chi tiết lên trên bảng, bỏ chữ lặp và "(chưa rõ)" trong nhóm chưa khớp |

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đối chiếu DMS bán hàng — Tín Thanh Group</title>
+<link rel="stylesheet" href="chung.css">
+<style>
+/* Trang 2.6 Đối chiếu DMS bán hàng (28/12/2026, anh Khanh). Chỉ Admin (khóa ở index.html, quyền 'dms').
+   Dữ liệu dms_bh.json do máy phụ Project A ghi (tải DMS bán hàng, làm trước với tài khoản PY).
+   Giai đoạn 1: báo cáo riêng từ DMS, độc lập với DATA TỔNG. Giai đoạn 2: đối chiếu với DATA TỔNG / ĐƠN HÀNG.
+   Giai đoạn 3: tự động hóa một phần (vd. LXX). Cấu trúc JSON: docs/module-dmsbh.md. */
+html,body{height:100%;}
+body{display:flex;flex-direction:column;}
+.dau{display:flex;align-items:center;gap:8px;padding:8px 18px;border-bottom:1px solid var(--border);background:var(--card);flex-wrap:wrap;}
+.dau .sub{font-size:12px;color:var(--muted);margin-left:auto;}
+.chip{border:1px solid var(--border);background:#fff;border-radius:16px;padding:4px 13px;font-size:12.5px;cursor:pointer;}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+.chip:disabled{opacity:.45;cursor:default;}
+.ngan{width:1px;height:22px;background:var(--border);margin:0 4px;}
+#noidung{flex:1;min-height:0;overflow:auto;}
+.wrap{padding:12px 18px 24px;}
+.hk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.kpi{padding:10px 14px;} .kpi-num{font-size:22px;margin-bottom:3px;}
+.kpi.canh .kpi-num{color:#C0392B;}
+.panel{padding:12px 14px;margin-bottom:12px;}
+.nhan-dinh{font-size:13px;line-height:1.55;margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--blue);background:var(--card);border-radius:0 8px 8px 0;}
+.gd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.gd .muc{border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.55;}
+.gd .muc b.t{color:var(--blue);}
+.tt{display:inline-block;padding:1px 8px;border-radius:9px;font-size:11.5px;border:1px solid var(--border);white-space:nowrap;margin-left:6px;}
+.tt.dang{background:#E8F0E8;border-color:#C8DCC8;}
+.tt.lech{background:#FBE5D6;border-color:#F4C7A8;}
+.loc{display:flex;gap:8px;align-items:center;margin:0 0 8px;}
+.loc input{font:inherit;font-size:12.5px;border:1px solid var(--border);border-radius:8px;padding:5px 10px;width:260px;}
+.loc .dem{font-size:12px;color:var(--muted);}
+.table-wrap{overflow-x:auto;}
+table{font-size:12.5px;width:100%;} tbody td{padding:5px 8px;} thead th{padding:6px 8px;text-align:left;white-space:nowrap;}
+td.stt,th.stt{width:38px;text-align:center;} td.stt{color:var(--muted);}
+td.so{text-align:right;white-space:nowrap;}
+tr.lech td{background:#FFF4EC;}
+.note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:6px 0 0;}
+.trong{padding:28px 18px;text-align:center;color:var(--muted);font-size:13px;}
+@media (max-width:1100px){.hk{grid-template-columns:repeat(2,1fr);} .gd{grid-template-columns:1fr;}}
+</style></head><body>
+<div class="dau"><b style="font-size:15px;margin-right:6px">Đối chiếu DMS bán hàng</b>
+<span id="chips"></span>
+<span class="ngan"></span>
+<span id="cn-chips"></span>
+<span class="sub" id="trang-thai">Đang tải…</span></div>
+<div id="noidung"><div class="trong">Đang tải dữ liệu…</div></div>
+<script>
+var GIAI_DOAN=[
+  {so:1,ten:'Báo cáo riêng từ DMS',mo:'Tự tải dữ liệu DMS bán hàng (đơn hàng, xe về kho, báo bán, đổi màu, hủy…), trình bày riêng, không dùng số của Google Sheet admin.'},
+  {so:2,ten:'Đối chiếu với BH',mo:'So DMS với DATA TỔNG / ĐƠN HÀNG theo số khung, số đơn hàng: trạng thái, ngày báo bán, phiên bản, màu, ngày nhập kho. Dòng lệch là việc admin cần xem lại.'},
+  {so:3,ten:'Tự động hóa một phần',mo:'Phần nào khớp ổn định nhiều tuần thì tự cập nhật thay nhập tay, bắt đầu với LXX. Admin vẫn chịu trách nhiệm các thao tác đặt hàng, đổi màu, thanh toán, hủy.'}
+];
+var D=null, mucDang=null, cnDang=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function soVN(v){return (typeof v==='number')?v.toLocaleString('vi-VN'):esc(v);}
+
+function giaiDoanHTML(dang,chu){
+  return '<div class="panel"><h3><span class="chart-num">'+(chu||'A')+'</span> Lộ trình</h3><div class="gd">'+GIAI_DOAN.map(function(g){
+    var nhan=g.so<dang?'<span class="tt">Xong</span>':g.so===dang?'<span class="tt dang">Đang làm</span>':'';
+    return '<div class="muc"><b class="t">Giai đoạn '+g.so+'. '+g.ten+'</b>'+nhan+'<br>'+g.mo+'</div>';
+  }).join('')+'</div></div>';
+}
+
+function veTrong(){
+  document.getElementById('trang-thai').textContent='Chưa có dữ liệu';
+  document.getElementById('noidung').innerHTML='<div class="wrap">'+
+    '<p class="nhan-dinh">Chưa có dữ liệu DMS bán hàng. Bước tiếp theo: khảo sát DMS bán hàng bằng tài khoản Phú Yên (các màn hình, dữ liệu lấy được), rồi máy phụ tải hằng ngày và ghi vào trang này.</p>'+
+    giaiDoanHTML(1)+'</div>';
+}
+
+function veMuc(){
+  var m=(D.muc||[]).filter(function(x){return x.id===mucDang;})[0];
+  var box=document.getElementById('bang');
+  if(!m){ box.innerHTML=''; return; }
+  var q=(document.getElementById('tim')||{}).value||'';
+  q=q.trim().toLowerCase();
+  var rows=(m.dong||[]).filter(function(r){
+    if(cnDang && m.cot_cn!=null && r[m.cot_cn]!==cnDang) return false;
+    if(!q) return true;
+    return r.join(' ').toLowerCase().indexOf(q)>=0;
+  });
+  var cotSo=m.cot_so||[], cotLech=m.cot_lech;
+  var h='<div class="panel"><h3><span class="chart-num">A</span> '+esc(m.tieu_de)+'</h3>'+
+    (m.mo_ta?'<p class="note" style="margin:0 0 8px">'+esc(m.mo_ta)+'</p>':'')+
+    '<div class="loc"><input id="tim" placeholder="Tìm số khung, khách, model…" value="'+esc(q)+'"><span class="dem">'+rows.length+' / '+(m.dong||[]).length+' dòng</span></div>'+
+    '<div class="table-wrap"><table><thead><tr><th class="stt">STT</th>'+m.cot.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
+  if(!rows.length) h+='<tr><td colspan="'+(m.cot.length+1)+'" class="trong">Không có dòng nào.</td></tr>';
+  rows.forEach(function(r,i){
+    var lech=cotLech!=null && r[cotLech];
+    h+='<tr'+(lech?' class="lech"':'')+'><td class="stt">'+(i+1)+'</td>'+r.map(function(v,j){
+      return '<td'+(cotSo.indexOf(j)>=0?' class="so"':'')+'>'+soVN(v)+'</td>';
+    }).join('')+'</tr>';
+  });
+  h+='</tbody></table></div>'+(m.ghi_chu?'<p class="note">'+esc(m.ghi_chu)+'</p>':'')+'</div>';
+  box.innerHTML=h;
+  var t=document.getElementById('tim');
+  t.oninput=function(){ var pos=t.selectionStart; veMuc(); var n=document.getElementById('tim'); n.focus(); n.setSelectionRange(pos,pos); };
+}
+
+function ve(){
+  var cn=D.chi_nhanh||[];
+  document.getElementById('trang-thai').textContent='DMS '+cn.join(', ')+' · cập nhật '+(D.updated_vn||D.updated_at||'—');
+  document.getElementById('chips').innerHTML=(D.muc||[]).map(function(m,i){
+    return '<button class="chip'+(m.id===mucDang?' on':'')+'" data-m="'+esc(m.id)+'">'+(i+1)+'. '+esc(m.ten||m.tieu_de)+'</button>';
+  }).join('');
+  document.getElementById('cn-chips').innerHTML=['', 'NT','PY','DL'].map(function(c){
+    var co=!c || cn.indexOf(c)>=0;
+    return '<button class="chip'+((cnDang||'')===c?' on':'')+'" data-cn="'+c+'"'+(co?'':' disabled title="Chưa tải chi nhánh này"')+'>'+(c?({NT:'Nha Trang',PY:'Phú Yên',DL:'Đà Lạt'}[c]):'Tất cả')+'</button>';
+  }).join('');
+  var kpi=(D.tom_tat||[]).map(function(k){
+    return '<div class="kpi'+(k.canh_bao?' canh':'')+'"><div class="kpi-label">'+esc(k.nhan)+'</div><div class="kpi-num">'+soVN(k.so)+'</div><div class="kpi-sub">'+esc(k.ghi_chu||'')+'</div></div>';
+  }).join('');
+  document.getElementById('noidung').innerHTML='<div class="wrap">'+
+    (D.nhan_dinh?'<p class="nhan-dinh">'+esc(D.nhan_dinh)+'</p>':'')+
+    (kpi?'<div class="hk">'+kpi+'</div>':'')+
+    '<div id="bang"></div>'+giaiDoanHTML(D.giai_doan||1,'B')+'</div>';
+  document.querySelectorAll('[data-m]').forEach(function(b){ b.onclick=function(){ mucDang=b.getAttribute('data-m'); ve(); }; });
+  document.querySelectorAll('[data-cn]').forEach(function(b){ b.onclick=function(){ if(b.disabled) return; cnDang=b.getAttribute('data-cn')||null; ve(); }; });
+  veMuc();
+}
+
+fetch('dms_bh.json?v='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+  D=j;
+  if(!D.muc || !D.muc.length){ veTrong(); return; }
+  mucDang=D.muc[0].id;
+  ve();
+}).catch(veTrong);
+</script>
+</body></html>
