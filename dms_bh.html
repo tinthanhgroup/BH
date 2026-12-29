@@ -37,7 +37,7 @@ body{display:flex;flex-direction:column;}
 table{font-size:12.5px;width:100%;} tbody td{padding:5px 8px;} thead th{padding:6px 8px;text-align:left;white-space:nowrap;}
 td.stt,th.stt{width:38px;text-align:center;} td.stt{color:var(--muted);}
 td.so{text-align:right;white-space:nowrap;}
-tr.lech td{background:#FFF4EC;}
+tr.lech td{background:#FFF4EC;} tr.ss td{background:#FDECEA;} tr.ck td{background:#FFFBEA;}
 .note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:6px 0 0;}
 .trong{padding:28px 18px;text-align:center;color:var(--muted);font-size:13px;}
 /* Mục Tổng hợp (29/12/2026) */
@@ -56,6 +56,11 @@ tr.bam{cursor:pointer;} tr.bam:hover td{background:#EEF4FF;}
 td.bam-so{cursor:pointer;text-decoration:underline dotted;}
 .hai-cot{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start;margin-bottom:12px;}
 .hai-cot .panel{margin-bottom:0;}
+.ss-tong{font-size:13px;padding:8px 12px;margin:0 0 10px;border-radius:8px;background:#FDECEA;border:1px solid #F5C2BD;color:#9B2C22;}
+.ss-tong b{font-size:15px;} .ss-tong span{color:var(--muted);font-size:12px;margin-left:6px;}
+.ss-tong.khong{background:#EAF6EC;border-color:#C6E6CC;color:#256B33;}
+th.nhom-cot{text-align:center!important;border-bottom:1px solid rgba(255,255,255,.35);} td.ss-so{color:#C0392B;font-weight:700;}
+tr.theo-doi td{color:var(--muted);font-size:12px;}
 .hai-cot table{width:auto;min-width:100%;} .hai-cot td.so,.hai-cot th.so{width:64px;}
 @media (max-width:1100px){.hk{grid-template-columns:repeat(2,1fr);} .moc{grid-template-columns:1fr;} .hai-cot{grid-template-columns:1fr;} .gd{grid-template-columns:1fr;}}
 </style></head><body>
@@ -100,17 +105,19 @@ function veMuc(){
   var rows=(m.dong||[]).filter(function(r){
     if(cnDang && m.cot_cn!=null && r[m.cot_cn]!==cnDang) return false;
     if(!q) return true;
-    return r.join(' ').toLowerCase().indexOf(q)>=0;
+    var t=r.join(' ').toLowerCase();
+    return q.split('|').every(function(p){ p=p.trim(); return !p || t.indexOf(p)>=0; });
   });
   var cotSo=m.cot_so||[], cotLech=m.cot_lech;
   var h='<div class="panel"><h3><span class="chart-num">A</span> '+esc(m.tieu_de)+'</h3>'+
     (m.mo_ta?'<p class="note" style="margin:0 0 8px">'+esc(m.mo_ta)+'</p>':'')+
-    '<div class="loc"><input id="tim" placeholder="Tìm số khung, khách, model…" value="'+esc(q)+'"><span class="dem">'+rows.length+' / '+(m.dong||[]).length+' dòng</span></div>'+
+    '<div class="loc"><input id="tim" placeholder="Tìm số khung, model… (nhiều điều kiện: a | b)" value="'+esc(q)+'"><span class="dem">'+rows.length+' / '+(m.dong||[]).length+' dòng</span></div>'+
     '<div class="table-wrap"><table><thead><tr><th class="stt">STT</th>'+m.cot.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
   if(!rows.length) h+='<tr><td colspan="'+(m.cot.length+1)+'" class="trong">Không có dòng nào.</td></tr>';
   rows.forEach(function(r,i){
-    var lech=cotLech!=null && r[cotLech];
-    h+='<tr'+(lech?' class="lech"':'')+'><td class="stt">'+(i+1)+'</td>'+r.map(function(v,j){
+    var lech=cotLech!=null && r[cotLech], pl=m.cot_loai!=null?String(r[m.cot_loai]||''):null;
+    var cls=pl==null?(lech?'lech':''):(pl.indexOf('Cần kiểm tra')===0?'lech ss':pl==='Cần cập nhật'?'ck':'');
+    h+='<tr'+(cls?' class="'+cls+'"':'')+'><td class="stt">'+(i+1)+'</td>'+r.map(function(v,j){
       return '<td'+(cotSo.indexOf(j)>=0?' class="so"':'')+'>'+soVN(v)+'</td>';
     }).join('')+'</tr>';
   });
@@ -152,26 +159,40 @@ function veTongHop(){
       +'<div class="kpi-num">'+soVN(dms)+palTxt(dp)+'</div>'+sub+cnl+'</div>';
   }).join('')+'</div>';
   h+='<p class="note" style="margin:-4px 0 12px">'+(T.kpi||[]).map(function(k){return '<b>'+esc(k.nhan)+'</b>: '+esc(k.dinh_nghia);}).join('. ')+'.</p>';
-  // 3. Phân loại lệch
-  var nhom={lech:'Lệch với BH — admin xem lại',bl:'Bảo lãnh cần theo dõi (một xe có thể thuộc nhiều dòng)'};
-  var bang='<table><thead><tr><th class="stt">STT</th><th>Loại</th>'+ds.map(function(c){return '<th class="so" style="text-align:right">'+c+'</th>';}).join('')+(ds.length>1?'<th class="so" style="text-align:right">Tổng</th>':'')+'</tr></thead><tbody>';
-  var stt=0, coDong=false;
-  ['lech','bl'].forEach(function(g){
-    var rows=(T.loai_lech||[]).filter(function(x){return x.nhom===g && cong(x.so,ds)>0;});
-    if(!rows.length) return;
-    coDong=true;
-    bang+='<tr class="nhom"><td></td><td colspan="'+(ds.length+(ds.length>1?2:1))+'">'+nhom[g]+'</td></tr>';
-    rows.forEach(function(x){
+  // 3. Phân loại lệch: Cần kiểm tra (lệch quá hạn, đưa về 0; không quy lỗi cho ai) / Cần cập nhật (còn trong hạn) / Theo dõi; bảo lãnh để bảng riêng (C)
+  var L=T.loai_lech||[], coMoi=L.some(function(x){return x.ss;});
+  function oSo(x,k,c,them){ var n=((x[k]||{})[c])||0;
+    return '<td class="so'+(n?' bam-so':'')+(k==='ss'&&n?' ss-so':'')+'" data-cn="'+c+'" data-them="'+them+'">'+(n||'—')+'</td>'; }
+  var bang='', stt=0;
+  if(coMoi){
+    var tss=0, tck=0; L.forEach(function(x){ if(x.nhom==='lech'){ tss+=cong(x.ss,ds); tck+=cong(x.ck,ds); } });
+    var hai=ds.length>1;
+    bang+='<div class="ss-tong'+(tss?'':' khong')+'"><b>'+tss+'</b> dòng <b>cần kiểm tra</b> (lệch đã quá hạn) — đưa về 0'
+      +'<span>· '+tck+' dòng cần cập nhật (còn trong hạn: hết ngày làm việc kế tiếp sau thay đổi)</span></div>';
+    bang+='<table><thead><tr><th class="stt" rowspan="2">STT</th><th rowspan="2">Loại</th><th class="nhom-cot ss-cot" colspan="'+(ds.length+(hai?1:0))+'">Cần kiểm tra</th><th class="nhom-cot" colspan="'+(ds.length+(hai?1:0))+'">Cần cập nhật</th></tr><tr>';
+    ['ss','ck'].forEach(function(){ bang+=ds.map(function(c){return '<th class="so" style="text-align:right">'+c+'</th>';}).join('')+(hai?'<th class="so" style="text-align:right">Tổng</th>':''); });
+    bang+='</tr></thead><tbody>';
+    var lech=L.filter(function(x){return x.nhom==='lech' && cong(x.ss,ds)+cong(x.ck,ds)>0;});
+    lech.sort(function(a,b){return cong(b.ss,ds)-cong(a.ss,ds);});
+    lech.forEach(function(x){
       stt++;
       bang+='<tr class="bam" data-muc="'+esc(x.muc)+'" data-tim="'+esc(x.tim)+'"><td class="stt">'+stt+'</td><td>'+esc(x.loai)+'</td>'
-        +ds.map(function(c){var n=(x.so||{})[c]||0; return '<td class="so'+(n?' bam-so':'')+'" data-cn="'+c+'">'+(n||'—')+'</td>';}).join('')
-        +(ds.length>1?'<td class="so"><b>'+cong(x.so,ds)+'</b></td>':'')+'</tr>';
+        +ds.map(function(c){return oSo(x,'ss',c,'Cần kiểm tra');}).join('')+(hai?'<td class="so"><b>'+(cong(x.ss,ds)||'—')+'</b></td>':'')
+        +ds.map(function(c){return oSo(x,'ck',c,'Cần cập nhật');}).join('')+(hai?'<td class="so">'+(cong(x.ck,ds)||'—')+'</td>':'')+'</tr>';
     });
-  });
-  if(!coDong) bang+='<tr><td colspan="'+(ds.length+3)+'" class="trong">Không thấy lệch với BH.</td></tr>';
-  bang+='</tbody></table>';
-  h+='<div class="hai-cot"><div class="panel"><h3><span class="chart-num">A</span> Phân loại lệch</h3><p class="note" style="margin:0 0 8px">Bấm một dòng để xem danh sách xe; bấm số của chi nhánh để xem riêng chi nhánh đó.</p><div class="table-wrap">'+bang+'</div></div>';
-  // 4. Diễn biến mới từ HTV
+    if(!lech.length) bang+='<tr><td colspan="'+(2*ds.length+4)+'" class="trong">Không thấy lệch với BH.</td></tr>';
+    var td=L.filter(function(x){return x.nhom==='td' && cong(x.so,ds)>0;});
+    td.forEach(function(x){
+      stt++;
+      bang+='<tr class="bam theo-doi" data-muc="'+esc(x.muc)+'" data-tim="'+esc(x.tim)+'"><td class="stt">'+stt+'</td><td colspan="'+(2*ds.length+(hai?3:1))+'">Chỉ theo dõi: '+esc(x.loai)+' — '
+        +ds.map(function(c){return c+' '+((x.so||{})[c]||0);}).join(', ')+'</td></tr>';
+    });
+    bang+='</tbody></table>';
+  } else {
+    bang+='<table><tbody>'+L.filter(function(x){return x.nhom==='lech';}).map(function(x,i){return '<tr class="bam" data-muc="'+esc(x.muc)+'" data-tim="'+esc(x.tim)+'"><td class="stt">'+(i+1)+'</td><td>'+esc(x.loai)+'</td><td class="so">'+cong(x.so,ds)+'</td></tr>';}).join('')+'</tbody></table>';
+  }
+  h+='<div class="hai-cot"><div class="panel"><h3><span class="chart-num">A</span> Lệch với BH</h3><p class="note" style="margin:0 0 8px">Bấm một dòng để xem danh sách xe; bấm một số để xem riêng chi nhánh và loại (cần kiểm tra / cần cập nhật) đó.</p><div class="table-wrap">'+bang+'</div></div>';
+  // 4. Diễn biến mới từ HTV + 5. Bảo lãnh (cột phải)
   var dbr=(T.dien_bien||[]).filter(function(x){return cong(x.so,ds)>0;});
   var b2='<table><thead><tr><th class="stt">STT</th><th>Diễn biến</th>'+ds.map(function(c){return '<th class="so" style="text-align:right">'+c+'</th>';}).join('')+'</tr></thead><tbody>';
   if(!dbr.length) b2+='<tr><td colspan="'+(ds.length+2)+'" class="trong">Chưa có diễn biến mới từ ngày làm việc trước.</td></tr>';
@@ -180,7 +201,16 @@ function veTongHop(){
       +ds.map(function(c){var n=(x.so||{})[c]||0; return '<td class="so'+(n?' bam-so':'')+'" data-cn="'+c+'">'+(n||'—')+'</td>';}).join('')+'</tr>';
   });
   b2+='</tbody></table>';
-  h+='<div class="panel"><h3><span class="chart-num">B</span> Diễn biến mới từ HTV</h3><p class="note" style="margin:0 0 8px">Sự kiện trên DMS từ ngày làm việc trước (thứ Hai: từ thứ Bảy): duyệt LXX, xuất kho, giao đến đại lý, báo bán, đơn được duyệt, mở bảo lãnh. Xem được ngay, không cần chờ admin cập nhật BH.</p><div class="table-wrap">'+b2+'</div></div></div>';
+  var bl=L.filter(function(x){return x.nhom==='bl' && cong(x.so,ds)>0;});
+  var b3='<table><thead><tr><th class="stt">STT</th><th>Bảo lãnh</th>'+ds.map(function(c){return '<th class="so" style="text-align:right">'+c+'</th>';}).join('')+'</tr></thead><tbody>';
+  if(!bl.length) b3+='<tr><td colspan="'+(ds.length+2)+'" class="trong">Không có bảo lãnh cần theo dõi.</td></tr>';
+  bl.forEach(function(x,i){
+    b3+='<tr class="bam" data-muc="'+esc(x.muc)+'" data-tim="'+esc(x.tim)+'"><td class="stt">'+(i+1)+'</td><td>'+esc(x.loai)+'</td>'
+      +ds.map(function(c){var n=(x.so||{})[c]||0; return '<td class="so'+(n?' bam-so':'')+'" data-cn="'+c+'">'+(n||'—')+'</td>';}).join('')+'</tr>';
+  });
+  b3+='</tbody></table>';
+  h+='<div><div class="panel"><h3><span class="chart-num">B</span> Diễn biến mới từ HTV</h3><p class="note" style="margin:0 0 8px">Sự kiện trên DMS từ ngày làm việc trước (thứ Hai: từ thứ Bảy). Xem được ngay, không cần chờ admin cập nhật BH.</p><div class="table-wrap">'+b2+'</div></div>'
+    +'<div class="panel" style="margin-top:12px"><h3><span class="chart-num">C</span> Bảo lãnh cần theo dõi</h3><p class="note" style="margin:0 0 8px">Phía HTV, không phải chênh lệch dữ liệu BH. Một xe có thể thuộc nhiều dòng.</p><div class="table-wrap">'+b3+'</div></div></div></div>';
   if((D.admin_nghi||[]).length) h+='<p class="nhan-dinh" style="border-left-color:#d97706">Admin bán hàng '+D.admin_nghi.map(function(x){return x.cn;}).join(', ')+' không có chấm công hôm nay (chấm công '+esc(D.cham_cong_vn||'')+'): dữ liệu BH của chi nhánh này có thể chưa được cập nhật. Tab 1 Hàng hóa đang hiện ghi chú.</p>';
   return h;
 }
@@ -190,7 +220,8 @@ function batBam(){
     tr.onclick=function(e){
       var td=e.target.closest('td[data-cn]');
       if(td && td.textContent!=='—') cnDang=td.getAttribute('data-cn');
-      mucDang=tr.getAttribute('data-muc'); timSan=tr.getAttribute('data-tim')||''; ve();
+      var them=td&&td.textContent!=='—'?td.getAttribute('data-them'):'';
+      mucDang=tr.getAttribute('data-muc'); timSan=(tr.getAttribute('data-tim')||'')+(them?' | '+them:''); ve();
     };
   });
 }
@@ -208,7 +239,7 @@ function ve(){
     return '<button class="chip'+((cnDang||'')===c?' on':'')+'" data-cn="'+c+'"'+(co?'':' disabled title="Chưa tải chi nhánh này"')+'>'+(c?TEN_CN[c]:'Tất cả')+'</button>';
   }).join('');
   if(mucDang===TH){
-    document.getElementById('noidung').innerHTML='<div class="wrap">'+(D.nhan_dinh?'<p class="nhan-dinh">'+esc(D.nhan_dinh)+'</p>':'')+veTongHop()+giaiDoanHTML(D.giai_doan||1,'C')+'</div>';
+    document.getElementById('noidung').innerHTML='<div class="wrap">'+(D.nhan_dinh?'<p class="nhan-dinh">'+esc(D.nhan_dinh)+'</p>':'')+veTongHop()+giaiDoanHTML(D.giai_doan||1,'D')+'</div>';
     document.querySelectorAll('#chips [data-m]').forEach(function(b){ b.onclick=function(){ mucDang=b.getAttribute('data-m'); ve(); }; });
     document.querySelectorAll('#cn-chips [data-cn]').forEach(function(b){ b.onclick=function(){ if(b.disabled) return; cnDang=b.getAttribute('data-cn')||null; ve(); }; });
     batBam();

@@ -4229,12 +4229,13 @@ function mkHHFilters(){
     ? `<button class="fbtn${isHD?' active-kho':''}" onclick="toggleType('chuaHD')" style="${isHD?'border-color:#7c3aed;color:#6d28d9;background:#f5f3ff':''}"><span class="fbtn-dot" style="background:#7c3aed;${isHD?'':'opacity:.35'}"></span>Chưa xuất HD <span style="font-size:10px;background:${isHD?'#7c3aed':'#e0e7ff'};color:${isHD?'#fff':'#4338ca'};border-radius:8px;padding:1px 5px;margin-left:2px">${totChuaHD}</span></button>`
     : `<button class="fbtn" onclick="toggleType('chuaHD')" title="Chỉ Admin/Ban GĐ được xem mục này"><span class="fbtn-dot" style="background:#9ca3af;opacity:.35"></span>Chưa xuất HD 🔒</button>`;
   // "Đối chiếu DMS" (29/12/2026, anh Khanh; trước đó là sub-tab 2.6): chỉ Admin trang BH, người khác không thấy nút.
-  // Số trên nút = dòng lệch với BH (dms_bh.json, project 43 máy phụ ghi mỗi giờ). docs/module-dmsbh.md
+  // Số trên nút = dòng cần kiểm tra (lệch quá hạn, đưa về 0); file cũ chưa phân loại thì là tổng dòng lệch. docs/module-dmsbh.md
   var isDMS=typeFilter==='dms';
-  var dmsLech=(function(d){ if(!d) return null; if(d.tong_hop) return (d.tong_hop.loai_lech||[]).filter(function(x){return x.nhom==='lech';}).reduce(function(t,x){return t+x.tong;},0);
+  var dmsLech=(function(d){ if(!d) return null; if(d.can_kiem_tra) return Object.keys(d.can_kiem_tra).reduce(function(t,k){return t+d.can_kiem_tra[k];},0);   // số dòng cần kiểm tra (lệch quá hạn), 29/12/2026
+    if(d.tong_hop) return (d.tong_hop.loai_lech||[]).filter(function(x){return x.nhom==='lech';}).reduce(function(t,x){return t+x.tong;},0);
     var k=(d.tom_tat||[]).filter(function(x){return x.nhan==='Lệch với BH';})[0]; return k?k.so:null; })(window._dmsBH);
   var dmsBtn=(_authenticated&&_isAdmin)
-    ? `<button class="fbtn${isDMS?' active-kho':''}" onclick="toggleType('dms')" title="So DMS bán hàng HTV với dữ liệu admin nhập (chỉ Admin)" style="${isDMS?'border-color:#0d7c66;color:#0f5f50;background:#e6faf5':''}"><span class="fbtn-dot" style="background:#0d7c66;${isDMS?'':'opacity:.35'}"></span>Đối chiếu DMS`+(dmsLech!=null?` <span style="font-size:10px;background:${isDMS?'#0d7c66':'#d1fae5'};color:${isDMS?'#fff':'#065f46'};border-radius:8px;padding:1px 5px;margin-left:2px">${dmsLech}</span>`:'')+`</button>`
+    ? `<button class="fbtn${isDMS?' active-kho':''}" onclick="toggleType('dms')" title="So DMS bán hàng HTV với dữ liệu admin nhập (chỉ Admin). Số = dòng cần kiểm tra (lệch đã quá hạn)" style="${isDMS?'border-color:#0d7c66;color:#0f5f50;background:#e6faf5':''}"><span class="fbtn-dot" style="background:#0d7c66;${isDMS?'':'opacity:.35'}"></span>Đối chiếu DMS`+(dmsLech!=null?` <span style="font-size:10px;background:${isDMS?'#0d7c66':'#d1fae5'};color:${isDMS?'#fff':'#065f46'};border-radius:8px;padding:1px 5px;margin-left:2px">${dmsLech}</span>`:'')+`</button>`
     : '';
   var hasActive=(khoActive()||typeFilter);
   return `<div class="filters">`
