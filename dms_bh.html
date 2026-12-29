@@ -54,7 +54,10 @@ tr.lech td{background:#FFF4EC;}
 tr.nhom td{background:#F3F5F9;font-weight:600;font-size:12px;color:var(--muted);}
 tr.bam{cursor:pointer;} tr.bam:hover td{background:#EEF4FF;}
 td.bam-so{cursor:pointer;text-decoration:underline dotted;}
-@media (max-width:1100px){.hk{grid-template-columns:repeat(2,1fr);} .moc{grid-template-columns:1fr;} .gd{grid-template-columns:1fr;}}
+.hai-cot{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start;margin-bottom:12px;}
+.hai-cot .panel{margin-bottom:0;}
+.hai-cot table{width:auto;min-width:100%;} .hai-cot td.so,.hai-cot th.so{width:64px;}
+@media (max-width:1100px){.hk{grid-template-columns:repeat(2,1fr);} .moc{grid-template-columns:1fr;} .hai-cot{grid-template-columns:1fr;} .gd{grid-template-columns:1fr;}}
 </style></head><body>
 <div class="dau"><b style="font-size:15px;margin-right:6px">Đối chiếu DMS bán hàng</b>
 <span id="chips"></span>
@@ -151,7 +154,7 @@ function veTongHop(){
   h+='<p class="note" style="margin:-4px 0 12px">'+(T.kpi||[]).map(function(k){return '<b>'+esc(k.nhan)+'</b>: '+esc(k.dinh_nghia);}).join('. ')+'.</p>';
   // 3. Phân loại lệch
   var nhom={lech:'Lệch với BH — admin xem lại',bl:'Bảo lãnh cần theo dõi (một xe có thể thuộc nhiều dòng)'};
-  var bang='<table><thead><tr><th class="stt">STT</th><th>Loại</th>'+ds.map(function(c){return '<th style="text-align:right">'+c+'</th>';}).join('')+(ds.length>1?'<th style="text-align:right">Tổng</th>':'')+'</tr></thead><tbody>';
+  var bang='<table><thead><tr><th class="stt">STT</th><th>Loại</th>'+ds.map(function(c){return '<th class="so" style="text-align:right">'+c+'</th>';}).join('')+(ds.length>1?'<th class="so" style="text-align:right">Tổng</th>':'')+'</tr></thead><tbody>';
   var stt=0, coDong=false;
   ['lech','bl'].forEach(function(g){
     var rows=(T.loai_lech||[]).filter(function(x){return x.nhom===g && cong(x.so,ds)>0;});
@@ -167,17 +170,17 @@ function veTongHop(){
   });
   if(!coDong) bang+='<tr><td colspan="'+(ds.length+3)+'" class="trong">Không thấy lệch với BH.</td></tr>';
   bang+='</tbody></table>';
-  h+='<div class="panel"><h3><span class="chart-num">A</span> Phân loại lệch</h3><p class="note" style="margin:0 0 8px">Bấm một dòng để xem danh sách xe; bấm số của chi nhánh để xem riêng chi nhánh đó.</p><div class="table-wrap">'+bang+'</div></div>';
+  h+='<div class="hai-cot"><div class="panel"><h3><span class="chart-num">A</span> Phân loại lệch</h3><p class="note" style="margin:0 0 8px">Bấm một dòng để xem danh sách xe; bấm số của chi nhánh để xem riêng chi nhánh đó.</p><div class="table-wrap">'+bang+'</div></div>';
   // 4. Diễn biến mới từ HTV
   var dbr=(T.dien_bien||[]).filter(function(x){return cong(x.so,ds)>0;});
-  var b2='<table><thead><tr><th class="stt">STT</th><th>Diễn biến</th>'+ds.map(function(c){return '<th style="text-align:right">'+c+'</th>';}).join('')+'</tr></thead><tbody>';
+  var b2='<table><thead><tr><th class="stt">STT</th><th>Diễn biến</th>'+ds.map(function(c){return '<th class="so" style="text-align:right">'+c+'</th>';}).join('')+'</tr></thead><tbody>';
   if(!dbr.length) b2+='<tr><td colspan="'+(ds.length+2)+'" class="trong">Chưa có diễn biến mới từ ngày làm việc trước.</td></tr>';
   dbr.forEach(function(x,i){
     b2+='<tr class="bam" data-muc="dien_bien" data-tim="'+esc(x.loai)+'"><td class="stt">'+(i+1)+'</td><td>'+esc(x.loai)+'</td>'
       +ds.map(function(c){var n=(x.so||{})[c]||0; return '<td class="so'+(n?' bam-so':'')+'" data-cn="'+c+'">'+(n||'—')+'</td>';}).join('')+'</tr>';
   });
   b2+='</tbody></table>';
-  h+='<div class="panel"><h3><span class="chart-num">B</span> Diễn biến mới từ HTV</h3><p class="note" style="margin:0 0 8px">Sự kiện trên DMS từ ngày làm việc trước (thứ Hai: từ thứ Bảy): duyệt LXX, xuất kho, giao đến đại lý, báo bán, đơn được duyệt, mở bảo lãnh. Xem được ngay, không cần chờ admin cập nhật BH.</p><div class="table-wrap">'+b2+'</div></div>';
+  h+='<div class="panel"><h3><span class="chart-num">B</span> Diễn biến mới từ HTV</h3><p class="note" style="margin:0 0 8px">Sự kiện trên DMS từ ngày làm việc trước (thứ Hai: từ thứ Bảy): duyệt LXX, xuất kho, giao đến đại lý, báo bán, đơn được duyệt, mở bảo lãnh. Xem được ngay, không cần chờ admin cập nhật BH.</p><div class="table-wrap">'+b2+'</div></div></div>';
   if((D.admin_nghi||[]).length) h+='<p class="nhan-dinh" style="border-left-color:#d97706">Admin bán hàng '+D.admin_nghi.map(function(x){return x.cn;}).join(', ')+' không có chấm công hôm nay (chấm công '+esc(D.cham_cong_vn||'')+'): dữ liệu BH của chi nhánh này có thể chưa được cập nhật. Tab 1 Hàng hóa đang hiện ghi chú.</p>';
   return h;
 }
