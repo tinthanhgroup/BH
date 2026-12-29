@@ -1,11 +1,238 @@
 {
- "updated_at": "2026-12-28T18:06:13",
- "updated_vn": "28/12/2026 18:06",
+ "updated_at": "2026-12-29T07:10:00",
+ "updated_vn": "29/12/2026 07:10",
  "chi_nhanh": [
   "PY",
   "NT"
  ],
  "giai_doan": 1,
+ "bh_updated_vn": "29/12/2026 06:40",
+ "admin_nghi": [],
+ "cham_cong_vn": "28/12/2026 10:14",
+ "tong_hop": {
+  "kpi": [
+   {
+    "id": "ton_kho",
+    "nhan": "Tồn kho",
+    "dinh_nghia": "DMS: tại kho, chưa báo bán. BH: xe ở kho chi nhánh, chưa đánh dấu báo cáo DMS",
+    "dms": {
+     "PY": 15.0,
+     "NT": 37.0
+    },
+    "dms_pal": {
+     "PY": 2.0,
+     "NT": 7.0
+    },
+    "bh": {
+     "PY": 19,
+     "NT": 32
+    },
+    "bh_pal": {
+     "PY": 4,
+     "NT": 6
+    }
+   },
+   {
+    "id": "bo",
+    "nhan": "BO",
+    "dinh_nghia": "DMS: BO tháng N, N-, đang map VIN. BH: BO đã xác nhận (bỏ BO dự kiến như tab 1)",
+    "dms": {
+     "PY": 10.0,
+     "NT": 53.0
+    },
+    "dms_pal": {
+     "PY": 4.0,
+     "NT": 5.0
+    },
+    "bh": {
+     "PY": 9,
+     "NT": 54
+    },
+    "bh_pal": {
+     "PY": 4,
+     "NT": 5
+    }
+   },
+   {
+    "id": "lxx",
+    "nhan": "LXX",
+    "dinh_nghia": "DMS: đã có lệnh xuất chưa xuất kho + đang trên đường. BH: LXX (bỏ dòng đã về kho như tab 1)",
+    "dms": {
+     "PY": 1.0,
+     "NT": 8.0
+    },
+    "dms_pal": {
+     "PY": 1.0,
+     "NT": 6.0
+    },
+    "bh": {
+     "PY": 0,
+     "NT": 5
+    },
+    "bh_pal": {
+     "PY": 0,
+     "NT": 3
+    }
+   },
+   {
+    "id": "tren_duong",
+    "nhan": "Xe trên đường",
+    "dinh_nghia": "Chỉ DMS có: đã xuất kho HTV, chưa giao đến đại lý. BH không theo dõi riêng",
+    "dms": {
+     "PY": 1.0,
+     "NT": 5.0
+    },
+    "dms_pal": {
+     "PY": 1.0,
+     "NT": 3.0
+    },
+    "bh": null,
+    "bh_pal": null
+   }
+  ],
+  "loai_lech": [
+   {
+    "nhom": "lech",
+    "loai": "Xe chưa bán trên DMS, BH chưa có số khung",
+    "muc": "chua_ban",
+    "tim": "BH chưa có số khung",
+    "so": {
+     "PY": 4,
+     "NT": 28
+    },
+    "tong": 32
+   },
+   {
+    "nhom": "lech",
+    "loai": "DMS đã về kho, BH còn BO/LXX",
+    "muc": "chua_ban",
+    "tim": "DMS đã về kho",
+    "so": {
+     "PY": 1,
+     "NT": 0
+    },
+    "tong": 1
+   },
+   {
+    "nhom": "lech",
+    "loai": "BH ghi đã báo cáo DMS, DMS chưa báo bán",
+    "muc": "chua_ban",
+    "tim": "BH ghi đã báo cáo DMS",
+    "so": {
+     "PY": 1,
+     "NT": 0
+    },
+    "tong": 1
+   },
+   {
+    "nhom": "lech",
+    "loai": "DMS đã giao đến đại lý, BH còn BO/LXX",
+    "muc": "xuat_kho",
+    "tim": "DMS đã giao đến",
+    "so": {
+     "PY": 1,
+     "NT": 0
+    },
+    "tong": 1
+   },
+   {
+    "nhom": "lech",
+    "loai": "BH có báo bán, DMS chi nhánh chưa có",
+    "muc": "ban_le",
+    "tim": "BH có báo bán",
+    "so": {
+     "PY": 2,
+     "NT": 10
+    },
+    "tong": 12
+   },
+   {
+    "nhom": "lech",
+    "loai": "Ngày báo bán BH khác DMS",
+    "muc": "ban_le",
+    "tim": "Ngày báo bán lệch",
+    "so": {
+     "PY": 1,
+     "NT": 0
+    },
+    "tong": 1
+   },
+   {
+    "nhom": "bl",
+    "loai": "Xe đã duyệt đơn, chưa có bảo lãnh",
+    "muc": "bao_lanh",
+    "tim": "Chưa có bảo lãnh",
+    "so": {
+     "PY": 14,
+     "NT": 96
+    },
+    "tong": 110
+   },
+   {
+    "nhom": "bl",
+    "loai": "Trong số đó: đơn được gia hạn theo thư 25/12",
+    "muc": "bao_lanh",
+    "tim": "thư 25/12",
+    "so": {
+     "PY": 5,
+     "NT": 46
+    },
+    "tong": 51
+   },
+   {
+    "nhom": "bl",
+    "loai": "Đến hạn thanh toán trong 7 ngày",
+    "muc": "bao_lanh",
+    "tim": "Đến hạn thanh toán",
+    "so": {
+     "PY": 2,
+     "NT": 10
+    },
+    "tong": 12
+   },
+   {
+    "nhom": "bl",
+    "loai": "Thời hạn bảo lãnh khác chuẩn 15 ngày",
+    "muc": "bao_lanh",
+    "tim": "chuẩn 15",
+    "so": {
+     "PY": 7,
+     "NT": 9
+    },
+    "tong": 16
+   }
+  ],
+  "dien_bien": [
+   {
+    "loai": "Mở bảo lãnh",
+    "so": {
+     "PY": 1,
+     "NT": 1
+    }
+   },
+   {
+    "loai": "Đơn được duyệt",
+    "so": {
+     "PY": 0,
+     "NT": 5
+    }
+   },
+   {
+    "loai": "Duyệt LXX",
+    "so": {
+     "PY": 0,
+     "NT": 3
+    }
+   },
+   {
+    "loai": "Báo bán",
+    "so": {
+     "PY": 0,
+     "NT": 2
+    }
+   }
+  ]
+ },
  "nhan_dinh": "DMS PY, NT: 52 xe tại kho, 23 xe có HĐ bán lẻ chưa giao, 66 xe BO, 6 xe trên đường; báo bán tháng này 30 xe. 48 dòng lệch với BH cần admin xem lại.",
  "tom_tat": [
   {
@@ -30,6 +257,147 @@
  ],
  "muc": [
   {
+   "id": "dien_bien",
+   "ten": "Diễn biến mới",
+   "tieu_de": "Diễn biến mới trên DMS (từ ngày làm việc trước)",
+   "mo_ta": "Duyệt LXX, xuất kho HTV, giao đến đại lý, báo bán, đơn được duyệt, mở bảo lãnh. Cột cuối: BH chưa phản ánh diễn biến này.",
+   "cot": [
+    "Chi nhánh",
+    "Ngày",
+    "Diễn biến",
+    "Số khung / số đơn",
+    "Phiên bản",
+    "Màu",
+    "BH ghi",
+    "BH chưa cập nhật"
+   ],
+   "dong": [
+    [
+     "PY",
+     "28/12/2026",
+     "Mở bảo lãnh",
+     "RLURM81ADTN001300",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "",
+     "LXX",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Đơn được duyệt (8 xe)",
+     "2612SOU75945.KCK",
+     "CRETA 1.5 N LINE FACELIFT",
+     "TRẮNG NÓC ĐEN/ĐEN",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Đơn được duyệt (8 xe)",
+     "2612SOU75944.KCK",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "TRẮNG/ĐEN",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Đơn được duyệt (1 xe)",
+     "2612SOU75946.KCK",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "TRẮNG/ĐEN",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Đơn được duyệt (1 xe)",
+     "2612SOU75945.KCK",
+     "CRETA 1.5 N LINE FACELIFT",
+     "ĐỎ NÓC ĐEN/ĐEN",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Đơn được duyệt (1 xe)",
+     "2612SOU75944.KCK",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "ĐEN/ĐEN",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Mở bảo lãnh",
+     "RLURM81ADTN001406",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "",
+     "DS nợ, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Duyệt LXX",
+     "RLURM81ADTN002019",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "LXX",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Duyệt LXX",
+     "RLURM81ADTN002018",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "LXX",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Duyệt LXX",
+     "RLURM81ADTN001994",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "ĐEN/NÂU",
+     "DS nợ, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Báo bán",
+     "RLURL81ADTN001213",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "XANH LỤC BẢO",
+     "Đã bán, đã BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "28/12/2026",
+     "Báo bán",
+     "RLURM81ADTN001284",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "ĐEN",
+     "Đã bán, đã BC DMS",
+     ""
+    ]
+   ],
+   "cot_cn": 0,
+   "cot_so": [],
+   "cot_lech": 7
+  },
+  {
    "id": "chua_ban",
    "ten": "Xe chưa bán",
    "tieu_de": "Xe chưa bán của đại lý (DMS)",
@@ -46,94 +414,6 @@
     "Lệch với BH"
    ],
    "dong": [
-    [
-     "PY",
-     "BO tháng N (Không Vin)",
-     "(chưa có)",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "ĐỎ/ĐEN",
-     "",
-     "2612SOU75838.KCK",
-     "",
-     ""
-    ],
-    [
-     "PY",
-     "BO tháng N- (Không Vin)",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "ĐỎ ĐÔ/NÂU",
-     "",
-     "2610SOP73247.01",
-     "",
-     ""
-    ],
-    [
-     "PY",
-     "BO tháng N- (Không Vin)",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "XANH LỤC BẢO/NÂU",
-     "",
-     "2610SOP73247.01",
-     "",
-     ""
-    ],
-    [
-     "PY",
-     "BO tháng N (Không Vin)",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "ĐỎ ĐÔ/NÂU",
-     "",
-     "2612SOP75009.01",
-     "",
-     ""
-    ],
-    [
-     "PY",
-     "BO tháng N (Không Vin)",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "ĐEN/NÂU",
-     "",
-     "2612SOP75009.01",
-     "",
-     ""
-    ],
-    [
-     "PY",
-     "BO tháng N (Không Vin)",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "ĐEN",
-     "",
-     "2612SOU75378.KCK",
-     "",
-     ""
-    ],
-    [
-     "PY",
-     "Tại Kho",
-     "MF3NC81DETJ095299",
-     "STARGAZER CAO CẤP FL 2026",
-     "TRẮNG/ĐEN",
-     "06/07/2026",
-     "2610SOP72692.01",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "PY",
-     "Tại Kho",
-     "MF3PB812ETJ235200",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "ĐEN",
-     "27/10/2026",
-     "2610SOU73799.KCK",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
     [
      "PY",
      "Tại Kho",
@@ -170,83 +450,6 @@
     [
      "PY",
      "Tại Kho",
-     "RLUB451ABTT006172",
-     "VENUE 1.0 T-GDi ĐẶC BIỆT",
-     "TRẮNG/ĐEN",
-     "19/03/2026",
-     "2602SOP44124.01",
-     "Đã bán, chưa BC DMS",
-     ""
-    ],
-    [
-     "PY",
-     "BO Xe Đang MAPVIN",
-     "RLUGT41DBTT017049",
-     "ACCENT 1.5 AT",
-     "ĐỎ/ĐEN",
-     "11/05/2026",
-     "2612SOU75837.KCK",
-     "Không có số khung",
-     "BH chưa có số khung này"
-    ],
-    [
-     "PY",
-     "Tại Kho",
-     "RLUGU41DBTT016935",
-     "ACCENT 1.5 AT ĐẶC BIỆT",
-     "TRẮNG/ĐEN",
-     "01/05/2026",
-     "2612SOU75376.KCK",
-     "Đã bán, chưa BC DMS",
-     ""
-    ],
-    [
-     "PY",
-     "BO Xe Đang MAPVIN",
-     "RLUGU41DBTT017120",
-     "ACCENT 1.5 AT ĐẶC BIỆT",
-     "TRẮNG/ĐEN",
-     "11/05/2026",
-     "2612SOU75836.KCK",
-     "Không có số khung",
-     "BH chưa có số khung này"
-    ],
-    [
-     "PY",
-     "Tại Kho",
-     "RLUJD811BTN000051",
-     "TUCSON HYBRID FWD",
-     "TRẮNG/ĐEN",
-     "22/10/2026",
-     "2611SOU73970.KCK",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "PY",
-     "Tại Kho",
-     "RLUJH81DBTN035183",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "TRẮNG/ĐEN",
-     "17/11/2026",
-     "2610SOP72693.01",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "PY",
-     "Tại Kho",
-     "RLUJH81DBTN036406",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "ĐỎ ĐÔ/ĐEN",
-     "18/12/2026",
-     "2611SOP74386.01",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "PY",
-     "Tại Kho",
      "RLUJJ81BHTN034455",
      "TUCSON N LINE",
      "TRẮNG/ĐEN",
@@ -264,6 +467,28 @@
      "24/10/2026",
      "2609SOU71758.KCK",
      "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "Tại Kho",
+     "RLURL81ADTN001181",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "TRẮNG/NÂU",
+     "15/12/2026",
+     "2610SOP73246.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "BO tháng N (Không Vin)",
+     "(chưa có)",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "ĐỎ/ĐEN",
+     "",
+     "2612SOU75838.KCK",
+     "",
      ""
     ],
     [
@@ -302,12 +527,155 @@
     [
      "PY",
      "Tại Kho",
-     "RLURL81ADTN001181",
-     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
-     "TRẮNG/NÂU",
-     "15/12/2026",
-     "2610SOP73246.01",
+     "RLUJD811BTN000051",
+     "TUCSON HYBRID FWD",
+     "TRẮNG/ĐEN",
+     "22/10/2026",
+     "2611SOU73970.KCK",
      "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "BO Xe Đang MAPVIN",
+     "RLUGT41DBTT017049",
+     "ACCENT 1.5 AT",
+     "ĐỎ/ĐEN",
+     "11/05/2026",
+     "2612SOU75837.KCK",
+     "Không có số khung",
+     "BH chưa có số khung này"
+    ],
+    [
+     "PY",
+     "Tại Kho",
+     "MF3PB812ETJ235200",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "ĐEN",
+     "27/10/2026",
+     "2610SOU73799.KCK",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "Tại Kho",
+     "RLUB451ABTT006172",
+     "VENUE 1.0 T-GDi ĐẶC BIỆT",
+     "TRẮNG/ĐEN",
+     "19/03/2026",
+     "2602SOP44124.01",
+     "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "BO tháng N (Không Vin)",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "ĐEN",
+     "",
+     "2612SOU75378.KCK",
+     "",
+     ""
+    ],
+    [
+     "PY",
+     "Tại Kho",
+     "RLUJH81DBTN035183",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "TRẮNG/ĐEN",
+     "17/11/2026",
+     "2610SOP72693.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "Tại Kho",
+     "RLUJH81DBTN036406",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "ĐỎ ĐÔ/ĐEN",
+     "18/12/2026",
+     "2611SOP74386.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "Tại Kho",
+     "MF3NC81DETJ095299",
+     "STARGAZER CAO CẤP FL 2026",
+     "TRẮNG/ĐEN",
+     "06/07/2026",
+     "2610SOP72692.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "Tại Kho",
+     "RLUGU41DBTT016935",
+     "ACCENT 1.5 AT ĐẶC BIỆT",
+     "TRẮNG/ĐEN",
+     "01/05/2026",
+     "2612SOU75376.KCK",
+     "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "BO Xe Đang MAPVIN",
+     "RLUGU41DBTT017120",
+     "ACCENT 1.5 AT ĐẶC BIỆT",
+     "TRẮNG/ĐEN",
+     "11/05/2026",
+     "2612SOU75836.KCK",
+     "Không có số khung",
+     "BH chưa có số khung này"
+    ],
+    [
+     "PY",
+     "BO tháng N- (Không Vin)",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "XANH LỤC BẢO/NÂU",
+     "",
+     "2610SOP73247.01",
+     "",
+     ""
+    ],
+    [
+     "PY",
+     "BO tháng N- (Không Vin)",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "ĐỎ ĐÔ/NÂU",
+     "",
+     "2610SOP73247.01",
+     "",
+     ""
+    ],
+    [
+     "PY",
+     "BO tháng N (Không Vin)",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "ĐEN/NÂU",
+     "",
+     "2612SOP75009.01",
+     "",
+     ""
+    ],
+    [
+     "PY",
+     "BO tháng N (Không Vin)",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "ĐỎ ĐÔ/NÂU",
+     "",
+     "2612SOP75009.01",
+     "",
      ""
     ],
     [
@@ -330,226 +698,6 @@
      "23/12/2026",
      "2610SOP73247.01",
      "DS nợ, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "BO Xe Đang MAPVIN",
-     "RLUGT41DBTT017387",
-     "ACCENT 1.5 AT",
-     "TRẮNG/ĐEN",
-     "21/10/2026",
-     "2612SOU75818.KCK",
-     "Không có số khung",
-     "BH chưa có số khung này"
-    ],
-    [
-     "NT",
-     "BO Xe Đang MAPVIN",
-     "RLUGT41DBTT017391",
-     "ACCENT 1.5 AT",
-     "TRẮNG/ĐEN",
-     "04/11/2026",
-     "2612SOU75818.KCK",
-     "Không có số khung",
-     "BH chưa có số khung này"
-    ],
-    [
-     "NT",
-     "BO Xe Đang MAPVIN",
-     "RLUGT41DBTT017393",
-     "ACCENT 1.5 AT",
-     "TRẮNG/ĐEN",
-     "22/10/2026",
-     "2612SOU75818.KCK",
-     "Không có số khung",
-     "BH chưa có số khung này"
-    ],
-    [
-     "NT",
-     "BO Xe Đang MAPVIN",
-     "RLUGT41DBTT017405",
-     "ACCENT 1.5 AT",
-     "TRẮNG/ĐEN",
-     "23/10/2026",
-     "2612SOU75818.KCK",
-     "Không có số khung",
-     "BH chưa có số khung này"
-    ],
-    [
-     "NT",
-     "BO tháng N- (Không Vin)",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "",
-     "2610SOP73405.01",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "BO tháng N- (Không Vin)",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "",
-     "2610SOP73405.01",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "BO tháng N- (Không Vin)",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "",
-     "2610SOP73405.01",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "BO tháng N- (Không Vin)",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "ĐEN/NÂU",
-     "",
-     "2610SOP73405.01",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "BO tháng N- (Không Vin)",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "BẠC/NÂU",
-     "",
-     "2610SOP73405.01",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "RLURM81ADTN000986",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "20/12/2026",
-     "2610SOP73397.01",
-     "Đã bán, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "RLURM81ADTN001329",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "XANH LỤC BẢO/NÂU",
-     "20/12/2026",
-     "2610SOP73649.01",
-     "Đã bán, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "RLURM81ADTN001406",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "22/12/2026",
-     "2610SOP73405.01",
-     "DS nợ, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Đang Trên Đường",
-     "RLURM81ADTN001615",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "23/12/2026",
-     "2610SOP73397.01",
-     "LXX",
-     ""
-    ],
-    [
-     "NT",
-     "Đang Trên Đường",
-     "RLURM81ADTN001616",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "22/12/2026",
-     "2610SOP73397.01",
-     "DS nợ, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Đang Trên Đường",
-     "RLURM81ADTN001720",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "BẠC/NÂU",
-     "24/12/2026",
-     "2610SOP73397.01",
-     "DS nợ, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "BO Xe Đã LXX Chưa Xuất Kho",
-     "RLURM81ADTN001994",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "ĐEN/NÂU",
-     "27/12/2026",
-     "2610SOP73405.01",
-     "DS nợ, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "BO Xe Đã LXX Chưa Xuất Kho",
-     "RLURM81ADTN002018",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "27/12/2026",
-     "2610SOP73405.01",
-     "LXX",
-     ""
-    ],
-    [
-     "NT",
-     "BO Xe Đã LXX Chưa Xuất Kho",
-     "RLURM81ADTN002019",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "27/12/2026",
-     "2610SOP73405.01",
-     "LXX",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "RLURJ81ABTN000395",
-     "PALISADE PRESTIGE HYBRID",
-     "TRẮNG/ĐEN",
-     "30/11/2026",
-     "2610SOP73404.01",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "RLURJ81ABTN000816",
-     "PALISADE PRESTIGE HYBRID",
-     "TRẮNG/ĐEN",
-     "30/11/2026",
-     "2610SOP73673.01",
-     "Xe đã về kho, chưa BC DMS",
      ""
     ],
     [
@@ -621,6 +769,28 @@
     [
      "NT",
      "Tại Kho",
+     "RLURL81ADTN001448",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "TRẮNG/NÂU",
+     "16/12/2026",
+     "2610SOP73406.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "RLURL81ADTN001558",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "ĐỎ ĐÔ/NÂU",
+     "18/12/2026",
+     "2610SOP73400.01",
+     "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
      "RLULT41BBTT006310",
      "ELANTRA 1.6 AT",
      "ĐEN",
@@ -650,6 +820,72 @@
      "2605SOP47098.01",
      "Xe đã về kho, chưa BC DMS",
      ""
+    ],
+    [
+     "NT",
+     "BO tháng N (Không Vin)",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG TIÊU CHUẨN 2024",
+     "ĐEN",
+     "",
+     "2612SOU75833.KCK",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "BO tháng N (Không Vin)",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG TIÊU CHUẨN 2024",
+     "ĐỎ ĐÔ/ĐEN",
+     "",
+     "2612SOU75833.KCK",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "RLUB751CBTN008660",
+     "GRAND I10 1.2AT",
+     "TRẮNG/ĐEN",
+     "24/08/2026",
+     "2609SOU71813.KCK",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "RLUB751CBTN008831",
+     "GRAND I10 1.2AT",
+     "TRẮNG/ĐEN",
+     "18/09/2026",
+     "2610SOP72701.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "BO Xe Đang MAPVIN",
+     "RLUB751CBTN009067",
+     "GRAND I10 1.2AT",
+     "TRẮNG/ĐEN",
+     "03/12/2026",
+     "2612SOU75831.KCK",
+     "Không có số khung",
+     "BH chưa có số khung này"
+    ],
+    [
+     "NT",
+     "BO Xe Đang MAPVIN",
+     "RLUB751CBTN009160",
+     "GRAND I10 1.2AT",
+     "ĐỎ/ĐEN",
+     "10/12/2026",
+     "2612SOU75831.KCK",
+     "Không có số khung",
+     "BH chưa có số khung này"
     ],
     [
      "NT",
@@ -793,6 +1029,50 @@
      "2612SOU75835.KCK",
      "Không có số khung",
      "BH chưa có số khung này"
+    ],
+    [
+     "NT",
+     "BO tháng N- (Không Vin)",
+     "(chưa có)",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "BẠC/ĐEN",
+     "",
+     "2610SOP72702.01",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "MF3NC81DETJ093418",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "TRẮNG/ĐEN",
+     "04/06/2026",
+     "2610SOU73811.KCK",
+     "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "MF3NC81DETJ093422",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "TRẮNG/ĐEN",
+     "04/06/2026",
+     "2611SOP74398.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "MF3NC81DETJ093424",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "TRẮNG/ĐEN",
+     "04/06/2026",
+     "2611SOP74398.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
     ],
     [
      "NT",
@@ -1115,6 +1395,94 @@
     ],
     [
      "NT",
+     "BO Xe Đang MAPVIN",
+     "RLUGT41DBTT017387",
+     "ACCENT 1.5 AT",
+     "TRẮNG/ĐEN",
+     "21/10/2026",
+     "2612SOU75818.KCK",
+     "Không có số khung",
+     "BH chưa có số khung này"
+    ],
+    [
+     "NT",
+     "BO Xe Đang MAPVIN",
+     "RLUGT41DBTT017391",
+     "ACCENT 1.5 AT",
+     "TRẮNG/ĐEN",
+     "04/11/2026",
+     "2612SOU75818.KCK",
+     "Không có số khung",
+     "BH chưa có số khung này"
+    ],
+    [
+     "NT",
+     "BO Xe Đang MAPVIN",
+     "RLUGT41DBTT017393",
+     "ACCENT 1.5 AT",
+     "TRẮNG/ĐEN",
+     "22/10/2026",
+     "2612SOU75818.KCK",
+     "Không có số khung",
+     "BH chưa có số khung này"
+    ],
+    [
+     "NT",
+     "BO Xe Đang MAPVIN",
+     "RLUGT41DBTT017405",
+     "ACCENT 1.5 AT",
+     "TRẮNG/ĐEN",
+     "23/10/2026",
+     "2612SOU75818.KCK",
+     "Không có số khung",
+     "BH chưa có số khung này"
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "RLUPH812ETT024618",
+     "CRETA 1.5 N LINE FACELIFT",
+     "TRẮNG/ĐEN",
+     "01/11/2026",
+     "2610SOP72700.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "RLUPH812ETT024659",
+     "CRETA 1.5 N LINE FACELIFT",
+     "TRẮNG/ĐEN",
+     "01/11/2026",
+     "2610SOP72700.01",
+     "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "RLURJ81ABTN000395",
+     "PALISADE PRESTIGE HYBRID",
+     "TRẮNG/ĐEN",
+     "30/11/2026",
+     "2610SOP73404.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "RLURJ81ABTN000816",
+     "PALISADE PRESTIGE HYBRID",
+     "TRẮNG/ĐEN",
+     "30/11/2026",
+     "2610SOP73673.01",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
      "Tại Kho",
      "MF3NC81DETJ093329",
      "STARGAZER CAO CẤP FL 2026",
@@ -1148,24 +1516,156 @@
     ],
     [
      "NT",
-     "Tại Kho",
-     "RLUPH812ETT024618",
-     "CRETA 1.5 N LINE FACELIFT",
-     "TRẮNG/ĐEN",
-     "01/11/2026",
-     "2610SOP72700.01",
-     "Xe đã về kho, chưa BC DMS",
+     "BO tháng N- (Không Vin)",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "",
+     "2610SOP73405.01",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "BO tháng N- (Không Vin)",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "",
+     "2610SOP73405.01",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "BO tháng N- (Không Vin)",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "",
+     "2610SOP73405.01",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "BO tháng N- (Không Vin)",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "ĐEN/NÂU",
+     "",
+     "2610SOP73405.01",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "BO tháng N- (Không Vin)",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "BẠC/NÂU",
+     "",
+     "2610SOP73405.01",
+     "",
      ""
     ],
     [
      "NT",
      "Tại Kho",
-     "RLUPH812ETT024659",
-     "CRETA 1.5 N LINE FACELIFT",
-     "TRẮNG/ĐEN",
-     "01/11/2026",
-     "2610SOP72700.01",
+     "RLURM81ADTN000986",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "20/12/2026",
+     "2610SOP73397.01",
      "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "RLURM81ADTN001329",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "XANH LỤC BẢO/NÂU",
+     "20/12/2026",
+     "2610SOP73649.01",
+     "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Tại Kho",
+     "RLURM81ADTN001406",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "22/12/2026",
+     "2610SOP73405.01",
+     "DS nợ, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Đang Trên Đường",
+     "RLURM81ADTN001615",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "23/12/2026",
+     "2610SOP73397.01",
+     "LXX",
+     ""
+    ],
+    [
+     "NT",
+     "Đang Trên Đường",
+     "RLURM81ADTN001616",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "22/12/2026",
+     "2610SOP73397.01",
+     "DS nợ, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "Đang Trên Đường",
+     "RLURM81ADTN001720",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "BẠC/NÂU",
+     "24/12/2026",
+     "2610SOP73397.01",
+     "DS nợ, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "BO Xe Đã LXX Chưa Xuất Kho",
+     "RLURM81ADTN001994",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "ĐEN/NÂU",
+     "27/12/2026",
+     "2610SOP73405.01",
+     "DS nợ, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "BO Xe Đã LXX Chưa Xuất Kho",
+     "RLURM81ADTN002018",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "27/12/2026",
+     "2610SOP73405.01",
+     "LXX",
+     ""
+    ],
+    [
+     "NT",
+     "BO Xe Đã LXX Chưa Xuất Kho",
+     "RLURM81ADTN002019",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "27/12/2026",
+     "2610SOP73405.01",
+     "LXX",
      ""
     ],
     [
@@ -1277,138 +1777,6 @@
      "2612SOU75944.KCK",
      "Không có số khung",
      "BH chưa có số khung này"
-    ],
-    [
-     "NT",
-     "BO tháng N (Không Vin)",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG TIÊU CHUẨN 2024",
-     "ĐEN",
-     "",
-     "2612SOU75833.KCK",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "BO tháng N (Không Vin)",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG TIÊU CHUẨN 2024",
-     "ĐỎ ĐÔ/ĐEN",
-     "",
-     "2612SOU75833.KCK",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "RLUB751CBTN008660",
-     "GRAND I10 1.2AT",
-     "TRẮNG/ĐEN",
-     "24/08/2026",
-     "2609SOU71813.KCK",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "RLUB751CBTN008831",
-     "GRAND I10 1.2AT",
-     "TRẮNG/ĐEN",
-     "18/09/2026",
-     "2610SOP72701.01",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "BO Xe Đang MAPVIN",
-     "RLUB751CBTN009067",
-     "GRAND I10 1.2AT",
-     "TRẮNG/ĐEN",
-     "03/12/2026",
-     "2612SOU75831.KCK",
-     "Không có số khung",
-     "BH chưa có số khung này"
-    ],
-    [
-     "NT",
-     "BO Xe Đang MAPVIN",
-     "RLUB751CBTN009160",
-     "GRAND I10 1.2AT",
-     "ĐỎ/ĐEN",
-     "10/12/2026",
-     "2612SOU75831.KCK",
-     "Không có số khung",
-     "BH chưa có số khung này"
-    ],
-    [
-     "NT",
-     "BO tháng N- (Không Vin)",
-     "(chưa có)",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "BẠC/ĐEN",
-     "",
-     "2610SOP72702.01",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "MF3NC81DETJ093418",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "TRẮNG/ĐEN",
-     "04/06/2026",
-     "2610SOU73811.KCK",
-     "Đã bán, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "MF3NC81DETJ093422",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "TRẮNG/ĐEN",
-     "04/06/2026",
-     "2611SOP74398.01",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "MF3NC81DETJ093424",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "TRẮNG/ĐEN",
-     "04/06/2026",
-     "2611SOP74398.01",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "RLURL81ADTN001448",
-     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
-     "TRẮNG/NÂU",
-     "16/12/2026",
-     "2610SOP73406.01",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "Tại Kho",
-     "RLURL81ADTN001558",
-     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
-     "ĐỎ ĐÔ/NÂU",
-     "18/12/2026",
-     "2610SOP73400.01",
-     "Đã bán, chưa BC DMS",
-     ""
     ]
    ],
    "cot_cn": 0,
@@ -1479,10 +1847,10 @@
     [
      "PY",
      "23/12/2026",
-     "RLUGT41DBTT017028",
-     "ACCENT 1.5 AT",
+     "RLUPF812ETT024774",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
      "TRẮNG",
-     "HTV",
+     "ĐL",
      "Bán cho KH Cá nhân",
      "23/12/2026",
      ""
@@ -1490,10 +1858,10 @@
     [
      "PY",
      "23/12/2026",
-     "RLUPF812ETT024774",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "RLUGT41DBTT017028",
+     "ACCENT 1.5 AT",
      "TRẮNG",
-     "ĐL",
+     "HTV",
      "Bán cho KH Cá nhân",
      "23/12/2026",
      ""
@@ -1512,10 +1880,10 @@
     [
      "PY",
      "15/12/2026",
-     "MF3NB81DETJ091642",
-     "STARGAZER TIÊU CHUẨN",
-     "ĐỎ",
-     "ĐL",
+     "MF3NC81DETJ093392",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "TRẮNG",
+     "HTV",
      "Bán cho KH Cá nhân",
      "15/12/2026",
      ""
@@ -1523,10 +1891,10 @@
     [
      "PY",
      "15/12/2026",
-     "MF3NC81DETJ093392",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "TRẮNG",
-     "HTV",
+     "MF3NB81DETJ091642",
+     "STARGAZER TIÊU CHUẨN",
+     "ĐỎ",
+     "ĐL",
      "Bán cho KH Cá nhân",
      "15/12/2026",
      ""
@@ -1699,17 +2067,6 @@
     [
      "NT",
      "28/12/2026",
-     "RLURM81ADTN001284",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "ĐEN",
-     "ĐL",
-     "Bán cho KH Cá nhân",
-     "28/12/2026",
-     ""
-    ],
-    [
-     "NT",
-     "28/12/2026",
      "RLURL81ADTN001213",
      "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
      "XANH LỤC BẢO",
@@ -1720,13 +2077,13 @@
     ],
     [
      "NT",
-     "25/12/2026",
-     "RLURM81ADTN001283",
+     "28/12/2026",
+     "RLURM81ADTN001284",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
      "ĐEN",
-     "HTV",
-     "Bán cho doanh nghiệp",
-     "25/12/2026",
+     "ĐL",
+     "Bán cho KH Cá nhân",
+     "28/12/2026",
      ""
     ],
     [
@@ -1737,6 +2094,17 @@
      "TRẮNG",
      "HTV",
      "Bán cho KH Cá nhân",
+     "25/12/2026",
+     ""
+    ],
+    [
+     "NT",
+     "25/12/2026",
+     "RLURM81ADTN001283",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "ĐEN",
+     "HTV",
+     "Bán cho doanh nghiệp",
      "25/12/2026",
      ""
     ],
@@ -1776,17 +2144,6 @@
     [
      "NT",
      "21/12/2026",
-     "RLURL81ADTN001158",
-     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
-     "TRẮNG",
-     "HTV",
-     "Bán cho KH Cá nhân",
-     "21/12/2026",
-     ""
-    ],
-    [
-     "NT",
-     "21/12/2026",
      "RLURL81ADTN001177",
      "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
      "TRẮNG",
@@ -1797,13 +2154,13 @@
     ],
     [
      "NT",
-     "17/12/2026",
-     "MF3PB812ETJ240241",
-     "CRETA 1.5 N LINE FACELIFT",
-     "ĐỎ NÓC ĐEN",
+     "21/12/2026",
+     "RLURL81ADTN001158",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "TRẮNG",
      "HTV",
      "Bán cho KH Cá nhân",
-     "17/12/2026",
+     "21/12/2026",
      ""
     ],
     [
@@ -1812,6 +2169,17 @@
      "MF3PB812ETJ240199",
      "CRETA 1.5 N LINE FACELIFT",
      "TRẮNG NÓC ĐEN",
+     "HTV",
+     "Bán cho KH Cá nhân",
+     "17/12/2026",
+     ""
+    ],
+    [
+     "NT",
+     "17/12/2026",
+     "MF3PB812ETJ240241",
+     "CRETA 1.5 N LINE FACELIFT",
+     "ĐỎ NÓC ĐEN",
      "HTV",
      "Bán cho KH Cá nhân",
      "17/12/2026",
@@ -1842,22 +2210,22 @@
     [
      "NT",
      "10/12/2026",
-     "RLURM81ADTN000755",
+     "RLURM81ADTN000559",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "ĐỎ ĐÔ",
+     "TRẮNG",
      "HTV",
-     "Bán cho KH Cá nhân",
+     "Bán cho doanh nghiệp",
      "10/12/2026",
      ""
     ],
     [
      "NT",
      "10/12/2026",
-     "RLURM81ADTN000559",
+     "RLURM81ADTN000755",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG",
+     "ĐỎ ĐÔ",
      "HTV",
-     "Bán cho doanh nghiệp",
+     "Bán cho KH Cá nhân",
      "10/12/2026",
      ""
     ],
@@ -2684,18 +3052,6 @@
     ],
     [
      "PY",
-     "RLUPF812ETT024984",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "TRẮNG/ĐEN",
-     "2612CDV10838",
-     "18/12/2026",
-     "19/12/2026",
-     "21/12/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "PY",
      "RLUJH81DBTN036406",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "ĐỎ ĐÔ/ĐEN",
@@ -2716,6 +3072,18 @@
      "19/12/2026",
      "21/12/2026",
      "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "RLUPF812ETT024984",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "TRẮNG/ĐEN",
+     "2612CDV10838",
+     "18/12/2026",
+     "19/12/2026",
+     "21/12/2026",
+     "Đã bán, đã BC DMS",
      ""
     ],
     [
@@ -2804,18 +3172,6 @@
     ],
     [
      "PY",
-     "MF3PB812ETJ240284",
-     "CRETA 1.5 N LINE FACELIFT",
-     "TRẮNG NÓC ĐEN/ĐEN",
-     "2611CDV86169",
-     "16/11/2026",
-     "17/11/2026",
-     "18/11/2026",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "PY",
      "MF3PB812ETJ240285",
      "CRETA 1.5 N LINE FACELIFT",
      "TRẮNG NÓC ĐEN/ĐEN",
@@ -2824,6 +3180,18 @@
      "17/11/2026",
      "18/11/2026",
      "Đã bán, đã BC DMS",
+     ""
+    ],
+    [
+     "PY",
+     "MF3PB812ETJ240284",
+     "CRETA 1.5 N LINE FACELIFT",
+     "TRẮNG NÓC ĐEN/ĐEN",
+     "2611CDV86169",
+     "16/11/2026",
+     "17/11/2026",
+     "18/11/2026",
+     "Xe đã về kho, chưa BC DMS",
      ""
     ],
     [
@@ -2888,6 +3256,18 @@
     ],
     [
      "PY",
+     "RLURM81ADTN000135",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "2610CDV79186",
+     "31/10/2026",
+     "01/11/2026",
+     "03/11/2026",
+     "Đã bán, đã BC DMS",
+     ""
+    ],
+    [
+     "PY",
      "RLUJJ81BHTN034455",
      "TUCSON N LINE",
      "TRẮNG/ĐEN",
@@ -2907,18 +3287,6 @@
      "31/10/2026",
      "01/11/2026",
      "05/11/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "PY",
-     "RLURM81ADTN000135",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "2610CDV79186",
-     "31/10/2026",
-     "01/11/2026",
-     "03/11/2026",
      "Đã bán, đã BC DMS",
      ""
     ],
@@ -2984,18 +3352,6 @@
     ],
     [
      "NT",
-     "RLURM81ADTN001616",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "TRẮNG/NÂU",
-     "2612CDV16987",
-     "25/12/2026",
-     "26/12/2026",
-     "Đang giao",
-     "DS nợ, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
      "RLURM81ADTN001615",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
      "TRẮNG/NÂU",
@@ -3004,6 +3360,18 @@
      "26/12/2026",
      "Đang giao",
      "LXX",
+     ""
+    ],
+    [
+     "NT",
+     "RLURM81ADTN001616",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "TRẮNG/NÂU",
+     "2612CDV16987",
+     "25/12/2026",
+     "26/12/2026",
+     "Đang giao",
+     "DS nợ, chưa BC DMS",
      ""
     ],
     [
@@ -3092,8 +3460,8 @@
     ],
     [
      "NT",
-     "RLURL81ADTN001158",
-     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "RLURM81ADTN001029",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
      "TRẮNG/NÂU",
      "2612CDV07468",
      "15/12/2026",
@@ -3104,8 +3472,8 @@
     ],
     [
      "NT",
-     "RLURM81ADTN001029",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "RLURL81ADTN001158",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
      "TRẮNG/NÂU",
      "2612CDV07468",
      "15/12/2026",
@@ -3176,18 +3544,6 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN035979",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "TRẮNG/ĐEN",
-     "2612CDV04352",
-     "11/12/2026",
-     "11/12/2026",
-     "14/12/2026",
-     "Đã bán, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
      "RLUJH81DBTN035950",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "TRẮNG/ĐEN",
@@ -3196,6 +3552,18 @@
      "11/12/2026",
      "14/12/2026",
      "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "RLUJH81DBTN035979",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "TRẮNG/ĐEN",
+     "2612CDV04352",
+     "11/12/2026",
+     "11/12/2026",
+     "14/12/2026",
+     "Đã bán, chưa BC DMS",
      ""
     ],
     [
@@ -3224,10 +3592,34 @@
     ],
     [
      "NT",
-     "RLURJ81ABTN000796",
+     "RLURJ81ABTN000816",
      "PALISADE PRESTIGE HYBRID",
-     "ĐEN",
+     "TRẮNG/ĐEN",
      "2611CDV96793",
+     "30/11/2026",
+     "30/11/2026",
+     "03/12/2026",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "RLURJ81ABTN000419",
+     "PALISADE PRESTIGE HYBRID",
+     "ĐỎ ĐÔ/ĐEN",
+     "2611CDV97505",
+     "30/11/2026",
+     "30/11/2026",
+     "04/12/2026",
+     "Đã bán, đã BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "RLURM81ADTN000755",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "ĐỎ ĐÔ/NÂU",
+     "2611CDV97505",
      "30/11/2026",
      "30/11/2026",
      "03/12/2026",
@@ -3248,13 +3640,13 @@
     ],
     [
      "NT",
-     "RLURJ81ABTN000419",
+     "RLURJ81ABTN000796",
      "PALISADE PRESTIGE HYBRID",
-     "ĐỎ ĐÔ/ĐEN",
-     "2611CDV97505",
+     "ĐEN",
+     "2611CDV96793",
      "30/11/2026",
      "30/11/2026",
-     "04/12/2026",
+     "03/12/2026",
      "Đã bán, đã BC DMS",
      ""
     ],
@@ -3267,30 +3659,6 @@
      "30/11/2026",
      "30/11/2026",
      "04/12/2026",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "RLURM81ADTN000755",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "ĐỎ ĐÔ/NÂU",
-     "2611CDV97505",
-     "30/11/2026",
-     "30/11/2026",
-     "03/12/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "RLURJ81ABTN000816",
-     "PALISADE PRESTIGE HYBRID",
-     "TRẮNG/ĐEN",
-     "2611CDV96793",
-     "30/11/2026",
-     "30/11/2026",
-     "03/12/2026",
      "Xe đã về kho, chưa BC DMS",
      ""
     ],
@@ -3356,18 +3724,6 @@
     ],
     [
      "NT",
-     "RLUJF81BHTN034792",
-     "TUCSON 1.6 TURBO 2024",
-     "TRẮNG/ĐEN",
-     "2611CDV88332",
-     "18/11/2026",
-     "19/11/2026",
-     "22/11/2026",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
      "RLUJF81BHTN034793",
      "TUCSON 1.6 TURBO 2024",
      "TRẮNG/ĐEN",
@@ -3380,7 +3736,43 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN035317",
+     "RLUJF81BHTN034792",
+     "TUCSON 1.6 TURBO 2024",
+     "TRẮNG/ĐEN",
+     "2611CDV88332",
+     "18/11/2026",
+     "19/11/2026",
+     "22/11/2026",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "MF3NC81DETJ093422",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "TRẮNG/ĐEN",
+     "2611CDV87569",
+     "17/11/2026",
+     "18/11/2026",
+     "20/11/2026",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "MF3NC81DETJ093424",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "TRẮNG/ĐEN",
+     "2611CDV87569",
+     "17/11/2026",
+     "18/11/2026",
+     "20/11/2026",
+     "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "RLUJH81DBTN035338",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "TRẮNG/ĐEN",
      "2611CDV87990",
@@ -3392,7 +3784,7 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN035338",
+     "RLUJH81DBTN035317",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "TRẮNG/ĐEN",
      "2611CDV87990",
@@ -3416,18 +3808,6 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN035140",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "ĐEN",
-     "2611CDV87990",
-     "18/11/2026",
-     "18/11/2026",
-     "22/11/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "NT",
      "RLUPF812ETT024730",
      "CRETA 1.5 ĐẶC BIỆT FACELIFT",
      "ĐỎ/ĐEN",
@@ -3440,61 +3820,13 @@
     ],
     [
      "NT",
-     "MF3NC81DETJ093424",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "TRẮNG/ĐEN",
-     "2611CDV87569",
-     "17/11/2026",
+     "RLUJH81DBTN035140",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "ĐEN",
+     "2611CDV87990",
      "18/11/2026",
-     "20/11/2026",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "MF3NC81DETJ093422",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "TRẮNG/ĐEN",
-     "2611CDV87569",
-     "17/11/2026",
      "18/11/2026",
-     "20/11/2026",
-     "Xe đã về kho, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ240241",
-     "CRETA 1.5 N LINE FACELIFT",
-     "ĐỎ NÓC ĐEN/ĐEN",
-     "2611CDV86164",
-     "16/11/2026",
-     "17/11/2026",
-     "18/11/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ240199",
-     "CRETA 1.5 N LINE FACELIFT",
-     "TRẮNG NÓC ĐEN/ĐEN",
-     "2611CDV86164",
-     "16/11/2026",
-     "17/11/2026",
-     "18/11/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ240165",
-     "CRETA 1.5 N LINE FACELIFT",
-     "TRẮNG NÓC ĐEN/ĐEN",
-     "2611CDV86164",
-     "16/11/2026",
-     "17/11/2026",
-     "18/11/2026",
+     "22/11/2026",
      "Đã bán, đã BC DMS",
      ""
     ],
@@ -3524,14 +3856,26 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN035164",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "ĐEN",
-     "2611CDV87092",
+     "MF3PB812ETJ240165",
+     "CRETA 1.5 N LINE FACELIFT",
+     "TRẮNG NÓC ĐEN/ĐEN",
+     "2611CDV86164",
+     "16/11/2026",
      "17/11/2026",
+     "18/11/2026",
+     "Đã bán, đã BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "MF3PB812ETJ240199",
+     "CRETA 1.5 N LINE FACELIFT",
+     "TRẮNG NÓC ĐEN/ĐEN",
+     "2611CDV86164",
+     "16/11/2026",
      "17/11/2026",
-     "19/11/2026",
-     "Đã bán, chưa BC DMS",
+     "18/11/2026",
+     "Đã bán, đã BC DMS",
      ""
     ],
     [
@@ -3544,6 +3888,30 @@
      "17/11/2026",
      "18/11/2026",
      "Xe đã về kho, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "RLUJH81DBTN035164",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "ĐEN",
+     "2611CDV87092",
+     "17/11/2026",
+     "17/11/2026",
+     "19/11/2026",
+     "Đã bán, chưa BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "MF3PB812ETJ240241",
+     "CRETA 1.5 N LINE FACELIFT",
+     "ĐỎ NÓC ĐEN/ĐEN",
+     "2611CDV86164",
+     "16/11/2026",
+     "17/11/2026",
+     "18/11/2026",
+     "Đã bán, đã BC DMS",
      ""
     ],
     [
@@ -3584,18 +3952,6 @@
     ],
     [
      "NT",
-     "RLUPH812ETT024678",
-     "CRETA 1.5 N LINE FACELIFT",
-     "TRẮNG/ĐEN",
-     "2611CDV81018",
-     "05/11/2026",
-     "06/11/2026",
-     "08/11/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "NT",
      "RLUPH812ETT024659",
      "CRETA 1.5 N LINE FACELIFT",
      "TRẮNG/ĐEN",
@@ -3620,13 +3976,13 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ238966",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "RLUPH812ETT024678",
+     "CRETA 1.5 N LINE FACELIFT",
      "TRẮNG/ĐEN",
-     "2610CDV76947",
-     "30/10/2026",
-     "04/11/2026",
+     "2611CDV81018",
      "05/11/2026",
+     "06/11/2026",
+     "08/11/2026",
      "Đã bán, đã BC DMS",
      ""
     ],
@@ -3644,13 +4000,13 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN034679",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "ĐỎ ĐÔ/ĐEN",
-     "2610CDV78729",
-     "31/10/2026",
-     "01/11/2026",
+     "MF3PB812ETJ238966",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "TRẮNG/ĐEN",
+     "2610CDV76947",
+     "30/10/2026",
      "04/11/2026",
+     "05/11/2026",
      "Đã bán, đã BC DMS",
      ""
     ],
@@ -3668,6 +4024,18 @@
     ],
     [
      "NT",
+     "RLUJH81DBTN034679",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "ĐỎ ĐÔ/ĐEN",
+     "2610CDV78729",
+     "31/10/2026",
+     "01/11/2026",
+     "04/11/2026",
+     "Đã bán, đã BC DMS",
+     ""
+    ],
+    [
+     "NT",
      "RLUJH81DBTN034600",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "TRẮNG/ĐEN",
@@ -3675,18 +4043,6 @@
      "30/10/2026",
      "31/10/2026",
      "03/11/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "RLURM81ADTN000099",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "XANH BÓNG ĐÊM/NÂU",
-     "2610CDV77946",
-     "31/10/2026",
-     "31/10/2026",
-     "31/10/2026",
      "Đã bán, đã BC DMS",
      ""
     ],
@@ -3716,6 +4072,30 @@
     ],
     [
      "NT",
+     "RLURM81ADTN000099",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "XANH BÓNG ĐÊM/NÂU",
+     "2610CDV77946",
+     "31/10/2026",
+     "31/10/2026",
+     "31/10/2026",
+     "Đã bán, đã BC DMS",
+     ""
+    ],
+    [
+     "NT",
+     "RLUJF81BHTN033375",
+     "TUCSON 1.6 TURBO 2024",
+     "ĐEN",
+     "2610CDV75920",
+     "30/10/2026",
+     "30/10/2026",
+     "02/11/2026",
+     "Đã bán, đã BC DMS",
+     ""
+    ],
+    [
+     "NT",
      "RLUJF81BHTN034690",
      "TUCSON 1.6 TURBO 2024",
      "TRẮNG/ĐEN",
@@ -3740,18 +4120,6 @@
     ],
     [
      "NT",
-     "RLUJF81BHTN033375",
-     "TUCSON 1.6 TURBO 2024",
-     "ĐEN",
-     "2610CDV75920",
-     "30/10/2026",
-     "30/10/2026",
-     "02/11/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "NT",
      "MF3NC81DETJ093418",
      "STARGAZER ĐẶC BIỆT FL 2026",
      "TRẮNG/ĐEN",
@@ -3760,30 +4128,6 @@
      "30/10/2026",
      "31/10/2026",
      "Đã bán, chưa BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "RLUJH81DBTN034613",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "TRẮNG/ĐEN",
-     "2610CDV74968",
-     "29/10/2026",
-     "29/10/2026",
-     "31/10/2026",
-     "Đã bán, đã BC DMS",
-     ""
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ236694",
-     "CRETA 1.5 N LINE FACELIFT",
-     "TRẮNG NÓC ĐEN/ĐEN",
-     "2610CDV74794",
-     "28/10/2026",
-     "29/10/2026",
-     "31/10/2026",
-     "Đã bán, đã BC DMS",
      ""
     ]
    ],
@@ -3821,21 +4165,10 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN036602",
-     "NX4-CKD",
-     "PW6/NNB",
-     "2612CDV18013",
-     "26/12/2026",
-     "Chi Nhánh Cty Cổ Phần Quốc Tế Phú Linh",
-     "LXX",
-     ""
-    ],
-    [
-     "NT",
-     "RLUJH81DBTN036599",
-     "NX4-CKD",
-     "PW6/NNB",
-     "2612CDV18013",
+     "RLURM81ADTN001615",
+     "LX3",
+     "PW6/ISB",
+     "2612CDV16987",
      "26/12/2026",
      "Chi Nhánh Cty Cổ Phần Quốc Tế Phú Linh",
      "LXX",
@@ -3865,10 +4198,21 @@
     ],
     [
      "NT",
-     "RLURM81ADTN001615",
-     "LX3",
-     "PW6/ISB",
-     "2612CDV16987",
+     "RLUJH81DBTN036599",
+     "NX4-CKD",
+     "PW6/NNB",
+     "2612CDV18013",
+     "26/12/2026",
+     "Chi Nhánh Cty Cổ Phần Quốc Tế Phú Linh",
+     "LXX",
+     ""
+    ],
+    [
+     "NT",
+     "RLUJH81DBTN036602",
+     "NX4-CKD",
+     "PW6/NNB",
+     "2612CDV18013",
      "26/12/2026",
      "Chi Nhánh Cty Cổ Phần Quốc Tế Phú Linh",
      "LXX",
@@ -3900,45 +4244,6 @@
    "dong": [
     [
      "PY",
-     "RLUGU41DBTT017120",
-     "ACCENT 1.5 AT ĐẶC BIỆT",
-     "2612SOU75836.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "PY",
-     "RLUGT41DBTT017049",
-     "ACCENT 1.5 AT",
-     "2612SOU75837.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "PY",
-     "RLUPF812ETT025164",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75838.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "PY",
      "(chưa có)",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
      "2607SOP69780.01",
@@ -3979,21 +4284,8 @@
     [
      "PY",
      "(chưa có)",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75838.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "PY",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2607SOP69780.01",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "2607SOP69779.01",
      "12/10/2026",
      "",
      null,
@@ -4014,6 +4306,19 @@
      "",
      "",
      "Chưa có bảo lãnh"
+    ],
+    [
+     "PY",
+     "(chưa có)",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75838.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
     ],
     [
      "PY",
@@ -4057,8 +4362,8 @@
     [
      "PY",
      "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
-     "2607SOP69779.01",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2607SOP69780.01",
      "12/10/2026",
      "",
      null,
@@ -4066,6 +4371,45 @@
      "",
      "",
      "Chưa có bảo lãnh"
+    ],
+    [
+     "PY",
+     "RLUGT41DBTT017049",
+     "ACCENT 1.5 AT",
+     "2612SOU75837.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "PY",
+     "RLUPF812ETT025164",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75838.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "PY",
+     "RLUGU41DBTT017120",
+     "ACCENT 1.5 AT ĐẶC BIỆT",
+     "2612SOU75836.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
     ],
     [
      "PY",
@@ -4277,19 +4621,6 @@
     ],
     [
      "PY",
-     "RLUJH81DBTN034444",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2610SOP72693.01",
-     "08/10/2026",
-     "VN0010101.4883.26.28040",
-     15,
-     "03/11/2026",
-     "18/11/2026",
-     "31/10/2026",
-     ""
-    ],
-    [
-     "PY",
      "RLURM81ADTN000135",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
      "2610SOP73244.01",
@@ -4299,6 +4630,19 @@
      "03/11/2026",
      "18/11/2026",
      "01/11/2026",
+     ""
+    ],
+    [
+     "PY",
+     "RLUJH81DBTN034444",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2610SOP72693.01",
+     "08/10/2026",
+     "VN0010101.4883.26.28040",
+     15,
+     "03/11/2026",
+     "18/11/2026",
+     "31/10/2026",
      ""
     ],
     [
@@ -4316,9 +4660,9 @@
     ],
     [
      "PY",
-     "MF3PB812ETJ238686",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2610SOU73799.KCK",
+     "RLUJJ81BHTN034455",
+     "TUCSON N LINE",
+     "2610SOU73803.KCK",
      "27/10/2026",
      "IGT2653691",
      15,
@@ -4342,41 +4686,15 @@
     ],
     [
      "PY",
-     "RLUJJ81BHTN034455",
-     "TUCSON N LINE",
-     "2610SOU73803.KCK",
+     "MF3PB812ETJ238686",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2610SOU73799.KCK",
      "27/10/2026",
      "IGT2653691",
      15,
      "05/11/2026",
      "20/11/2026",
      "01/11/2026",
-     ""
-    ],
-    [
-     "PY",
-     "MF3PB812ETJ240288",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2609SOU71807.KCK",
-     "17/09/2026",
-     "VN0010101.4474.26.28040",
-     15,
-     "19/11/2026",
-     "04/12/2026",
-     "17/11/2026",
-     ""
-    ],
-    [
-     "PY",
-     "MF3PB812ETJ240282",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2609SOU71807.KCK",
-     "17/09/2026",
-     "VN0010101.4474.26.28040",
-     15,
-     "19/11/2026",
-     "04/12/2026",
-     "17/11/2026",
      ""
     ],
     [
@@ -4407,6 +4725,32 @@
     ],
     [
      "PY",
+     "MF3PB812ETJ240282",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2609SOU71807.KCK",
+     "17/09/2026",
+     "VN0010101.4474.26.28040",
+     15,
+     "19/11/2026",
+     "04/12/2026",
+     "17/11/2026",
+     ""
+    ],
+    [
+     "PY",
+     "MF3PB812ETJ240288",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2609SOU71807.KCK",
+     "17/09/2026",
+     "VN0010101.4474.26.28040",
+     15,
+     "19/11/2026",
+     "04/12/2026",
+     "17/11/2026",
+     ""
+    ],
+    [
+     "PY",
      "MF3PB812ETJ240284",
      "CRETA 1.5 N LINE FACELIFT",
      "2609SOU71807.KCK",
@@ -4415,6 +4759,19 @@
      15,
      "19/11/2026",
      "04/12/2026",
+     "17/11/2026",
+     ""
+    ],
+    [
+     "PY",
+     "RLUJH81DBTN035130",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2610SOP72693.01",
+     "08/10/2026",
+     "VN0010101.4883.26.28040",
+     15,
+     "20/11/2026",
+     "05/12/2026",
      "17/11/2026",
      ""
     ],
@@ -4442,19 +4799,6 @@
      "20/11/2026",
      "05/12/2026",
      "13/11/2026",
-     ""
-    ],
-    [
-     "PY",
-     "RLUJH81DBTN035130",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2610SOP72693.01",
-     "08/10/2026",
-     "VN0010101.4883.26.28040",
-     15,
-     "20/11/2026",
-     "05/12/2026",
-     "17/11/2026",
      ""
     ],
     [
@@ -4507,7 +4851,7 @@
      "21/12/2026",
      "05/01/2027",
      "17/12/2026",
-     ""
+     "Đến hạn thanh toán sau 7 ngày"
     ],
     [
      "PY",
@@ -4520,7 +4864,7 @@
      "21/12/2026",
      "05/01/2027",
      "19/12/2026",
-     ""
+     "Đến hạn thanh toán sau 7 ngày"
     ],
     [
      "PY",
@@ -4537,19 +4881,6 @@
     ],
     [
      "PY",
-     "RLUPF812ETT024984",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75377.KCK",
-     "14/12/2026",
-     "0580BG2600304",
-     30,
-     "21/12/2026",
-     "20/01/2027",
-     "19/12/2026",
-     "Thời hạn 30 ngày (chuẩn 15)"
-    ],
-    [
-     "PY",
      "RLUGU41DBTT016935",
      "ACCENT 1.5 AT ĐẶC BIỆT",
      "2612SOU75376.KCK",
@@ -4563,16 +4894,16 @@
     ],
     [
      "PY",
-     "RLURM81ADTN001624",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73247.01",
-     "08/11/2026",
-     "0580BG2600259",
-     15,
-     "",
-     "",
-     "26/12/2026",
-     ""
+     "RLUPF812ETT024984",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75377.KCK",
+     "14/12/2026",
+     "0580BG2600304",
+     30,
+     "21/12/2026",
+     "20/01/2027",
+     "19/12/2026",
+     "Thời hạn 30 ngày (chuẩn 15)"
     ],
     [
      "PY",
@@ -4614,10 +4945,23 @@
      ""
     ],
     [
+     "PY",
+     "RLURM81ADTN001624",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73247.01",
+     "08/11/2026",
+     "0580BG2600259",
+     15,
+     "",
+     "",
+     "26/12/2026",
+     ""
+    ],
+    [
      "NT",
-     "RLUGT41DBTT017393",
-     "ACCENT 1.5 AT",
-     "2612SOU75818.KCK",
+     "RLUJJ81BHTN035565",
+     "TUCSON N LINE",
+     "2612SOU75835.KCK",
      "26/12/2026",
      "",
      null,
@@ -4625,19 +4969,6 @@
      "",
      "",
      "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUPF812ETT025171",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75944.KCK",
-     "28/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
     ],
     [
      "NT",
@@ -4654,9 +4985,9 @@
     ],
     [
      "NT",
-     "RLUGU41DBTT016479",
-     "ACCENT 1.5 AT ĐẶC BIỆT",
-     "2612SOU75819.KCK",
+     "RLUGT41DBTT017393",
+     "ACCENT 1.5 AT",
+     "2612SOU75818.KCK",
      "26/12/2026",
      "",
      null,
@@ -4667,7 +4998,7 @@
     ],
     [
      "NT",
-     "RLUPF812ETT025178",
+     "RLUPF812ETT025167",
      "CRETA 1.5 ĐẶC BIỆT FACELIFT",
      "2612SOU75944.KCK",
      "28/12/2026",
@@ -4680,9 +5011,295 @@
     ],
     [
      "NT",
-     "RLUB751CBTN009160",
+     "RLUGV41DBST013923",
+     "ACCENT 1.5 AT CAO CẤP",
+     "2609SOU70928.KCK",
+     "04/09/2026",
+     "",
+     null,
+     "",
+     "",
+     "10/09/2026",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUGU41DBTT017122",
+     "ACCENT 1.5 AT ĐẶC BIỆT",
+     "2612SOU75819.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLULT41BBTT006337",
+     "ELANTRA 1.6 AT",
+     "2610SOU72953.KCK",
+     "12/10/2026",
+     "",
+     null,
+     "",
+     "",
+     "15/10/2026",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUB751CBTN009067",
      "GRAND I10 1.2AT",
      "2612SOU75831.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUGT41DBTT017387",
+     "ACCENT 1.5 AT",
+     "2612SOU75818.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "MF3PB812ETJ241843",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2612SOU75829.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUJF81BHTN032253",
+     "TUCSON 1.6 TURBO 2024",
+     "2609SOU70851.KCK",
+     "03/09/2026",
+     "",
+     null,
+     "",
+     "",
+     "09/09/2026",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUPF812ETT025176",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75944.KCK",
+     "28/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUGU41DBTT017121",
+     "ACCENT 1.5 AT ĐẶC BIỆT",
+     "2612SOU75819.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUPF812ETT025211",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75944.KCK",
+     "28/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "PALISADE PRESTIGE HYBRID",
+     "2610SOP73404.01",
+     "08/11/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "2610SOU72303.KCK",
+     "03/10/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2612SOU75829.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "2607SOP69777.01",
+     "12/10/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2607SOP69778.01",
+     "12/10/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "2607SOP69777.01",
+     "12/10/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "MF3PB812ETJ241837",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2612SOU75829.KCK",
      "26/12/2026",
      "",
      null,
@@ -4719,7 +5336,7 @@
     ],
     [
      "NT",
-     "RLUPF812ETT025174",
+     "RLUPF812ETT025171",
      "CRETA 1.5 ĐẶC BIỆT FACELIFT",
      "2612SOU75944.KCK",
      "28/12/2026",
@@ -4732,20 +5349,7 @@
     ],
     [
      "NT",
-     "RLUJJ81BHTN035565",
-     "TUCSON N LINE",
-     "2612SOU75835.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ241837",
+     "MF3PB812ETJ241839",
      "CRETA 1.5 N LINE FACELIFT",
      "2612SOU75829.KCK",
      "26/12/2026",
@@ -4758,7 +5362,20 @@
     ],
     [
      "NT",
-     "RLUGT41DBTT017405",
+     "RLUJF81BHTN033136",
+     "TUCSON 1.6 TURBO 2024",
+     "2610SOU72909.KCK",
+     "12/10/2026",
+     "",
+     null,
+     "",
+     "",
+     "15/10/2026",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUGT41DBTT017391",
      "ACCENT 1.5 AT",
      "2612SOU75818.KCK",
      "26/12/2026",
@@ -4768,19 +5385,6 @@
      "",
      "",
      "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ241871",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75945.KCK",
-     "28/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
     ],
     [
      "NT",
@@ -4810,20 +5414,7 @@
     ],
     [
      "NT",
-     "RLUPF812ETT025176",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75944.KCK",
-     "28/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUGU41DBTT017121",
+     "RLUGU41DBTT016479",
      "ACCENT 1.5 AT ĐẶC BIỆT",
      "2612SOU75819.KCK",
      "26/12/2026",
@@ -4836,7 +5427,7 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ241450",
+     "MF3PB812ETJ241840",
      "CRETA 1.5 N LINE FACELIFT",
      "2612SOU75829.KCK",
      "26/12/2026",
@@ -4846,45 +5437,6 @@
      "",
      "",
      "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ241839",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75829.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUPF812ETT025211",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75944.KCK",
-     "28/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "PALISADE PRESTIGE HYBRID",
-     "2607SOP69774.01",
-     "12/10/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
     ],
     [
      "NT",
@@ -4898,19 +5450,6 @@
      "",
      "",
      "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75827.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
     ],
     [
      "NT",
@@ -4954,21 +5493,8 @@
     [
      "NT",
      "(chưa có)",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75827.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
-     "2607SOP69777.01",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2607SOP69778.01",
      "12/10/2026",
      "",
      null,
@@ -4980,47 +5506,34 @@
     [
      "NT",
      "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2612SOU75945.KCK",
+     "28/12/2026",
      "",
      null,
      "",
      "",
      "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+     "Chưa có bảo lãnh"
     ],
     [
      "NT",
      "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
+     "PALISADE PRESTIGE HYBRID",
+     "2607SOP69774.01",
+     "12/10/2026",
      "",
      null,
      "",
      "",
      "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+     "Chưa có bảo lãnh"
     ],
     [
      "NT",
      "(chưa có)",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75827.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75827.KCK",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2612SOU75830.KCK",
      "26/12/2026",
      "",
      null,
@@ -5041,6 +5554,19 @@
      "",
      "",
      "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75827.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
     ],
     [
      "NT",
@@ -5071,6 +5597,19 @@
     [
      "NT",
      "(chưa có)",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75827.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
      "PALISADE PRESTIGE HYBRID",
      "2610SOP73396.01",
      "20/10/2026",
@@ -5097,9 +5636,126 @@
     [
      "NT",
      "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2607SOP69778.01",
+     "12/10/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2612SOU75945.KCK",
+     "28/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75827.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
      "STARGAZER ĐẶC BIỆT FL 2026",
      "2612SOU75946.KCK",
      "28/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75832.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2607SOP69778.01",
+     "12/10/2026",
      "",
      null,
      "",
@@ -5139,19 +5795,6 @@
      "CRETA 1.5 N LINE FACELIFT",
      "2612SOU75945.KCK",
      "28/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "PALISADE PRESTIGE HYBRID",
-     "2607SOP69774.01",
-     "12/10/2026",
      "",
      null,
      "",
@@ -5175,32 +5818,6 @@
     [
      "NT",
      "(chưa có)",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "2610SOU72303.KCK",
-     "03/10/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
      "2607SOP69778.01",
      "12/10/2026",
@@ -5210,110 +5827,6 @@
      "",
      "",
      "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2607SOP69778.01",
-     "12/10/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2607SOP69778.01",
-     "12/10/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75945.KCK",
-     "28/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
     ],
     [
      "NT",
@@ -5345,14 +5858,14 @@
      "NT",
      "(chưa có)",
      "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75830.KCK",
-     "26/12/2026",
+     "2612SOU75945.KCK",
+     "28/12/2026",
      "",
      null,
      "",
      "",
      "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+     "Chưa có bảo lãnh"
     ],
     [
      "NT",
@@ -5370,19 +5883,6 @@
     [
      "NT",
      "(chưa có)",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75829.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "2612SOU75832.KCK",
      "26/12/2026",
@@ -5392,19 +5892,6 @@
      "",
      "",
      "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "PALISADE PRESTIGE HYBRID",
-     "2610SOP73404.01",
-     "08/11/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
     ],
     [
      "NT",
@@ -5422,15 +5909,15 @@
     [
      "NT",
      "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2612SOU75945.KCK",
+     "28/12/2026",
      "",
      null,
      "",
      "",
      "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+     "Chưa có bảo lãnh"
     ],
     [
      "NT",
@@ -5474,8 +5961,21 @@
     [
      "NT",
      "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2607SOP69778.01",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75827.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "PALISADE PRESTIGE HYBRID",
+     "2607SOP69774.01",
      "12/10/2026",
      "",
      null,
@@ -5552,22 +6052,9 @@
     [
      "NT",
      "(chưa có)",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75945.KCK",
-     "28/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75945.KCK",
-     "28/12/2026",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2607SOP69778.01",
+     "12/10/2026",
      "",
      null,
      "",
@@ -5604,45 +6091,6 @@
     [
      "NT",
      "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2607SOP69778.01",
-     "12/10/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75945.KCK",
-     "28/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
      "CRETA 1.5 ĐẶC BIỆT FACELIFT",
      "2612SOU75827.KCK",
      "26/12/2026",
@@ -5655,54 +6103,15 @@
     ],
     [
      "NT",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
-     "2607SOP69777.01",
-     "12/10/2026",
+     "RLUPF812ETT025178",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75944.KCK",
+     "28/12/2026",
      "",
      null,
      "",
      "",
      "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75832.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2607SOP69778.01",
-     "12/10/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUJF81BHTN032253",
-     "TUCSON 1.6 TURBO 2024",
-     "2609SOU70851.KCK",
-     "03/09/2026",
-     "",
-     null,
-     "",
-     "",
-     "09/09/2026",
      "Chưa có bảo lãnh"
     ],
     [
@@ -5720,136 +6129,6 @@
     ],
     [
      "NT",
-     "RLUJF81BHTN033136",
-     "TUCSON 1.6 TURBO 2024",
-     "2610SOU72909.KCK",
-     "12/10/2026",
-     "",
-     null,
-     "",
-     "",
-     "15/10/2026",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUGT41DBTT017391",
-     "ACCENT 1.5 AT",
-     "2612SOU75818.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUB751CBTN009067",
-     "GRAND I10 1.2AT",
-     "2612SOU75831.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUGT41DBTT017387",
-     "ACCENT 1.5 AT",
-     "2612SOU75818.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ241843",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75829.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ241840",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2612SOU75829.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUGV41DBST013923",
-     "ACCENT 1.5 AT CAO CẤP",
-     "2609SOU70928.KCK",
-     "04/09/2026",
-     "",
-     null,
-     "",
-     "",
-     "10/09/2026",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUGU41DBTT017122",
-     "ACCENT 1.5 AT ĐẶC BIỆT",
-     "2612SOU75819.KCK",
-     "26/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLULT41BBTT006337",
-     "ELANTRA 1.6 AT",
-     "2610SOU72953.KCK",
-     "12/10/2026",
-     "",
-     null,
-     "",
-     "",
-     "15/10/2026",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
-     "RLUPF812ETT025167",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2612SOU75944.KCK",
-     "28/12/2026",
-     "",
-     null,
-     "",
-     "",
-     "",
-     "Chưa có bảo lãnh"
-    ],
-    [
-     "NT",
      "MF3PB812ETJ241868",
      "CRETA 1.5 N LINE FACELIFT",
      "2612SOU75945.KCK",
@@ -5863,9 +6142,74 @@
     ],
     [
      "NT",
-     "MF3NC81DETJ092693",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "2609SOP70974.01",
+     "RLUPF812ETT025174",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2612SOU75944.KCK",
+     "28/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUGT41DBTT017405",
+     "ACCENT 1.5 AT",
+     "2612SOU75818.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "MF3PB812ETJ241871",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2612SOU75945.KCK",
+     "28/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh"
+    ],
+    [
+     "NT",
+     "MF3PB812ETJ241450",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2612SOU75829.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUB751CBTN009160",
+     "GRAND I10 1.2AT",
+     "2612SOU75831.KCK",
+     "26/12/2026",
+     "",
+     null,
+     "",
+     "",
+     "",
+     "Chưa có bảo lãnh; Đơn được gia hạn 45 ngày (thư 25/12): chờ mở bảo lãnh"
+    ],
+    [
+     "NT",
+     "RLUJH81DBTN032988",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2609SOP71208.01",
      "08/09/2026",
      "VN0010101.4235.26.28040",
      15,
@@ -5876,9 +6220,9 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN032988",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2609SOP71208.01",
+     "MF3NC81DETJ092693",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "2609SOP70974.01",
      "08/09/2026",
      "VN0010101.4235.26.28040",
      15,
@@ -5902,15 +6246,15 @@
     ],
     [
      "NT",
-     "RLUJF81BHTN033406",
-     "TUCSON 1.6 TURBO 2024",
-     "2609SOP71428.01",
+     "MF3PB812ETJ235171",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2609SOP71458.01",
      "10/09/2026",
      "VN0010101.4309.26.28040",
      15,
      "21/09/2026",
      "06/10/2026",
-     "16/09/2026",
+     "17/09/2026",
      ""
     ],
     [
@@ -5928,15 +6272,15 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ235171",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2609SOP71458.01",
+     "RLUJF81BHTN033406",
+     "TUCSON 1.6 TURBO 2024",
+     "2609SOP71428.01",
      "10/09/2026",
      "VN0010101.4309.26.28040",
      15,
      "21/09/2026",
      "06/10/2026",
-     "17/09/2026",
+     "16/09/2026",
      ""
     ],
     [
@@ -5950,19 +6294,6 @@
      "25/09/2026",
      "10/10/2026",
      "22/09/2026",
-     ""
-    ],
-    [
-     "NT",
-     "RLUJJ81BHTN033795",
-     "TUCSON N LINE",
-     "2609SOP70975.01",
-     "08/09/2026",
-     "VN0010101.4235.26.28040",
-     15,
-     "28/09/2026",
-     "13/10/2026",
-     "23/09/2026",
      ""
     ],
     [
@@ -5993,20 +6324,20 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ231880",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2609SOP70973.01",
-     "10/09/2026",
-     "VN0010101.4309.26.28040",
+     "RLUJJ81BHTN033795",
+     "TUCSON N LINE",
+     "2609SOP70975.01",
+     "08/09/2026",
+     "VN0010101.4235.26.28040",
      15,
-     "29/09/2026",
-     "14/10/2026",
      "28/09/2026",
+     "13/10/2026",
+     "23/09/2026",
      ""
     ],
     [
      "NT",
-     "MF3PB812ETJ231998",
+     "MF3PB812ETJ231880",
      "CRETA 1.5 N LINE FACELIFT",
      "2609SOP70973.01",
      "10/09/2026",
@@ -6032,6 +6363,32 @@
     ],
     [
      "NT",
+     "MF3PB812ETJ231998",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2609SOP70973.01",
+     "10/09/2026",
+     "VN0010101.4309.26.28040",
+     15,
+     "29/09/2026",
+     "14/10/2026",
+     "28/09/2026",
+     ""
+    ],
+    [
+     "NT",
+     "RLUJH81DBTN034133",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2609SOP71427.01",
+     "10/09/2026",
+     "VN0010101.4309.26.28040",
+     15,
+     "01/10/2026",
+     "16/10/2026",
+     "30/09/2026",
+     ""
+    ],
+    [
+     "NT",
      "RLUJH81DBTN034134",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "2609SOP71427.01",
@@ -6046,19 +6403,6 @@
     [
      "NT",
      "RLUJH81DBTN034135",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2609SOP71427.01",
-     "10/09/2026",
-     "VN0010101.4309.26.28040",
-     15,
-     "01/10/2026",
-     "16/10/2026",
-     "30/09/2026",
-     ""
-    ],
-    [
-     "NT",
-     "RLUJH81DBTN034133",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "2609SOP71427.01",
      "10/09/2026",
@@ -6097,19 +6441,6 @@
     ],
     [
      "NT",
-     "RLUB751CBTN008561",
-     "GRAND I10 1.2AT",
-     "2609SOP71426.01",
-     "10/09/2026",
-     "VN0010101.4308.26.28040",
-     30,
-     "21/09/2026",
-     "21/10/2026",
-     "16/09/2026",
-     "Thời hạn 30 ngày (chuẩn 15)"
-    ],
-    [
-     "NT",
      "RLUJH81DBTN034137",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "2609SOU71789.KCK",
@@ -6120,6 +6451,19 @@
      "21/10/2026",
      "30/09/2026",
      ""
+    ],
+    [
+     "NT",
+     "RLUB751CBTN008561",
+     "GRAND I10 1.2AT",
+     "2609SOP71426.01",
+     "10/09/2026",
+     "VN0010101.4308.26.28040",
+     30,
+     "21/09/2026",
+     "21/10/2026",
+     "16/09/2026",
+     "Thời hạn 30 ngày (chuẩn 15)"
     ],
     [
      "NT",
@@ -6136,10 +6480,10 @@
     ],
     [
      "NT",
-     "RLUB751CBTN008660",
-     "GRAND I10 1.2AT",
-     "2609SOU71813.KCK",
-     "17/09/2026",
+     "RLUGT41DBTT017009",
+     "ACCENT 1.5 AT",
+     "2609SOU71783.KCK",
+     "16/09/2026",
      "VN0010101.4434.26.28040",
      30,
      "28/09/2026",
@@ -6149,10 +6493,10 @@
     ],
     [
      "NT",
-     "RLUGT41DBTT017009",
-     "ACCENT 1.5 AT",
-     "2609SOU71783.KCK",
-     "16/09/2026",
+     "RLUB751CBTN008660",
+     "GRAND I10 1.2AT",
+     "2609SOU71813.KCK",
+     "17/09/2026",
      "VN0010101.4434.26.28040",
      30,
      "28/09/2026",
@@ -6175,22 +6519,9 @@
     ],
     [
      "NT",
-     "MF3NC81DETJ093388",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "2610SOP72702.01",
-     "08/10/2026",
-     "VN0010101.4826.26.28040",
-     15,
-     "19/10/2026",
-     "03/11/2026",
-     "15/10/2026",
-     ""
-    ],
-    [
-     "NT",
-     "RLUJF81BHTN033282",
-     "TUCSON 1.6 TURBO 2024",
-     "2610SOP72704.01",
+     "MF3NC81DETJ095293",
+     "STARGAZER CAO CẤP FL 2026",
+     "2610SOP72703.01",
      "08/10/2026",
      "VN0010101.4826.26.28040",
      15,
@@ -6204,6 +6535,19 @@
      "RLUJJ81BHTN033814",
      "TUCSON N LINE",
      "2610SOP72705.01",
+     "08/10/2026",
+     "VN0010101.4826.26.28040",
+     15,
+     "19/10/2026",
+     "03/11/2026",
+     "15/10/2026",
+     ""
+    ],
+    [
+     "NT",
+     "MF3NC81DETJ093388",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "2610SOP72702.01",
      "08/10/2026",
      "VN0010101.4826.26.28040",
      15,
@@ -6240,9 +6584,9 @@
     ],
     [
      "NT",
-     "MF3NC81DETJ095293",
-     "STARGAZER CAO CẤP FL 2026",
-     "2610SOP72703.01",
+     "RLUJF81BHTN033282",
+     "TUCSON 1.6 TURBO 2024",
+     "2610SOP72704.01",
      "08/10/2026",
      "VN0010101.4826.26.28040",
      15,
@@ -6279,7 +6623,7 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ238517",
+     "MF3PB812ETJ233236",
      "CRETA 1.5 N LINE FACELIFT",
      "2610SOP72699.01",
      "08/10/2026",
@@ -6292,7 +6636,7 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ233236",
+     "MF3PB812ETJ238517",
      "CRETA 1.5 N LINE FACELIFT",
      "2610SOP72699.01",
      "08/10/2026",
@@ -6318,6 +6662,19 @@
     ],
     [
      "NT",
+     "MF3PB812ETJ236694",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2610SOP72699.01",
+     "08/10/2026",
+     "VN0010101.4826.26.28040",
+     15,
+     "02/11/2026",
+     "17/11/2026",
+     "29/10/2026",
+     ""
+    ],
+    [
+     "NT",
      "MF3PB812ETJ238746",
      "CRETA 1.5 N LINE FACELIFT",
      "2610SOP72699.01",
@@ -6331,9 +6688,9 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ236694",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2610SOP72699.01",
+     "RLUJH81DBTN034613",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2610SOP72375.01",
      "08/10/2026",
      "VN0010101.4826.26.28040",
      15,
@@ -6353,32 +6710,6 @@
      "02/11/2026",
      "17/11/2026",
      "31/10/2026",
-     ""
-    ],
-    [
-     "NT",
-     "RLUJH81DBTN034613",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2610SOP72375.01",
-     "08/10/2026",
-     "VN0010101.4826.26.28040",
-     15,
-     "02/11/2026",
-     "17/11/2026",
-     "29/10/2026",
-     ""
-    ],
-    [
-     "NT",
-     "RLUJF81BHTN033375",
-     "TUCSON 1.6 TURBO 2024",
-     "2610SOU73813.KCK",
-     "27/10/2026",
-     "0580BG2600243",
-     15,
-     "03/11/2026",
-     "18/11/2026",
-     "30/10/2026",
      ""
     ],
     [
@@ -6435,6 +6766,19 @@
     ],
     [
      "NT",
+     "RLUJF81BHTN033375",
+     "TUCSON 1.6 TURBO 2024",
+     "2610SOU73813.KCK",
+     "27/10/2026",
+     "0580BG2600243",
+     15,
+     "03/11/2026",
+     "18/11/2026",
+     "30/10/2026",
+     ""
+    ],
+    [
+     "NT",
      "RLUJH81DBTN034600",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "2610SOP72375.01",
@@ -6474,19 +6818,6 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN034679",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2610SOP72375.01",
-     "08/10/2026",
-     "VN0010101.4826.26.28040",
-     15,
-     "05/11/2026",
-     "20/11/2026",
-     "01/11/2026",
-     ""
-    ],
-    [
-     "NT",
      "MF3PB812ETJ238967",
      "CRETA 1.5 ĐẶC BIỆT FACELIFT",
      "2610SOU73809.KCK",
@@ -6500,6 +6831,19 @@
     ],
     [
      "NT",
+     "RLUJH81DBTN034679",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2610SOP72375.01",
+     "08/10/2026",
+     "VN0010101.4826.26.28040",
+     15,
+     "05/11/2026",
+     "20/11/2026",
+     "01/11/2026",
+     ""
+    ],
+    [
+     "NT",
      "MF3PB812ETJ238966",
      "CRETA 1.5 ĐẶC BIỆT FACELIFT",
      "2610SOU73809.KCK",
@@ -6509,6 +6853,19 @@
      "05/11/2026",
      "20/11/2026",
      "04/11/2026",
+     ""
+    ],
+    [
+     "NT",
+     "RLUPH812ETT024659",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2610SOP72700.01",
+     "08/10/2026",
+     "VN0010101.4826.26.28040",
+     15,
+     "09/11/2026",
+     "24/11/2026",
+     "06/11/2026",
      ""
     ],
     [
@@ -6527,19 +6884,6 @@
     [
      "NT",
      "RLUPH812ETT024618",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2610SOP72700.01",
-     "08/10/2026",
-     "VN0010101.4826.26.28040",
-     15,
-     "09/11/2026",
-     "24/11/2026",
-     "06/11/2026",
-     ""
-    ],
-    [
-     "NT",
-     "RLUPH812ETT024659",
      "CRETA 1.5 N LINE FACELIFT",
      "2610SOP72700.01",
      "08/10/2026",
@@ -6578,19 +6922,6 @@
     ],
     [
      "NT",
-     "RLURM81ADTN000152",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73397.01",
-     "20/10/2026",
-     "IGT2653092",
-     15,
-     "16/11/2026",
-     "01/12/2026",
-     "11/11/2026",
-     ""
-    ],
-    [
-     "NT",
      "RLUJD811BTN000052",
      "TUCSON HYBRID FWD",
      "2611SOP73977.01",
@@ -6600,6 +6931,19 @@
      "16/11/2026",
      "01/12/2026",
      "13/11/2026",
+     ""
+    ],
+    [
+     "NT",
+     "RLURM81ADTN000152",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73397.01",
+     "20/10/2026",
+     "IGT2653092",
+     15,
+     "16/11/2026",
+     "01/12/2026",
+     "11/11/2026",
      ""
     ],
     [
@@ -6617,11 +6961,11 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ240241",
+     "MF3PB812ETJ240176",
      "CRETA 1.5 N LINE FACELIFT",
-     "2610SOU73810.KCK",
-     "27/10/2026",
-     "0580BG2600243",
+     "2610SOP72699.01",
+     "08/10/2026",
+     "VN0010101.4826.26.28040",
      15,
      "19/11/2026",
      "04/12/2026",
@@ -6656,11 +7000,24 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ240176",
+     "MF3PB812ETJ240185",
      "CRETA 1.5 N LINE FACELIFT",
      "2610SOP72699.01",
      "08/10/2026",
      "VN0010101.4826.26.28040",
+     15,
+     "19/11/2026",
+     "04/12/2026",
+     "17/11/2026",
+     ""
+    ],
+    [
+     "NT",
+     "MF3PB812ETJ240241",
+     "CRETA 1.5 N LINE FACELIFT",
+     "2610SOU73810.KCK",
+     "27/10/2026",
+     "0580BG2600243",
      15,
      "19/11/2026",
      "04/12/2026",
@@ -6670,19 +7027,6 @@
     [
      "NT",
      "MF3PB812ETJ240199",
-     "CRETA 1.5 N LINE FACELIFT",
-     "2610SOP72699.01",
-     "08/10/2026",
-     "VN0010101.4826.26.28040",
-     15,
-     "19/11/2026",
-     "04/12/2026",
-     "17/11/2026",
-     ""
-    ],
-    [
-     "NT",
-     "MF3PB812ETJ240185",
      "CRETA 1.5 N LINE FACELIFT",
      "2610SOP72699.01",
      "08/10/2026",
@@ -6721,11 +7065,37 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN035338",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2610SOP72375.01",
-     "08/10/2026",
-     "VN0010101.4826.26.28040",
+     "RLUPF812ETT024793",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2611SOP74387.01",
+     "10/11/2026",
+     "VN0010101.5354.26.28040",
+     15,
+     "23/11/2026",
+     "08/12/2026",
+     "18/11/2026",
+     ""
+    ],
+    [
+     "NT",
+     "MF3PB812ETJ233223",
+     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
+     "2611SOP74387.01",
+     "10/11/2026",
+     "VN0010101.5354.26.28040",
+     15,
+     "23/11/2026",
+     "08/12/2026",
+     "20/11/2026",
+     ""
+    ],
+    [
+     "NT",
+     "MF3NC81DETJ093422",
+     "STARGAZER ĐẶC BIỆT FL 2026",
+     "2611SOP74398.01",
+     "10/11/2026",
+     "VN0010101.5354.26.28040",
      15,
      "23/11/2026",
      "08/12/2026",
@@ -6760,32 +7130,6 @@
     ],
     [
      "NT",
-     "MF3NC81DETJ093422",
-     "STARGAZER ĐẶC BIỆT FL 2026",
-     "2611SOP74398.01",
-     "10/11/2026",
-     "VN0010101.5354.26.28040",
-     15,
-     "23/11/2026",
-     "08/12/2026",
-     "18/11/2026",
-     ""
-    ],
-    [
-     "NT",
-     "RLUJH81DBTN035140",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2610SOU73812.KCK",
-     "27/10/2026",
-     "0580BG2600243",
-     15,
-     "23/11/2026",
-     "08/12/2026",
-     "18/11/2026",
-     ""
-    ],
-    [
-     "NT",
      "RLURL81ADTN000274",
      "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
      "2610SOP73400.01",
@@ -6795,6 +7139,19 @@
      "23/11/2026",
      "08/12/2026",
      "19/11/2026",
+     ""
+    ],
+    [
+     "NT",
+     "RLUJH81DBTN035338",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2610SOP72375.01",
+     "08/10/2026",
+     "VN0010101.4826.26.28040",
+     15,
+     "23/11/2026",
+     "08/12/2026",
+     "18/11/2026",
      ""
     ],
     [
@@ -6812,19 +7169,6 @@
     ],
     [
      "NT",
-     "MF3PB812ETJ233223",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2611SOP74387.01",
-     "10/11/2026",
-     "VN0010101.5354.26.28040",
-     15,
-     "23/11/2026",
-     "08/12/2026",
-     "20/11/2026",
-     ""
-    ],
-    [
-     "NT",
      "RLUJF81BHTN034792",
      "TUCSON 1.6 TURBO 2024",
      "2611SOP74397.01",
@@ -6838,11 +7182,11 @@
     ],
     [
      "NT",
-     "RLUPF812ETT024793",
-     "CRETA 1.5 ĐẶC BIỆT FACELIFT",
-     "2611SOP74387.01",
-     "10/11/2026",
-     "VN0010101.5354.26.28040",
+     "RLUJH81DBTN035140",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2610SOU73812.KCK",
+     "27/10/2026",
+     "0580BG2600243",
      15,
      "23/11/2026",
      "08/12/2026",
@@ -6851,7 +7195,7 @@
     ],
     [
      "NT",
-     "RLUJF81BHTN035446",
+     "RLUJF81BHTN035443",
      "TUCSON 1.6 TURBO 2024",
      "2611SOP74397.01",
      "10/11/2026",
@@ -6864,7 +7208,7 @@
     ],
     [
      "NT",
-     "RLUJF81BHTN035443",
+     "RLUJF81BHTN035446",
      "TUCSON 1.6 TURBO 2024",
      "2611SOP74397.01",
      "10/11/2026",
@@ -6890,19 +7234,6 @@
     ],
     [
      "NT",
-     "RLURJ81ABTN000811",
-     "PALISADE PRESTIGE HYBRID",
-     "2610SOP73396.01",
-     "20/10/2026",
-     "IGT2653092",
-     15,
-     "04/12/2026",
-     "19/12/2026",
-     "30/11/2026",
-     ""
-    ],
-    [
-     "NT",
      "RLURJ81ABTN000796",
      "PALISADE PRESTIGE HYBRID",
      "2610SOP73648.01",
@@ -6919,6 +7250,19 @@
      "RLURM81ADTN000755",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
      "2610SOP73397.01",
+     "20/10/2026",
+     "IGT2653092",
+     15,
+     "04/12/2026",
+     "19/12/2026",
+     "30/11/2026",
+     ""
+    ],
+    [
+     "NT",
+     "RLURJ81ABTN000811",
+     "PALISADE PRESTIGE HYBRID",
+     "2610SOP73396.01",
      "20/10/2026",
      "IGT2653092",
      15,
@@ -6994,7 +7338,7 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN035974",
+     "RLUJH81DBTN035979",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "2611SOP74077.01",
      "07/11/2026",
@@ -7003,33 +7347,7 @@
      "15/12/2026",
      "30/12/2026",
      "11/12/2026",
-     "Đến hạn thanh toán sau 2 ngày"
-    ],
-    [
-     "NT",
-     "RLUJH81DBTN036022",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2611SOP74077.01",
-     "07/11/2026",
-     "VN0010101.5379.26.28040",
-     15,
-     "15/12/2026",
-     "30/12/2026",
-     "11/12/2026",
-     "Đến hạn thanh toán sau 2 ngày"
-    ],
-    [
-     "NT",
-     "RLUJH81DBTN036033",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2611SOP74077.01",
-     "07/11/2026",
-     "VN0010101.5379.26.28040",
-     15,
-     "15/12/2026",
-     "30/12/2026",
-     "12/12/2026",
-     "Đến hạn thanh toán sau 2 ngày"
+     "Đến hạn thanh toán sau 1 ngày"
     ],
     [
      "NT",
@@ -7042,11 +7360,24 @@
      "15/12/2026",
      "30/12/2026",
      "11/12/2026",
-     "Đến hạn thanh toán sau 2 ngày"
+     "Đến hạn thanh toán sau 1 ngày"
     ],
     [
      "NT",
-     "RLUJH81DBTN035979",
+     "RLUJH81DBTN036033",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2611SOP74077.01",
+     "07/11/2026",
+     "VN0010101.5379.26.28040",
+     15,
+     "15/12/2026",
+     "30/12/2026",
+     "12/12/2026",
+     "Đến hạn thanh toán sau 1 ngày"
+    ],
+    [
+     "NT",
+     "RLUJH81DBTN036022",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "2611SOP74077.01",
      "07/11/2026",
@@ -7055,20 +7386,20 @@
      "15/12/2026",
      "30/12/2026",
      "11/12/2026",
-     "Đến hạn thanh toán sau 2 ngày"
+     "Đến hạn thanh toán sau 1 ngày"
     ],
     [
      "NT",
-     "RLURM81ADTN000971",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73397.01",
-     "20/10/2026",
-     "IGT2653092",
+     "RLUJH81DBTN035974",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2611SOP74077.01",
+     "07/11/2026",
+     "VN0010101.5379.26.28040",
      15,
-     "17/12/2026",
-     "01/01/2027",
-     "14/12/2026",
-     "Đến hạn thanh toán sau 4 ngày"
+     "15/12/2026",
+     "30/12/2026",
+     "11/12/2026",
+     "Đến hạn thanh toán sau 1 ngày"
     ],
     [
      "NT",
@@ -7081,6 +7412,45 @@
      "17/12/2026",
      "01/01/2027",
      "14/12/2026",
+     "Đến hạn thanh toán sau 3 ngày"
+    ],
+    [
+     "NT",
+     "RLURM81ADTN000971",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73397.01",
+     "20/10/2026",
+     "IGT2653092",
+     15,
+     "17/12/2026",
+     "01/01/2027",
+     "14/12/2026",
+     "Đến hạn thanh toán sau 3 ngày"
+    ],
+    [
+     "NT",
+     "RLURL81ADTN001158",
+     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
+     "2610SOP73406.01",
+     "08/11/2026",
+     "0580BG2600262",
+     15,
+     "18/12/2026",
+     "02/01/2027",
+     "16/12/2026",
+     "Đến hạn thanh toán sau 4 ngày"
+    ],
+    [
+     "NT",
+     "RLURM81ADTN001029",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73397.01",
+     "20/10/2026",
+     "IGT2653092",
+     15,
+     "18/12/2026",
+     "02/01/2027",
+     "16/12/2026",
      "Đến hạn thanh toán sau 4 ngày"
     ],
     [
@@ -7094,33 +7464,7 @@
      "18/12/2026",
      "02/01/2027",
      "17/12/2026",
-     "Đến hạn thanh toán sau 5 ngày"
-    ],
-    [
-     "NT",
-     "RLURL81ADTN001158",
-     "PALISADE CALLIGRAPHY HYBRID 8 CHỖ",
-     "2610SOP73406.01",
-     "08/11/2026",
-     "0580BG2600262",
-     15,
-     "18/12/2026",
-     "02/01/2027",
-     "16/12/2026",
-     "Đến hạn thanh toán sau 5 ngày"
-    ],
-    [
-     "NT",
-     "RLURM81ADTN001029",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73397.01",
-     "20/10/2026",
-     "IGT2653092",
-     15,
-     "18/12/2026",
-     "02/01/2027",
-     "16/12/2026",
-     "Đến hạn thanh toán sau 5 ngày"
+     "Đến hạn thanh toán sau 4 ngày"
     ],
     [
      "NT",
@@ -7137,11 +7481,11 @@
     ],
     [
      "NT",
-     "RLURM81ADTN001283",
+     "RLURM81ADTN000986",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73405.01",
-     "08/11/2026",
-     "VN0010101.5390.26.28040",
+     "2610SOP73397.01",
+     "20/10/2026",
+     "IGT2653092",
      15,
      "24/12/2026",
      "08/01/2027",
@@ -7150,11 +7494,11 @@
     ],
     [
      "NT",
-     "RLURM81ADTN001329",
+     "RLURM81ADTN001283",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73649.01",
-     "07/11/2026",
-     "0580BG2600262",
+     "2610SOP73405.01",
+     "08/11/2026",
+     "VN0010101.5390.26.28040",
      15,
      "24/12/2026",
      "08/01/2027",
@@ -7176,11 +7520,11 @@
     ],
     [
      "NT",
-     "RLURM81ADTN000986",
+     "RLURM81ADTN001329",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73397.01",
-     "20/10/2026",
-     "IGT2653092",
+     "2610SOP73649.01",
+     "07/11/2026",
+     "0580BG2600262",
      15,
      "24/12/2026",
      "08/01/2027",
@@ -7202,7 +7546,85 @@
     ],
     [
      "NT",
-     "RLUJH81DBTN036599",
+     "RLURM81ADTN001994",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73405.01",
+     "08/11/2026",
+     "VN0010101.5390.26.28040",
+     15,
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "RLURM81ADTN002019",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73405.01",
+     "08/11/2026",
+     "VN0010101.5390.26.28040",
+     15,
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "RLURM81ADTN001615",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73397.01",
+     "20/10/2026",
+     "IGT2653092",
+     15,
+     "",
+     "",
+     "26/12/2026",
+     ""
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73405.01",
+     "08/11/2026",
+     "0580BG2600262",
+     15,
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73405.01",
+     "08/11/2026",
+     "VN0010101.5390.26.28040",
+     15,
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "RLURM81ADTN001616",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73397.01",
+     "20/10/2026",
+     "IGT2653092",
+     15,
+     "",
+     "",
+     "26/12/2026",
+     ""
+    ],
+    [
+     "NT",
+     "RLUJH81DBTN036602",
      "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
      "2612SOU75379.KCK",
      "14/12/2026",
@@ -7215,7 +7637,7 @@
     ],
     [
      "NT",
-     "RLURM81ADTN001616",
+     "RLURM81ADTN001720",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
      "2610SOP73397.01",
      "20/10/2026",
@@ -7241,102 +7663,37 @@
     ],
     [
      "NT",
-     "RLURM81ADTN001720",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73397.01",
-     "20/10/2026",
-     "IGT2653092",
-     15,
-     "",
-     "",
-     "26/12/2026",
-     ""
-    ],
-    [
-     "NT",
-     "RLURM81ADTN002019",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73405.01",
-     "08/11/2026",
-     "VN0010101.5390.26.28040",
-     15,
-     "",
-     "",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "RLUJH81DBTN036602",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75379.KCK",
-     "14/12/2026",
-     "0580BG2600302",
-     30,
-     "",
-     "",
-     "26/12/2026",
-     "Thời hạn 30 ngày (chuẩn 15)"
-    ],
-    [
-     "NT",
-     "RLURM81ADTN001994",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73405.01",
-     "08/11/2026",
-     "VN0010101.5390.26.28040",
-     15,
-     "",
-     "",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73405.01",
-     "08/11/2026",
-     "VN0010101.5390.26.28040",
-     15,
-     "",
-     "",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73405.01",
-     "08/11/2026",
-     "VN0010101.5390.26.28040",
-     15,
-     "",
-     "",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "(chưa có)",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "2612SOU75379.KCK",
-     "14/12/2026",
-     "0580BG2600302",
-     30,
-     "",
-     "",
-     "",
-     "Thời hạn 30 ngày (chuẩn 15)"
-    ],
-    [
-     "NT",
      "(chưa có)",
      "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
      "2610SOP73405.01",
      "08/11/2026",
      "0580BG2600262",
+     15,
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75379.KCK",
+     "14/12/2026",
+     "0580BG2600302",
+     30,
+     "",
+     "",
+     "",
+     "Thời hạn 30 ngày (chuẩn 15)"
+    ],
+    [
+     "NT",
+     "(chưa có)",
+     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
+     "2610SOP73405.01",
+     "08/11/2026",
+     "VN0010101.5390.26.28040",
      15,
      "",
      "",
@@ -7371,29 +7728,16 @@
     ],
     [
      "NT",
-     "(chưa có)",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73405.01",
-     "08/11/2026",
-     "0580BG2600262",
-     15,
-     "",
-     "",
-     "",
-     ""
-    ],
-    [
-     "NT",
-     "RLURM81ADTN001615",
-     "PALISADE CALLIGRAPHY HYBRID 7 CHỖ",
-     "2610SOP73397.01",
-     "20/10/2026",
-     "IGT2653092",
-     15,
+     "RLUJH81DBTN036599",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "2612SOU75379.KCK",
+     "14/12/2026",
+     "0580BG2600302",
+     30,
      "",
      "",
      "26/12/2026",
-     ""
+     "Thời hạn 30 ngày (chuẩn 15)"
     ]
    ],
    "cot_cn": 0,
@@ -7697,6 +8041,32 @@
     ],
     [
      "NT",
+     "2612SOU75379.KCK",
+     "12/12/2026",
+     "Tucson",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "ĐEN/ĐEN",
+     1.0,
+     1.0,
+     0.0,
+     "14/12/2026",
+     818103000.0
+    ],
+    [
+     "NT",
+     "2612SOU75379.KCK",
+     "12/12/2026",
+     "Tucson",
+     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
+     "TRẮNG/ĐEN",
+     2.0,
+     2.0,
+     0.0,
+     "14/12/2026",
+     1636206000.0
+    ],
+    [
+     "NT",
      "2612SOU75833.KCK",
      "25/12/2026",
      "Tucson",
@@ -7967,32 +8337,6 @@
      0.0,
      "28/12/2026",
      5021016000.0
-    ],
-    [
-     "NT",
-     "2612SOU75379.KCK",
-     "12/12/2026",
-     "Tucson",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "ĐEN/ĐEN",
-     1.0,
-     1.0,
-     0.0,
-     "14/12/2026",
-     818103000.0
-    ],
-    [
-     "NT",
-     "2612SOU75379.KCK",
-     "12/12/2026",
-     "Tucson",
-     "TUCSON 2.0 XĂNG ĐẶC BIỆT 2024",
-     "TRẮNG/ĐEN",
-     2.0,
-     2.0,
-     0.0,
-     "14/12/2026",
-     1636206000.0
     ]
    ],
    "cot_cn": 0,
