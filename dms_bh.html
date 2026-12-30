@@ -137,7 +137,7 @@ function veMuc(){
     h+='<tr'+(cls?' class="'+cls+'"':'')+'><td class="stt">'+(i+1)+'</td>'+r.map(function(v,j){
       if(j===m.cot_loai && v){ var sv=String(v); return '<td class="pl">'+(sv.indexOf('Cần kiểm tra')===0?'<span class="badge xau">Cần kiểm tra</span>'+(sv.indexOf('(')>0?'<div class="pl-phu">'+esc(sv.slice(sv.indexOf('(')+1).replace(/\)$/,''))+'</div>':''):sv==='Cần cập nhật'?'<span class="badge canh">'+esc(sv)+'</span>':'<span class="tag">'+esc(sv)+'</span>')+'</td>'; }
       var c=cotSo.indexOf(j)>=0?'so':nw[j];
-      if(laTT&&m.cot[j]==='Nhóm'){ var so=parseInt(v,10), ten=String(v||'').replace(/^\d+\. /,''); return '<td class="nw"><span class="'+(so===6?'badge xau':so===3?'badge canh':so===7?'badge tot':'tag')+'">'+esc(ten)+'</span></td>'; }
+      if(laTT&&m.cot[j]==='Nhóm'){ var so=parseInt(v,10), ten=String(v||'').replace(/^\d+\. /,''); return '<td class="nw"><span class="'+(so===3?'badge canh':so===7?'badge tot':'tag')+'">'+esc(ten)+'</span></td>'; }
       if(laTT&&COT_TIEN[m.cot[j]]) return '<td class="so" title="'+(v?v.toLocaleString('vi-VN')+' đ':'')+'">'+trieu(v)+'</td>';
       return '<td'+(c?' class="'+c+'"':'')+'>'+soVN(v)+'</td>';
     }).join('')+'</tr>';
@@ -165,7 +165,7 @@ function veThanhToan(){
   var conTong=0; for(var i=1;i<=5;i++) conTong+=g(i,'con');
   var o=function(nhan,so,phu,cls){return '<div class="kpi'+(cls?' '+cls:'')+'"><div class="kpi-label">'+nhan+'</div><div class="kpi-num">'+so+'</div><div class="kpi-sub">'+phu+'</div></div>';};
   var h='<div class="hk">'
-    +o('Quá hạn, chưa trả (triệu)',trieu(g(5,'con')),g(5,'xe')+' xe',g(5,'con')?'xau':'')
+    +o('Đã đến hạn, chuyển nợ NH (triệu)',trieu(g(5,'con')),g(5,'xe')+' xe · ngân hàng trả thay HTV','')
     +o('Đến hạn trong 7 ngày (triệu)',trieu(g(2,'con')),g(2,'xe')+' xe',g(2,'con')?'canh':'')
     +o('Còn phải trả theo bảo lãnh (triệu)',trieu(conTong),'nhóm 2–6')
     +o('Chưa có bảo lãnh',g(0,'xe')+' xe','giá xe '+trieu(g(0,'gia'))+' triệu',g(0,'xe')?'canh':'')+'</div>';
@@ -177,12 +177,12 @@ function veThanhToan(){
   var b2='<table><thead><tr><th class="stt">STT</th><th>Hạn thanh toán</th><th>Thời gian</th><th class="so" style="text-align:right">Số xe</th><th class="so" style="text-align:right">Còn phải trả</th>'+(hai?ds.map(function(c){return '<th class="so" style="text-align:right">'+c+'</th>';}).join(''):'')+'</tr></thead><tbody>';
   (T.tuan||[]).forEach(function(w,i){
     var tg=w.tu&&w.den?w.tu.slice(0,5)+'–'+w.den.slice(0,5):w.tu?'từ '+w.tu.slice(0,5):'đến '+w.den.slice(0,5);
-    b2+='<tr'+(i===0&&cong(w.con,ds)?' class="ss"':'')+'><td class="stt">'+(i+1)+'</td><td>'+esc(w.ten)+'</td><td class="nw">'+tg+'</td><td class="so">'+(cong(w.xe,ds)||DASH)+'</td><td class="so"><b>'+trieu(cong(w.con,ds))+'</b></td>'
+    b2+='<tr><td class="stt">'+(i+1)+'</td><td>'+esc(w.ten)+'</td><td class="nw">'+tg+'</td><td class="so">'+(cong(w.xe,ds)||DASH)+'</td><td class="so"><b>'+trieu(cong(w.con,ds))+'</b></td>'
       +(hai?ds.map(function(c){return '<td class="so">'+trieu((w.con||{})[c])+'</td>';}).join(''):'')+'</tr>'; });
   b2+='</tbody></table>';
   h+='<div class="tt-hai"><div class="panel"><h3><span class="chart-num">A</span> Theo nhóm (triệu đồng)</h3><p class="note" style="margin:0 0 8px">Bấm một dòng để lọc danh sách xe bên dưới.</p><div class="table-wrap">'+b1+'</div></div>'
     +'<div class="panel"><h3><span class="chart-num">B</span> Lịch phải trả theo tuần (triệu đồng)</h3><p class="note" style="margin:0 0 8px">Giá trị bảo lãnh còn lại theo hạn thanh toán của từng xe.</p><div class="table-wrap">'+b2+'</div></div></div>';
-  h+='<p class="note" style="margin:-4px 0 12px">Chỉ gồm xe có đơn duyệt '+(T.cua_so||120)+' ngày gần nhất. Giá trị bảo lãnh = 85% giá xe; "Đã thanh toán" = bảo lãnh còn lại bằng 0 và có số tiền đã trả trên DMS. DMS không ghi ngày trả.</p>';
+  h+='<p class="note" style="margin:-4px 0 12px">Chỉ gồm xe có đơn duyệt '+(T.cua_so||120)+' ngày gần nhất. Thanh toán 15–85: bảng theo dõi phần 85% trả bằng bảo lãnh. "Đã đến hạn": công ty chưa trả thì ngân hàng trả thay HTV, công ty nhận nợ ngân hàng (nợ ngân hàng không có trên DMS); DMS vẫn ghi còn lại đến khi HTV ghi nhận. "Đã thanh toán" = bảo lãnh còn lại bằng 0. DMS không ghi ngày trả.</p>';
   return h;
 }
 function cnXem(){ var cn=D.chi_nhanh||[]; return cnDang?cn.filter(function(c){return c===cnDang;}):cn; }
