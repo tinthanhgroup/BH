@@ -1,6 +1,6 @@
 # Module Đối chiếu DMS bán hàng (`dms_bh.html`)
 
-Thêm 28/12/2026 (anh Khanh). Từ 29/12/2026 là nút **"Đối chiếu DMS"** ở tab 1 Hàng hóa, sau "Chưa xuất HD" (anh Khanh; 28/12 là sub-tab 2.6 của tab 2, đã bỏ, link `#dms` không còn). Bấm nút thì `index.html` nhúng `dms_bh.html` bằng iframe trong vùng nội dung tab 1 (`typeFilter==='dms'` trong `renderHH()`); số trên nút = tổng dòng lệch nhóm `lech` (`window._dmsBH`, nạp trong `_loadAdminNghi()`). Quyền (`_canSeeDMS()`): Admin trang BH (cờ isAdmin), cấp giám đốc (nhóm chứa "gd"/"giam doc": TGĐ, PGĐ, GĐ, GĐBH — `_isGD`) và nhóm Bán hàng không kèm MKT (`_isNhomBH`: admin bán hàng chi nhánh). Người khác không thấy nút, `toggleType` cũng chặn. 28–29/12 chỉ Admin; mở rộng 29/12/2026 (anh Khanh). Nhóm Bán hàng trong Sheet Users là cấp quản lý (đã xem ô Lợi nhuận gộp), không gồm tư vấn bán hàng.
+Thêm 28/12/2026 (anh Khanh). Từ 29/12/2026 là nút **"Đối chiếu DMS"** ở tab 1 Hàng hóa, sau "Chưa xuất HD" (anh Khanh; 28/12 là sub-tab 2.6 của tab 2, đã bỏ, link `#dms` không còn). Bấm nút thì `index.html` nhúng `dms_bh.html` bằng iframe trong vùng nội dung tab 1 (`typeFilter==='dms'` trong `renderHH()`); số trên nút = tổng dòng lệch nhóm `lech` (`window._dmsBH`, nạp trong `_loadAdminNghi()`). Quyền (`_canSeeDMS()`): Admin trang BH (cờ isAdmin), cấp giám đốc (nhóm chứa "gd"/"giam doc": TGĐ, PGĐ, GĐ, GĐBH — `_isGD`) và nhóm Bán hàng không kèm MKT (`_isNhomBH`: admin bán hàng chi nhánh). Từ 30/12/2026 thêm **KTT** (`_isKTT`, nhóm "ktt"/"ke toan truong") để theo dõi mục Thanh toán HTV: KTT không thuộc nhóm nào khác thì iframe mở thẳng `dms_bh.html?…&muc=thanh_toan` (trang đọc tham số `muc`). Người khác không thấy nút, `toggleType` cũng chặn. 28–29/12 chỉ Admin; mở rộng 29/12/2026 (anh Khanh). Nhóm Bán hàng trong Sheet Users là cấp quản lý (đã xem ô Lợi nhuận gộp), không gồm tư vấn bán hàng.
 
 ## Mục đích
 
@@ -67,3 +67,9 @@ Chưa có file thì trang hiện "Chưa có dữ liệu" và lộ trình. Trang 
 
 - Tài khoản, mật khẩu: `C:\Users\Nemo\.projecta\dms_bh.json` (ngoài Drive, không chép vào repo).
 - Repo công khai: `dms_bh.json` tải được bằng đường dẫn trực tiếp như `data.json`. Không ghi tài khoản, mật khẩu DMS.
+
+## Mục "Thanh toán HTV" (30/12/2026)
+
+Cho KT, TGĐ xem dòng tiền phải trả HTV (anh Khanh). Dữ liệu: khóa gốc `thanh_toan` {`nhom`: [{ten, xe, gia, con, tra} theo chi nhánh], `tuan`: [{ten, tu, den, xe, con}], `cua_so`} và mục `thanh_toan` trong `muc` (từng xe). Cách phân nhóm, nguồn trường DMS: `43. DMS ban hang/README.md` mục "Thanh toán HTV".
+- Trên cùng mục chi tiết (`veThanhToan()`): 4 ô (quá hạn chưa trả, đến hạn 7 ngày, còn phải trả nhóm 2–6, chưa có bảo lãnh), bảng A theo nhóm (bấm dòng lọc danh sách xe), bảng B lịch phải trả theo tuần (quá hạn, tuần này … 3 tuần nữa, sau đó; nhiều chi nhánh thì thêm cột từng chi nhánh). Đơn vị triệu đồng (`trieu()`), ô tiền trong bảng chi tiết rê chuột xem số đồng.
+- Bảng chi tiết: cột Nhóm là nhãn (quá hạn đỏ, đến hạn 7 ngày vàng, đã thanh toán xanh); thứ tự cột đặt tiền trước (Hạn TT, Còn ngày, Giá xe, Đã trả, Còn phải trả), Xuất kho, Duyệt đơn, Số đơn ở cuối.

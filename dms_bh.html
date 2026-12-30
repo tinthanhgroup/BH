@@ -36,6 +36,9 @@ body{display:flex;flex-direction:column;}
 .table-wrap{overflow-x:auto;}
 table{font-size:13px;width:100%;} tbody td{padding:6px 8px;} thead th{padding:7px 8px;text-align:left;white-space:nowrap;}
 td.nw{white-space:nowrap;} td.rong{min-width:110px;} td.pl{white-space:nowrap;} .pl-phu{font-size:11px;color:var(--muted);margin-top:2px;}
+/* Thanh toán HTV (30/12/2026): KT, TGĐ xem */
+.tt-hai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin-bottom:12px;} .tt-hai .panel{margin-bottom:0;}
+@media (max-width:1100px){.tt-hai{grid-template-columns:1fr;}}
 /* Bảng chi tiết: khung cuộn riêng để giữ đầu bảng khi cuộn (đánh giá giao diện 30/12/2026) */
 #bang .table-wrap{max-height:calc(100vh - 150px);overflow:auto;}
 #bang thead th{position:sticky;top:0;z-index:1;}
@@ -119,13 +122,14 @@ function veMuc(){
     return q.split('|').every(function(p){ p=p.trim(); return !p || t.indexOf(p)>=0; });
   });
   if(m.cot_loai!=null) rows=rows.map(function(r,i){return [r,i];}).sort(function(a,b){return hang(a[0])-hang(b[0])||a[1]-b[1];}).map(function(x){return x[0];});   // cần kiểm tra → cần cập nhật → còn lại
-  var nw=m.cot.map(function(c){return /^(Số khung|Ngày|Hạn)/.test(c)?'nw':/^(BH ghi|Lệch)/.test(c)?'rong':'';});
+  var nw=m.cot.map(function(c){return /^(Số khung|Ngày|Hạn|Duyệt|Xuất kho$)/.test(c)?'nw':/^(BH ghi|Lệch)/.test(c)?'rong':'';});
   var soMuc=(D.muc||[]).indexOf(m)+1;
   var cotSo=m.cot_so||[], cotLech=m.cot_lech;
-  var h='<div class="panel"><h3><span class="chart-num">'+soMuc+'</span> '+esc(m.tieu_de)+'</h3>'+
+  var laTT=m.id==='thanh_toan';
+  var h=(laTT?veThanhToan():'')+'<div class="panel"><h3><span class="chart-num">'+soMuc+'</span> '+esc(m.tieu_de)+'</h3>'+
     (m.mo_ta?'<p class="note" style="margin:0 0 8px">'+esc(m.mo_ta)+'</p>':'')+
     '<div class="loc"><input id="tim" placeholder="Tìm số khung, model… (a | b)" title="Nhiều điều kiện: ngăn bằng dấu |" value="'+esc(q)+'"><span class="dem">'+rows.length+' / '+(m.dong||[]).length+' dòng</span></div>'+
-    '<div class="table-wrap"><table><thead><tr><th class="stt">STT</th>'+m.cot.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr></thead><tbody>';
+    '<div class="table-wrap"><table><thead><tr><th class="stt">STT</th>'+m.cot.map(function(c,j){return '<th'+(cotSo.indexOf(j)>=0?' style="text-align:right"':'')+'>'+esc(c)+(laTT&&COT_TIEN[c]?' (tr.)':'')+'</th>';}).join('')+'</tr></thead><tbody>';
   if(!rows.length) h+='<tr><td colspan="'+(m.cot.length+1)+'" class="trong">Không có dòng nào.</td></tr>';
   rows.forEach(function(r,i){
     var lech=cotLech!=null && r[cotLech], pl=m.cot_loai!=null?String(r[m.cot_loai]||''):null;
@@ -133,11 +137,14 @@ function veMuc(){
     h+='<tr'+(cls?' class="'+cls+'"':'')+'><td class="stt">'+(i+1)+'</td>'+r.map(function(v,j){
       if(j===m.cot_loai && v){ var sv=String(v); return '<td class="pl">'+(sv.indexOf('Cần kiểm tra')===0?'<span class="badge xau">Cần kiểm tra</span>'+(sv.indexOf('(')>0?'<div class="pl-phu">'+esc(sv.slice(sv.indexOf('(')+1).replace(/\)$/,''))+'</div>':''):sv==='Cần cập nhật'?'<span class="badge canh">'+esc(sv)+'</span>':'<span class="tag">'+esc(sv)+'</span>')+'</td>'; }
       var c=cotSo.indexOf(j)>=0?'so':nw[j];
+      if(laTT&&m.cot[j]==='Nhóm'){ var so=parseInt(v,10), ten=String(v||'').replace(/^\d+\. /,''); return '<td class="nw"><span class="'+(so===6?'badge xau':so===3?'badge canh':so===7?'badge tot':'tag')+'">'+esc(ten)+'</span></td>'; }
+      if(laTT&&COT_TIEN[m.cot[j]]) return '<td class="so" title="'+(v?v.toLocaleString('vi-VN')+' đ':'')+'">'+trieu(v)+'</td>';
       return '<td'+(c?' class="'+c+'"':'')+'>'+soVN(v)+'</td>';
     }).join('')+'</tr>';
   });
   h+='</tbody></table></div>'+(m.ghi_chu?'<p class="note">'+esc(m.ghi_chu)+'</p>':'')+'</div>';
   box.innerHTML=h;
+  box.querySelectorAll('tr[data-ttn]').forEach(function(tr){ tr.onclick=function(){ timSan=tr.getAttribute('data-ttn'); veMuc(); }; });
   var t=document.getElementById('tim');
   t.oninput=function(){ var pos=t.selectionStart; veMuc(); var n=document.getElementById('tim'); n.focus(); n.setSelectionRange(pos,pos); };
 }
@@ -148,6 +155,35 @@ function lanToi(){
   if(h<7||(h===7&&m<10)) return '07:10 hôm nay';
   if(h<18||(h===18&&m<10)) return String(m<10?h:h+1).padStart(2,'0')+':10';
   return '07:10 sáng mai';
+}
+var COT_TIEN={'Giá xe':1,'Bảo lãnh':1,'Đã trả':1,'Còn phải trả':1};
+function trieu(v){ return v?Math.round(v/1e6).toLocaleString('vi-VN'):DASH; }
+function veThanhToan(){
+  // Mục Thanh toán HTV: ô tổng, bảng theo nhóm, lịch phải trả theo tuần (giá trị bảo lãnh còn lại trên DMS). Dữ liệu: D.thanh_toan (script tai_dms_bh.py, hàm thanh_toan()).
+  var T=D.thanh_toan; if(!T) return '';
+  var ds=cnXem(), N=T.nhom||[], g=function(i,k){return cong((N[i]||{})[k],ds);};
+  var conTong=0; for(var i=1;i<=5;i++) conTong+=g(i,'con');
+  var o=function(nhan,so,phu,cls){return '<div class="kpi'+(cls?' '+cls:'')+'"><div class="kpi-label">'+nhan+'</div><div class="kpi-num">'+so+'</div><div class="kpi-sub">'+phu+'</div></div>';};
+  var h='<div class="hk">'
+    +o('Quá hạn, chưa trả (triệu)',trieu(g(5,'con')),g(5,'xe')+' xe',g(5,'con')?'xau':'')
+    +o('Đến hạn trong 7 ngày (triệu)',trieu(g(2,'con')),g(2,'xe')+' xe',g(2,'con')?'canh':'')
+    +o('Còn phải trả theo bảo lãnh (triệu)',trieu(conTong),'nhóm 2–6')
+    +o('Chưa có bảo lãnh',g(0,'xe')+' xe','giá xe '+trieu(g(0,'gia'))+' triệu',g(0,'xe')?'canh':'')+'</div>';
+  var b1='<table><thead><tr><th class="stt">STT</th><th>Nhóm</th><th class="so" style="text-align:right">Số xe</th><th class="so" style="text-align:right">Giá xe</th><th class="so" style="text-align:right">Còn phải trả</th><th class="so" style="text-align:right">Đã trả</th></tr></thead><tbody>';
+  N.forEach(function(x,i){ var xe=cong(x.xe,ds); if(!xe) return;
+    b1+='<tr class="bam" data-ttn="'+esc(x.ten)+'"><td class="stt">'+(i+1)+'</td><td>'+esc(x.ten.replace(/^\d+\. /,''))+'</td><td class="so">'+xe+'</td><td class="so">'+trieu(cong(x.gia,ds))+'</td><td class="so">'+trieu(cong(x.con,ds))+'</td><td class="so">'+trieu(cong(x.tra,ds))+'</td></tr>'; });
+  b1+='</tbody></table>';
+  var hai=ds.length>1;
+  var b2='<table><thead><tr><th class="stt">STT</th><th>Hạn thanh toán</th><th>Thời gian</th><th class="so" style="text-align:right">Số xe</th><th class="so" style="text-align:right">Còn phải trả</th>'+(hai?ds.map(function(c){return '<th class="so" style="text-align:right">'+c+'</th>';}).join(''):'')+'</tr></thead><tbody>';
+  (T.tuan||[]).forEach(function(w,i){
+    var tg=w.tu&&w.den?w.tu.slice(0,5)+'–'+w.den.slice(0,5):w.tu?'từ '+w.tu.slice(0,5):'đến '+w.den.slice(0,5);
+    b2+='<tr'+(i===0&&cong(w.con,ds)?' class="ss"':'')+'><td class="stt">'+(i+1)+'</td><td>'+esc(w.ten)+'</td><td class="nw">'+tg+'</td><td class="so">'+(cong(w.xe,ds)||DASH)+'</td><td class="so"><b>'+trieu(cong(w.con,ds))+'</b></td>'
+      +(hai?ds.map(function(c){return '<td class="so">'+trieu((w.con||{})[c])+'</td>';}).join(''):'')+'</tr>'; });
+  b2+='</tbody></table>';
+  h+='<div class="tt-hai"><div class="panel"><h3><span class="chart-num">A</span> Theo nhóm (triệu đồng)</h3><p class="note" style="margin:0 0 8px">Bấm một dòng để lọc danh sách xe bên dưới.</p><div class="table-wrap">'+b1+'</div></div>'
+    +'<div class="panel"><h3><span class="chart-num">B</span> Lịch phải trả theo tuần (triệu đồng)</h3><p class="note" style="margin:0 0 8px">Giá trị bảo lãnh còn lại theo hạn thanh toán của từng xe.</p><div class="table-wrap">'+b2+'</div></div></div>';
+  h+='<p class="note" style="margin:-4px 0 12px">Chỉ gồm xe có đơn duyệt '+(T.cua_so||120)+' ngày gần nhất. Giá trị bảo lãnh = 85% giá xe; "Đã thanh toán" = bảo lãnh còn lại bằng 0 và có số tiền đã trả trên DMS. DMS không ghi ngày trả.</p>';
+  return h;
 }
 function cnXem(){ var cn=D.chi_nhanh||[]; return cnDang?cn.filter(function(c){return c===cnDang;}):cn; }
 function cong(o,ds){ var t=0; ds.forEach(function(c){ t+=(o&&o[c])||0; }); return t; }
@@ -279,6 +315,8 @@ fetch('dms_bh.json?v='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r
   D=j;
   if(!D.muc || !D.muc.length){ veTrong(); return; }
   mucDang=D.tong_hop?TH:D.muc[0].id;
+  var qm=new URLSearchParams(location.search).get('muc');   // vd. ?muc=thanh_toan (KTT mở thẳng mục Thanh toán HTV)
+  if(qm && D.muc.some(function(x){return x.id===qm;})) mucDang=qm;
   ve();
 }).catch(veTrong);
 </script>

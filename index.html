@@ -1056,7 +1056,8 @@ function _lxxPhanNoteHtml(anKhopNo){
 }
 function _canSeeChuaHD(){ return _authenticated && (_isAdmin || _isGD); }
 // Đối chiếu DMS (tab 1): Admin trang BH + cấp giám đốc (TGĐ, PGĐ, GĐ, GĐBH: nhóm chứa "gd") + nhóm Bán hàng (admin bán hàng chi nhánh). Mở 29/12/2026, anh Khanh.
-function _canSeeDMS(){ return _authenticated && (_isAdmin || _isGD || _isNhomBH); }
+// KTT (Kế toán trưởng) xem từ 30/12/2026 để theo dõi mục Thanh toán HTV (anh Khanh), mở thẳng mục đó (_dmsSrc).
+function _canSeeDMS(){ return _authenticated && (_isAdmin || _isGD || _isNhomBH || _isKTT); }
 function toggleType(t){
   if(t==='chuaHD' && !_canSeeChuaHD()){
     if(_authenticated){
@@ -1258,7 +1259,7 @@ function afterParse(fileDate){
 var _authenticated = false;
 var _allowedTabs = new Set();
 var _pendingTab = null;
-var _isAdmin = false, _isGD = false, _isNhomBH = false; // dùng riêng cho các mục chỉ Admin/Ban GĐ được xem (vd: "Chưa xuất HD")
+var _isAdmin = false, _isGD = false, _isNhomBH = false, _isKTT = false; // dùng riêng cho các mục chỉ Admin/Ban GĐ được xem (vd: "Chưa xuất HD")
 
 // ── GHI NHỚ ĐĂNG NHẬP (thêm 09/2026) ────────────────────────
 // Đây chỉ là khoá client-side để ẩn/hiện tab, KHÔNG phải bảo mật dữ liệu thật
@@ -1291,6 +1292,7 @@ function _applyAuthSession(pass, res){
   _allowedTabs = _classifyGroup(res.nhom, res.isAdmin);
   _isAdmin = !!res.isAdmin;
   _isGD = (function(n){ n=_stripDiacritics(n); return n.indexOf('gd')>=0||n.indexOf('giam doc')>=0; })(res.nhom);
+  _isKTT = (function(n){ n=_stripDiacritics(n); return n.indexOf('ktt')>=0 || n.indexOf('ke toan truong')>=0; })(res.nhom);   // KTT: xem Đối chiếu DMS (mục Thanh toán HTV)
   _isNhomBH = (function(n){ n=_stripDiacritics(n); return n.indexOf('ban hang')>=0 && n.indexOf('mkt')<0 && n.indexOf('marketing')<0; })(res.nhom);   // nhóm Bán hàng (không MKT): xem Đối chiếu DMS
   if(_isAdmin||_isGD) _allowedTabs.add('gk');   // 2.3 Giải kho: Admin + BGĐ (cùng điều kiện ô Giải kho cũ, 21/12/2026)
   if(_isAdmin||_isGD) _allowedTabs.add('dp');   // 2.5 Đàm phán đặt hàng: Admin + BGĐ (23/12/2026)
@@ -4238,7 +4240,7 @@ function mkHHFilters(){
     if(d.tong_hop) return (d.tong_hop.loai_lech||[]).filter(function(x){return x.nhom==='lech';}).reduce(function(t,x){return t+x.tong;},0);
     var k=(d.tom_tat||[]).filter(function(x){return x.nhan==='Lệch với BH';})[0]; return k?k.so:null; })(window._dmsBH);
   var dmsBtn=_canSeeDMS()
-    ? `<button class="fbtn${isDMS?' active-kho':''}" onclick="toggleType('dms')" title="So DMS bán hàng HTV với dữ liệu admin nhập (Admin, Ban giám đốc, Bán hàng). Số = dòng cần kiểm tra (lệch đã quá hạn)" style="${isDMS?'border-color:#0d7c66;color:#0f5f50;background:#e6faf5':''}"><span class="fbtn-dot" style="background:#0d7c66;${isDMS?'':'opacity:.35'}"></span>Đối chiếu DMS`+(dmsLech!=null?` <span style="font-size:10px;background:${isDMS?'#0d7c66':'#d1fae5'};color:${isDMS?'#fff':'#065f46'};border-radius:8px;padding:1px 5px;margin-left:2px">${dmsLech}</span>`:'')+`</button>`
+    ? `<button class="fbtn${isDMS?' active-kho':''}" onclick="toggleType('dms')" title="So DMS bán hàng HTV với dữ liệu admin nhập (Admin, Ban giám đốc, Bán hàng, KTT). Số = dòng cần kiểm tra (lệch đã quá hạn)" style="${isDMS?'border-color:#0d7c66;color:#0f5f50;background:#e6faf5':''}"><span class="fbtn-dot" style="background:#0d7c66;${isDMS?'':'opacity:.35'}"></span>Đối chiếu DMS`+(dmsLech!=null?` <span style="font-size:10px;background:${isDMS?'#0d7c66':'#d1fae5'};color:${isDMS?'#fff':'#065f46'};border-radius:8px;padding:1px 5px;margin-left:2px">${dmsLech}</span>`:'')+`</button>`
     : '';
   var hasActive=(khoActive()||typeFilter);
   return `<div class="filters">`
@@ -4861,7 +4863,7 @@ function renderHH(){
   }
   if(typeFilter==='dms'){
     // Trang dms_bh.html nhúng nguyên (Tổng hợp + các mục chi tiết); giữ src cố định trong phiên để vẽ lại tab không tải lại số mới giữa chừng
-    window._dmsSrc=window._dmsSrc||('dms_bh.html?v='+Date.now());
+    window._dmsSrc=window._dmsSrc||('dms_bh.html?v='+Date.now()+(_isKTT&&!_isAdmin&&!_isGD&&!_isNhomBH?'&muc=thanh_toan':''));
     bodyContent='<iframe id="hh-dms-iframe" src="'+window._dmsSrc+'" style="width:100%;height:calc(100vh - 250px);min-height:640px;border:1px solid var(--border);border-radius:10px;background:#fff;display:block"></iframe>';
     document.getElementById('hh-content').innerHTML=mkStats(totS,totB,totL,totD,totDaPhan)+mkHHFilters()+bodyContent;
     return;
@@ -5504,7 +5506,7 @@ function _permMatrixHTML(){
     {lbl:'Tab Admin', f:function(s,a){ return a; }},
     {lbl:'Tab 1 · Xe<br>chưa xuất HĐ', f:function(s,a,gd,known){ return known && (a||gd); }},
     {lbl:'Tab 1 · Đặt<br>hàng giả định', f:function(s,a,gd,known){ return known && (a||s.has('crm')||gd); }},
-    {lbl:'Tab 1 · Đối<br>chiếu DMS', f:function(s,a,gd,known,n){ return known && (a||gd||(n.indexOf('ban hang')>=0&&n.indexOf('mkt')<0&&n.indexOf('marketing')<0)); }}
+    {lbl:'Tab 1 · Đối<br>chiếu DMS', f:function(s,a,gd,known,n){ return known && (a||gd||(n.indexOf('ban hang')>=0&&n.indexOf('mkt')<0&&n.indexOf('marketing')<0)||n.indexOf('ktt')>=0); }}
   ];
   var th='padding:7px 8px;font-size:10.5px;font-weight:700;color:var(--muted);border-bottom:2px solid var(--border);text-align:center;vertical-align:bottom;line-height:1.3;white-space:normal;min-width:58px;';
   var td='padding:7px 8px;border-bottom:1px solid var(--border);text-align:center;font-size:14px;';
