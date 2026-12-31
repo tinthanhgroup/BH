@@ -1,6 +1,6 @@
-# Module Thị phần theo phân khúc (tab 2.6)
+# Module Thị phần theo phân khúc (tab 2.5)
 
-Thêm 31/12/2026 theo yêu cầu anh Khanh: để GĐBH xem tại vùng của mình thị phần Hyundai từng phân khúc thế nào. Trang `thi_phan.html`, nhúng iframe ở sub-tab **2.6. Thị phần** của tab 2 (key `tp`, link `#tp`; quyền `tp` = ai có quyền `bh`, mọi GĐBH xem được cả 4 vùng).
+Thêm 31/12/2026 theo yêu cầu anh Khanh: để GĐBH xem tại vùng của mình thị phần Hyundai từng phân khúc thế nào. Trang `thi_phan.html`, nhúng iframe ở sub-tab **2.5. Thị phần** (2.6 trước 31/12/2026) của tab 2 (key `tp`, link `#tp`; quyền `tp` = ai có quyền `bh`, mọi GĐBH xem được cả 4 vùng).
 
 ## Nội dung (anh Khanh chốt 31/12/2026)
 
