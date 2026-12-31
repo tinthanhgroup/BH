@@ -25,6 +25,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 
 ## Đang chờ
 - Loan (KTT): góp ý 22/10 – PKT đang đối chiếu công nợ nội bộ và tính lãi nội bộ hằng tuần (cả xe bán ngang), cho rằng phần lãi sau điều chuyển của QĐ 03.26 bị trùng. Anh đã trả lời: đối chiếu định kỳ PKT tự sắp xếp; QĐ quy định chi phí thuộc chi nhánh nào trong 4 trường hợp; nhờ Loan gửi quy định trước đó (nếu có) để anh rà soát
+- HTV giao chỉ tiêu bán hàng 2027 theo tháng → điền `TARGETS_BY_YEAR[2027]` trong `index.html` (bảng 9, 10, 11A đang trống chỉ tiêu)
 
 ## Mốc sắp tới
 - Không có (mốc đặt hàng ở project `36. Dat hang`)
@@ -32,6 +33,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 31/12/2026 | Bỏ 2.5 Họp với HTV (xóa `dathang_dp.html`), Thị phần thành 2.5; bảng 11 tách 11A (2027, chưa có chỉ tiêu) và 11B (2026); bảng 2 tối đa 15 tháng; đã đẩy lên |
 | 31/12/2026 | Làm trang 2.6 Thị phần theo phân khúc cho GĐBH (`thi_phan.html`, `thi_phan.json` T5–T11), anh Khanh duyệt, đã đẩy lên: docs/module-thiphan.md |
 | 28/12/2026 | 2.6 Đối chiếu DMS: dữ liệu `dms_bh.json` do project `43. DMS ban hang` ghi mỗi giờ 7h–18h (máy phụ); tiến độ theo dõi ở project 43 |
 | 28/12/2026 | Khảo sát DMS bán hàng PY (chỉ xem): 7 báo cáo dùng được, đối chiếu thử khớp phần lớn; quy tắc chỉ xem, không ghi: docs/module-dmsbh.md |
