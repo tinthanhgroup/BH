@@ -1,5 +1,5 @@
 # Status – Hệ thống báo cáo nội bộ Hyundai Tín Thanh (BH)
-Cập nhật: 28/12/2026
+Cập nhật: 31/12/2026
 
 ## Trạng thái: 🟡 Cần chú ý
 
@@ -32,6 +32,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 31/12/2026 | Làm trang 2.6 Thị phần theo phân khúc cho GĐBH (`thi_phan.html`, `thi_phan.json` T5–T11), anh Khanh duyệt, đã đẩy lên: docs/module-thiphan.md |
 | 28/12/2026 | 2.6 Đối chiếu DMS: dữ liệu `dms_bh.json` do project `43. DMS ban hang` ghi mỗi giờ 7h–18h (máy phụ); tiến độ theo dõi ở project 43 |
 | 28/12/2026 | Khảo sát DMS bán hàng PY (chỉ xem): 7 báo cáo dùng được, đối chiếu thử khớp phần lớn; quy tắc chỉ xem, không ghi: docs/module-dmsbh.md |
 | 28/12/2026 | Thêm 2.6 Đối chiếu DMS bán hàng (`dms_bh.html`, chỉ Admin, chưa có dữ liệu; làm trước với PY): docs/module-dmsbh.md |
@@ -51,4 +52,3 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 | 18/12/2026 | Tab 3 thêm 3.3 Tiếp nhận, 3.4 Công việc cần làm sớm (nhúng trang tra cứu, mọi chi nhánh; chờ dán Code.gs tra cứu, xem STATUS project 19) |
 | 18/12/2026 | Tab 6 đổi thành "Tra cứu văn bản" (mở tự do): 6.1 Chính sách HTV, 6.2 Quy định nội bộ, 6.3 Nhà cung cấp CSVC (chuyển từ tab 4); tab 4 HCNS khoá cả tab (`docs/giao-dien-va-phan-quyen.md`) |
 | 18/12/2026 | Phản biện kiến trúc trang: làm 2 mục được duyệt — link mở thẳng tab (`#bct`, `#ns-noiquy`…, `docs/giao-dien-va-phan-quyen.md` mục "Link mở thẳng tab") và bỏ chỉ tiêu lưu trình duyệt (CLAUDE.md). `mobile.html` giữ (anh Khanh: dùng nhiều) |
-| 18/12/2026 | Tab 3 tách 2 sub-tab: 3.2 Radar chỉ số Dịch vụ (`chiso_dv.html`, `docs/module-chisodv.md`); tab 9 thêm tab con 7 Radar xưởng (`docs/module-kqkd.md`) |

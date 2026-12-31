@@ -6,6 +6,7 @@ Chuyển từ `STATUS.md` bằng `dashboard/luu_tru.py`. Chỉ thêm, không s�
 
 | Ngày | Sự kiện |
 |---|---|
+| 18/12/2026 | Tab 3 tách 2 sub-tab: 3.2 Radar chỉ số Dịch vụ (`chiso_dv.html`, `docs/module-chisodv.md`); tab 9 thêm tab con 7 Radar xưởng (`docs/module-kqkd.md`) |
 | 18/12/2026 | KQKD (tab 9): thêm kỳ T11/2026, thẻ Lưu ý 5 "Số liệu cần lưu ý khi đọc", đánh số 6 tab con (push 03f25fbf, 7672b474; `docs/module-kqkd.md`) |
 | 15/12/2026 | Bỏ việc "Báo cáo tuần W47 chốt 25/11" (tuần đã qua; anh Khanh đồng ý, rà soát 14/12 #8) |
 | 15/12/2026 | Chấm công: sửa giao diện theo chấm điểm Giao diện 1 (6,5/10): nút lọc cao 25px bo 6px, rê chuột xem giờ chấm, dòng chi tiết lên trên bảng, bỏ chữ lặp và "(chưa rõ)" trong nhóm chưa khớp |

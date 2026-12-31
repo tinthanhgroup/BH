@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thị phần theo phân khúc</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="chung.css">
+<style>
+  .wrap{margin:0 auto;padding:20px 24px 40px;}
+  .dau{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+  .dau h2{margin:0;font-size:18px;}
+  .dau .nguon{font-size:12px;color:var(--muted);}
+  .loc{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px;}
+  .loc>div{display:flex;align-items:center;gap:8px;}
+  .loc label{font-size:12px;color:var(--muted);}
+  .nhan-dinh{margin:0 0 16px;font-size:14px;line-height:1.6;}
+  .cuon{overflow-x:auto;}
+  table.bang th,table.bang td{text-align:right;white-space:nowrap;}
+  table.bang .t{text-align:left;}
+  table.bang .stt{text-align:center;width:44px;color:var(--muted);}
+  table.bang tr.bam{cursor:pointer;}
+  table.bang tr.chon td{background:var(--accent-soft);}
+  table.bang tr.nhom td{background:var(--card2);color:var(--muted);font-size:12px;padding:5px 12px;text-align:left;}
+  table.bang tr.tong td{border-top:1px solid var(--border);font-weight:500 !important;}
+  table.bang tr.hy td{color:var(--accent);font-weight:500 !important;}
+  table.bang .nhat{color:var(--hint);}
+  table.bang button.pk{border:0;background:none;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-align:left;}
+  .hai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;}
+  .khung-bd{position:relative;height:270px;}
+  .ghi-chu{font-size:12px;color:var(--muted);margin:10px 0 0;padding-left:18px;}
+  .ghi-chu li{margin-bottom:4px;}
+  .trang-thai{padding:24px;color:var(--muted);}
+  @media (max-width:1000px){.hai{grid-template-columns:minmax(0,1fr);}.kpi-row.c4{grid-template-columns:repeat(2,1fr);}}
+</style>
+<link rel="stylesheet" href="giao-dien-1.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="dau"><h2>Thị phần Hyundai theo phân khúc</h2><div class="nguon" id="nguon"></div></div>
+  <div id="tai" class="trang-thai">Đang tải dữ liệu…</div>
+  <div id="noi-dung" hidden>
+    <div class="loc">
+      <div><label>Vùng</label><div class="filter-btns" id="loc-vung"></div></div>
+      <div><label for="loc-ky">Kỳ</label><select id="loc-ky"></select></div>
+      <div><label for="loc-bien">Loại biển</label><select id="loc-bien"><option value="">Tất cả</option><option value="0">Biển trắng</option><option value="1">Biển vàng (kinh doanh vận tải)</option></select></div>
+    </div>
+    <p class="nhan-dinh" id="nhan-dinh"></p>
+    <div class="kpi-row c4" id="kpi"></div>
+    <div class="panel">
+      <h3>1. Thị phần từng phân khúc</h3>
+      <p class="desc">Bấm vào phân khúc để xem đối thủ và diễn biến theo tháng ở mục 2.</p>
+      <div class="cuon"><table class="bang khong-stt" id="bang"></table></div>
+      <ul class="ghi-chu" id="ghi-chu"></ul>
+    </div>
+    <div class="panel" id="chi-tiet">
+      <h3 id="ct-ten"></h3>
+      <div class="hai">
+        <div><p class="sub-title" id="ct-phu"></p><div class="cuon"><table class="bang khong-stt" id="ct-bang"></table></div></div>
+        <div id="ct-phai"><p class="sub-title">Thị phần Hyundai theo tháng (%)</p><div class="khung-bd"><canvas id="bd" role="img" aria-label="Thị phần Hyundai theo tháng, vùng so với toàn quốc"></canvas></div>
+          <div class="cuon"><table class="bang khong-stt" id="ct-thang"></table></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  // Dữ liệu: thi_phan.json (đã cộng gộp), sinh bằng Script/xuat_bh.py của project 7. Dang kiem. Mô tả: docs/module-thiphan.md
+  var D, S={vung:-1, ky:null, bien:'', pk:null}, KY=[], CO_HY={}, MAU_HY={}, chart;
+  var IT_XE=30;      // phân khúc dưới 30 xe trong kỳ: thị phần chỉ để tham khảo
+  var MUC_TO=3;      // chỉ tô màu khi chênh từ 3 xe trở lên
+  var $=function(i){ return document.getElementById(i); };
+  function nf(v,d){ return v.toLocaleString('vi-VN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+  function pt(a,b){ return b?nf(a/b*100,1)+'%':'–'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function hang(b){ return b==='XE SANG'?'Xe sang':b==='KHÁC'?'Hãng khác':b==='VINFAST'?'VinFast':b.length<=3?b:b.charAt(0)+b.slice(1).toLowerCase(); }
+  function nhanTh(i){ return 'T'+(+D.thang[i].slice(5)); }
+  function tenVung(){ return S.vung<0?'Vùng Tín Thanh':D.tinh[S.vung]; }
+
+  // Cộng số theo phân khúc cho danh sách tháng ms, theo vùng và loại biển đang chọn
+  function gom(ms){
+    var o={pk:{},n:0,hy:0,tqN:0,tqHy:0,hang:{}};
+    function p(s){ return o.pk[s]||(o.pk[s]={n:0,hy:0,tqN:0,tqHy:0,mau:{}}); }
+    D.vung.forEach(function(r){
+      if(ms.indexOf(r[0])<0||(S.vung>=0&&r[1]!==S.vung)||(S.bien!==''&&r[5]!==+S.bien)) return;
+      var x=p(r[2]), k=r[3]+'|'+r[4]; x.n+=r[6]; o.n+=r[6]; x.mau[k]=(x.mau[k]||0)+r[6]; o.hang[r[3]]=(o.hang[r[3]]||0)+r[6];
+      if(r[3]==='HYUNDAI'){ x.hy+=r[6]; o.hy+=r[6]; }
+    });
+    D.tq.forEach(function(r){
+      if(ms.indexOf(r[0])<0||(S.bien!==''&&r[3]!==+S.bien)) return;
+      var x=p(r[1]); x.tqN+=r[4]; o.tqN+=r[4]; if(r[2]){ x.tqHy+=r[4]; o.tqHy+=r[4]; }
+    });
+    o.lech=0;
+    for(var s in o.pk){ var x=o.pk[s]; x.lech=CO_HY[s]&&x.tqN?x.hy-x.n*x.tqHy/x.tqN:0; o.lech+=x.lech; }
+    return o;
+  }
+  function kyTruoc(k){ var a=k.ms[0]-k.ms.length; if(k.loai==='all'||a<0) return null; return k.ms.map(function(m){ return m-k.ms.length; }); }
+  function lechChu(v){ var r=Math.round(v); return r===0?'0':(r>0?'+':'−')+nf(Math.abs(r)); }
+  function lopLech(v){ var r=Math.round(v); return r<=-MUC_TO?'t-xau':r>=MUC_TO?'t-tot':''; }
+
+  function ve(){
+    var k=KY[S.ky], o=gom(k.ms), tr=kyTruoc(k), t=tr?gom(tr):null;
+    var ds=Object.keys(o.pk).filter(function(s){ return o.pk[s].n>0||(t&&t.pk[s]&&t.pk[s].n>0); }).sort(function(a,b){ return o.pk[b].n-o.pk[a].n; });
+    var co=ds.filter(function(s){return CO_HY[s];}), ko=ds.filter(function(s){return !CO_HY[s];});
+    if(!S.pk||co.indexOf(S.pk)<0&&ko.indexOf(S.pk)<0) S.pk=co.slice().sort(function(a,b){ return o.pk[a].lech-o.pk[b].lech; })[0]||ds[0];
+    // Câu nhận định
+    var nho=function(s){ return s+' ('+MAU_HY[s].split(',')[0]+', khoảng '+nf(Math.abs(Math.round(o.pk[s].lech)))+' xe)'; };
+    var am=co.filter(function(s){ return o.pk[s].n>=IT_XE&&Math.round(o.pk[s].lech)<=-MUC_TO; }).sort(function(a,b){ return o.pk[a].lech-o.pk[b].lech; }).slice(0,3);
+    var duong=co.filter(function(s){ return o.pk[s].n>=IT_XE&&Math.round(o.pk[s].lech)>=MUC_TO; }).sort(function(a,b){ return o.pk[b].lech-o.pk[a].lech; }).slice(0,2);
+    $('nhan-dinh').textContent=!o.n?'Không có xe đăng ký trong kỳ và loại biển đang chọn.':
+      tenVung()+', '+k.ten+': Hyundai '+nf(o.hy)+'/'+nf(o.n)+' xe, thị phần '+pt(o.hy,o.n)+', toàn quốc '+pt(o.tqHy,o.tqN)+'. '+
+      (!co.some(function(s){ return o.pk[s].n>=IT_XE; })?'Các phân khúc đều dưới '+IT_XE+' xe, chưa đủ để nhận định; nên xem kỳ dài hơn. ':am.length?'Còn dư địa so với mức toàn quốc: '+am.map(nho).join(', ')+'. ':'Không có phân khúc nào (từ '+IT_XE+' xe) thiếu từ '+MUC_TO+' xe trở lên so với mức toàn quốc. ')+
+      (duong.length?'Cao hơn mức toàn quốc: '+duong.map(nho).join(', ')+'.':'');
+    // Hàng số
+    var hg=Object.keys(o.hang).filter(function(b){ return b!=='KHÁC'&&b!=='XE SANG'; }).sort(function(a,b){ return o.hang[b]-o.hang[a]; });
+    var h1=hg.length&&o.hy?1+hg.filter(function(b){ return o.hang[b]>o.hy; }).length:null;
+    var the=function(l,n,s){ return '<div class="kpi"><div class="kpi-label">'+l+'</div><div class="kpi-num">'+n+'</div><div class="kpi-sub">'+s+'</div></div>'; };
+    $('kpi').innerHTML=
+      the('Thị phần Hyundai',pt(o.hy,o.n),'Toàn quốc '+pt(o.tqHy,o.tqN)+(t?' · kỳ trước '+pt(t.hy,t.n):''))+
+      the('Xe Hyundai đăng ký',nf(o.hy)+' xe',t?'Kỳ trước '+nf(t.hy)+' xe':'Cộng cả kỳ')+
+      the('So với mức toàn quốc',lechChu(o.lech)+' xe','Cộng chênh lệch các phân khúc')+
+      the('Tổng thị trường',nf(o.n)+' xe',(h1?'Hyundai đứng thứ '+h1:'Hyundai chưa có xe')+(t?' · kỳ trước '+nf(t.n)+' xe':''));
+    // Bảng phân khúc
+    var h='<thead><tr><th class="stt">STT</th><th class="t">Phân khúc</th><th class="t">Xe Hyundai</th><th>Thị trường (xe)</th><th>% thị trường</th><th>Hyundai (xe)</th><th>Thị phần</th><th>Kỳ trước</th><th>Toàn quốc</th><th>Thừa/thiếu (xe)</th></tr></thead><tbody>', i=0;
+    function dong(s){ var x=o.pk[s], q=t&&t.pk[s], c=CO_HY[s]; i++;
+      return '<tr class="bam'+(s===S.pk?' chon':'')+'" data-pk="'+esc(s)+'"><td class="stt">'+i+'</td><td class="t"><button class="pk" type="button" aria-pressed="'+(s===S.pk)+'">'+esc(s)+'</button></td><td class="t">'+(c?esc(MAU_HY[s]):'–')+'</td><td>'+nf(x.n)+'</td><td>'+pt(x.n,o.n)+'</td>'+
+        (c?'<td>'+nf(x.hy)+'</td><td'+(x.n<IT_XE?' class="nhat"':'')+'>'+pt(x.hy,x.n)+'</td><td>'+(q?pt(q.hy,q.n):'–')+'</td><td>'+pt(x.tqHy,x.tqN)+'</td><td><span class="'+lopLech(x.lech)+'">'+lechChu(x.lech)+'</span></td>':'<td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>')+'</tr>'; }
+    h+=co.map(dong).join('');
+    h+='<tr class="tong"><td class="stt"></td><td class="t" colspan="2">Tổng thị trường (gồm phân khúc bên dưới)</td><td>'+nf(o.n)+'</td><td>'+(o.n?'100%':'–')+'</td><td>'+nf(o.hy)+'</td><td>'+pt(o.hy,o.n)+'</td><td>'+(t?pt(t.hy,t.n):'–')+'</td><td>'+pt(o.tqHy,o.tqN)+'</td><td>'+lechChu(o.lech)+'</td></tr>';
+    if(ko.length){ var nk=ko.reduce(function(a,s){return a+o.pk[s].n;},0);
+      h+='<tr class="nhom"><td colspan="10">Phân khúc Hyundai không có xe: '+nf(nk)+' xe, '+pt(nk,o.n)+' thị trường</td></tr>'+ko.map(dong).join(''); }
+    $('bang').innerHTML=h+'</tbody>';
+    // Ghi chú
+    $('ghi-chu').innerHTML=[
+      'Tính theo nơi khách đăng ký xe (tỉnh cũ trước sáp nhập), không theo đại lý bán; gồm cả xe khách mua ở đại lý ngoài Tín Thanh.',
+      'Thừa/thiếu = xe Hyundai thực tế trừ số xe bán được nếu đạt đúng thị phần toàn quốc của phân khúc trong cùng kỳ, cùng loại biển. Chỉ tô màu khi chênh từ '+MUC_TO+' xe.',
+      'Phân khúc dưới '+IT_XE+' xe trong kỳ: thị phần in nhạt, chỉ để tham khảo, không đưa vào câu nhận định.'+(k.ms.length===1?' Đang xem một tháng, số xe ít nên thị phần dễ dao động; nên xem kỳ 3 tháng.':''),
+      t?'Kỳ trước: '+tr.map(nhanTh).join(', ')+'.':'Chưa có đủ dữ liệu kỳ trước để so sánh (số liệu từ '+nhanTh(0)+'/'+D.thang[0].slice(0,4)+').',
+      'Biển trắng gồm cả các loại biển không phải biển vàng.'
+    ].map(function(x){ return '<li>'+x+'</li>'; }).join('');
+    chiTiet(o,k);
+  }
+
+  function chiTiet(o,k){
+    var s=S.pk, x=o.pk[s]||{n:0,hy:0,mau:{}};
+    $('ct-ten').textContent='2. Phân khúc '+s+' tại '+(S.vung<0?'vùng Tín Thanh':tenVung());
+    $('ct-phu').textContent='Mẫu xe bán nhiều nhất, '+k.ten;
+    var ms=Object.keys(x.mau).sort(function(a,b){ return x.mau[b]-x.mau[a]; });
+    var hien=ms.filter(function(m,i){ return i<8||m.indexOf('HYUNDAI|')===0; });
+    $('ct-bang').innerHTML='<thead><tr><th class="stt">Hạng</th><th class="t">Mẫu xe</th><th class="t">Hãng</th><th>Số xe</th><th>Thị phần</th></tr></thead><tbody>'+
+      (hien.length?hien.map(function(m){ var a=m.split('|'); return '<tr'+(a[0]==='HYUNDAI'?' class="hy"':'')+'><td class="stt">'+(1+ms.filter(function(z){ return x.mau[z]>x.mau[m]; }).length)+'</td><td class="t">'+esc(a[1])+'</td><td class="t">'+esc(hang(a[0]))+'</td><td>'+nf(x.mau[m])+'</td><td>'+pt(x.mau[m],x.n)+'</td></tr>'; }).join(''):'<tr><td colspan="5" class="empty">Không có xe trong kỳ</td></tr>')+
+      (CO_HY[s]&&!x.hy&&x.n?'<tr class="hy"><td class="stt">–</td><td class="t">'+esc(MAU_HY[s])+'</td><td class="t">Hyundai</td><td>0</td><td>0,0%</td></tr>':'')+'</tbody>';
+    $('ct-phai').hidden=!CO_HY[s];   // Hyundai không có xe: không vẽ thị phần
+    if(!CO_HY[s]) return;
+    var T=D.thang.map(function(_,i){ return gom([i]).pk[s]||{n:0,hy:0,tqN:0,tqHy:0}; });
+    var v=T.map(function(a){ return a.n?a.hy/a.n*100:null; }), q=T.map(function(a){ return a.tqN?a.tqHy/a.tqN*100:null; });
+    $('ct-thang').innerHTML='<thead><tr><th class="t">Tháng</th>'+D.thang.map(function(_,i){ return '<th>'+nhanTh(i)+'</th>'; }).join('')+'</tr></thead><tbody><tr><td class="t">Hyundai/phân khúc (xe)</td>'+T.map(function(a){ return '<td>'+nf(a.hy)+'/'+nf(a.n)+'</td>'; }).join('')+'</tr></tbody>';
+    var ds=[{label:tenVung(),data:v,borderColor:'#3b5bdb',backgroundColor:'#3b5bdb',borderWidth:2,pointRadius:4,tension:0},
+            {label:'Toàn quốc',data:q,borderColor:'#6b7280',backgroundColor:'#6b7280',borderWidth:2,borderDash:[5,4],pointRadius:3,pointStyle:'rect',tension:0}];
+    if(!window.Chart) return;
+    if(chart){ chart.data.datasets=ds; chart.$T=T; chart.update(); return; }
+    Chart.defaults.font.family='Inter, system-ui, sans-serif';
+    chart=new Chart($('bd'),{type:'line',data:{labels:D.thang.map(function(_,i){return nhanTh(i);}),datasets:ds},
+      options:{maintainAspectRatio:false,animation:{duration:200},interaction:{mode:'index',intersect:false},
+        scales:{y:{beginAtZero:true,grid:{color:'#e6e8ee'},ticks:{color:'#6b7280',callback:function(z){return nf(z,z%1?1:0)+'%';}}},x:{grid:{display:false},ticks:{color:'#6b7280'}}},
+        plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,color:'#1f2329'}},
+          tooltip:{callbacks:{label:function(c){ var a=chart.$T[c.dataIndex], w=c.datasetIndex===0; return c.dataset.label+': '+nf(c.raw,1)+'% ('+nf(w?a.hy:a.tqHy)+'/'+nf(w?a.n:a.tqN)+' xe)'; }}}}}});
+    chart.$T=T;
+  }
+
+  fetch('thi_phan.json?v='+Date.now()).then(function(r){ if(!r.ok) throw new Error('thi_phan.json '+r.status); return r.json(); }).then(function(d){
+    D=d; var n=D.thang.length, mm={};
+    D.tq.forEach(function(r){ if(r[2]&&r[1]!=='Khác'&&r[2]!=='Khác'){ (mm[r[1]]=mm[r[1]]||{})[r[2]]=(mm[r[1]][r[2]]||0)+r[4]; } });
+    for(var s in mm){ CO_HY[s]=1; MAU_HY[s]=Object.keys(mm[s]).sort(function(a,b){return mm[s][b]-mm[s][a];}).join(', '); }
+    // Danh sách kỳ: 3 tháng (mới nhất trước), từng tháng, lũy kế
+    var h='<optgroup label="3 tháng">', i, nam=function(i){ return '/'+D.thang[i].slice(0,4); };
+    var them=function(loai,ms){ var a=ms[0], b=ms[ms.length-1]; KY.push({loai:loai,ms:ms,ten:nhanTh(a)+(a===b?'':'–'+nhanTh(b))+nam(b)}); return '<option value="'+(KY.length-1)+'">'+KY[KY.length-1].ten+'</option>'; };
+    for(i=n-1;i>=2;i--) h+=them('3',[i-2,i-1,i]);
+    h+='</optgroup><optgroup label="Lũy kế">'+them('all',D.thang.map(function(_,j){return j;}))+'</optgroup><optgroup label="Từng tháng">';
+    for(i=n-1;i>=0;i--) h+=them('1',[i]);
+    $('loc-ky').innerHTML=h+'</optgroup>'; S.ky=0;
+    $('loc-ky').onchange=function(){ S.ky=+this.value; ve(); };
+    $('loc-bien').onchange=function(){ S.bien=this.value; ve(); };
+    [-1].concat(D.tinh.map(function(_,j){return j;})).forEach(function(v){
+      var b=document.createElement('button'); b.type='button'; b.className='filter-btn'+(v===S.vung?' active':''); b.textContent=v<0?'Cả vùng':D.tinh[v]; b.setAttribute('aria-pressed',v===S.vung);
+      b.onclick=function(){ S.vung=v; S.pk=null; [].forEach.call($('loc-vung').children,function(e){ e.classList.toggle('active',e===b); e.setAttribute('aria-pressed',e===b); }); ve(); };
+      $('loc-vung').appendChild(b);
+    });
+    $('bang').onclick=function(e){ var r=e.target.closest('tr[data-pk]'); if(!r) return; S.pk=r.getAttribute('data-pk'); ve(); $('chi-tiet').scrollIntoView({behavior:'smooth',block:'nearest'}); };
+    // Quá hạn: sau ngày 15 mà chưa có số tháng trước
+    var nay=new Date(), can=new Date(nay.getFullYear(),nay.getMonth()-(nay.getDate()>15?1:2),1), moi=D.thang[n-1];
+    var tre=moi<can.getFullYear()+'-'+String(can.getMonth()+1).padStart(2,'0');
+    $('nguon').innerHTML='Số xe đăng ký mới đến '+nhanTh(n-1)+nam(n-1)+' · cập nhật '+esc(D.cap_nhat)+' · 4 tỉnh cũ'+(tre?' <span class="badge canh">chưa cập nhật</span>':'');
+    $('tai').hidden=true; $('noi-dung').hidden=false; ve();
+  }).catch(function(e){ $('tai').hidden=false; $('tai').textContent='Không tải được dữ liệu ('+e.message+').'; });
+})();
+</script>
+</body>
+</html>

@@ -69,7 +69,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;}
 .subtab-panel{display:none;flex:1;min-height:0;}
 .subtab-panel.active{display:block;}
 #tab-ns.tab-panel.active{display:flex;flex-direction:column;}
-#tab-mkt.tab-panel.active,#tab-dv.tab-panel.active,#tab-policy.tab-panel.active,#tab-crm.tab-panel.active,#tab-gk.tab-panel.active,#tab-bhrd.tab-panel.active,#tab-dp.tab-panel.active{display:flex;flex-direction:column;}
+#tab-mkt.tab-panel.active,#tab-dv.tab-panel.active,#tab-policy.tab-panel.active,#tab-crm.tab-panel.active,#tab-gk.tab-panel.active,#tab-bhrd.tab-panel.active,#tab-dp.tab-panel.active,#tab-tp.tab-panel.active{display:flex;flex-direction:column;}
 
 /* ── CONTENT AREAS ── */
 .tab-panel{display:none;}
@@ -342,6 +342,7 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
       <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
       <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
+      <div class="subtab" onclick="switchTab('tp')">2.6. Thị phần</div>
     </div>
     <div class="bh-layout">
       <div class="kpi-row" id="kpi-row"></div>
@@ -478,6 +479,7 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
       <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
       <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
+      <div class="subtab" onclick="switchTab('tp')">2.6. Thị phần</div>
     </div>
     <div style="flex:1;min-height:0;">
     <iframe id="crm-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
@@ -491,6 +493,7 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab active">2.3. Giải kho</div>
       <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
       <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
+      <div class="subtab" onclick="switchTab('tp')">2.6. Thị phần</div>
     </div>
     <div style="flex:1;min-height:0;">
     <iframe id="gk-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
@@ -504,6 +507,7 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
       <div class="subtab active">2.4. Radar chỉ số</div>
       <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
+      <div class="subtab" onclick="switchTab('tp')">2.6. Thị phần</div>
     </div>
     <div style="flex:1;min-height:0;">
     <iframe id="bhrd-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
@@ -517,9 +521,24 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
       <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
       <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
       <div class="subtab active">2.5. Họp với HTV 24.12</div>
+      <div class="subtab" onclick="switchTab('tp')">2.6. Thị phần</div>
     </div>
     <div style="flex:1;min-height:0;">
     <iframe id="dp-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
+    </div>
+  </div>
+  <!-- 2.6 Thị phần theo phân khúc (31/12/2026, anh Khanh): số đăng ký xe đã cộng gộp, cùng quyền tab 2 (docs/module-thiphan.md) -->
+  <div id="tab-tp" class="tab-panel" style="padding:0;">
+    <div class="subtabs bh-crm-sub" style="display:none">
+      <div class="subtab" onclick="switchTab('bh')">2.1. Báo cáo bán hàng</div>
+      <div class="subtab crm-sub" onclick="switchTab('crm')">2.2. CRM</div>
+      <div class="subtab gk-sub" style="display:none" onclick="switchTab('gk')">2.3. Giải kho</div>
+      <div class="subtab" onclick="switchTab('bhrd')">2.4. Radar chỉ số</div>
+      <div class="subtab dp-sub" style="display:none" onclick="switchTab('dp')">2.5. Họp với HTV 24.12</div>
+      <div class="subtab active">2.6. Thị phần</div>
+    </div>
+    <div style="flex:1;min-height:0;">
+    <iframe id="tp-iframe" src="" style="width:100%;height:100%;border:none;display:block;" allowfullscreen></iframe>
     </div>
   </div>
   <div id="tab-bct" class="tab-panel" style="padding:0;">
@@ -1298,6 +1317,7 @@ function _applyAuthSession(pass, res){
   if(_isAdmin||_isGD) _allowedTabs.add('dp');   // 2.5 Đàm phán đặt hàng: Admin + BGĐ (23/12/2026)
   if(/(^|\s)kieu$/.test(_stripDiacritics(res.name))) _allowedTabs.add('pbi');   // 3.5 Power BI: Kiều (admin DV PY) làm báo cáo này, 28/12/2026
   if(_allowedTabs.has('bh')) _allowedTabs.add('bhrd');   // 2.4 Radar chỉ số bán hàng: cùng quyền tab 2 (23/12/2026)
+  if(_allowedTabs.has('bh')) _allowedTabs.add('tp');   // 2.6 Thị phần: cùng quyền tab 2 (31/12/2026)
   var badge=document.getElementById('user-badge');
   if(badge){ badge.textContent='👤 '+res.name; badge.style.display='flex'; }
   var logoutBtn=document.getElementById('btn-logout');
@@ -1374,7 +1394,7 @@ function _classifyGroup(nhomRaw, isAdmin){
   return new Set(['bct']);
 }
 function _tabLabel(t){
-  return {bh:'BC Bán hàng', dv:'BC Dịch vụ', ns:'HCNS', mkt:'MKT', crm:'CRM', gk:'Giải kho', dp:'Họp với HTV 24.12', bhrd:'Radar chỉ số bán hàng', bct:'BC tuần', kqkd:'KQKD', pbi:'Power BI'}[t];
+  return {bh:'BC Bán hàng', dv:'BC Dịch vụ', ns:'HCNS', mkt:'MKT', crm:'CRM', gk:'Giải kho', dp:'Họp với HTV 24.12', bhrd:'Radar chỉ số bán hàng', tp:'Thị phần', bct:'BC tuần', kqkd:'KQKD', pbi:'Power BI'}[t];
 }
 // "Giả định đặt hàng" (dathang) — mở cho Admin + đúng nhóm được xem CRM (PGĐ, Bán
 // hàng thường, MKT — 3 nhóm này dùng chung 1 bộ quyền ['bh','mkt','crm'] nên không
@@ -1431,6 +1451,8 @@ function _fixEmbedPanelHeights(){
   if(bhrd) bhrd.style.height=h;
   var dpP=document.getElementById('tab-dp');
   if(dpP) dpP.style.height=h;
+  var tpP=document.getElementById('tab-tp');
+  if(tpP) tpP.style.height=h;
   if(bct) bct.style.height=h;
   var kqkd=document.getElementById('tab-kqkd');
   if(kqkd) kqkd.style.height=h;
@@ -1444,7 +1466,7 @@ function _doSwitchTab(t){
   document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
   const tabOrder=['hh','bh','dv','ns','mkt','policy','bct','kqkd','admin'];   // 'crm', 'gk', 'bhrd' không có nút riêng: tô nút tab 2
   const tabEls=document.querySelectorAll('.tab');
-  var idx=tabOrder.indexOf((t==='crm'||t==='gk'||t==='bhrd'||t==='dp')?'bh':t);
+  var idx=tabOrder.indexOf((t==='crm'||t==='gk'||t==='bhrd'||t==='dp'||t==='tp')?'bh':t);
   if(idx>=0 && tabEls[idx]) tabEls[idx].classList.add('active');
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('tab-'+t).classList.add('active');
@@ -1485,6 +1507,13 @@ function _doSwitchTab(t){
       dpIframe.setAttribute('data-loaded','1');
     }
   }
+  if(t==='tp'){
+    var tpIframe=document.getElementById('tp-iframe');
+    if(!tpIframe.getAttribute('data-loaded')){
+      tpIframe.src='thi_phan.html?v='+Date.now();
+      tpIframe.setAttribute('data-loaded','1');
+    }
+  }
   if(t==='bhrd'){
     var rdIframe=document.getElementById('bhrd-iframe');
     if(!rdIframe.getAttribute('data-loaded')){
@@ -1523,7 +1552,7 @@ function _doSwitchTab(t){
 // Địa chỉ trang luôn mang tab đang xem: #bct, #kqkd, #ns-noiquy, #dv-dvrd, #mkt-kmdt… (tab 1 không có #).
 // Chép thanh địa chỉ gửi đi là người nhận mở đúng tab (tab khoá thì hỏi mật khẩu trước); tải lại trang giữ tab.
 // Danh sách khoá: docs/giao-dien-va-phan-quyen.md mục "Link mở thẳng tab".
-var _TAB_KEYS=['hh','bh','dv','ns','mkt','policy','crm','gk','bhrd','dp','bct','kqkd','admin'];
+var _TAB_KEYS=['hh','bh','dv','ns','mkt','policy','crm','gk','bhrd','dp','tp','bct','kqkd','admin'];
 var _SUB_KEYS={ns:['ns','cc'],dv:['dvth','dvrd','dvlt','dvls','dvpbi'],mkt:['mkt','fbads','kmdt'],policy:['cs','noiquy','ncc']};
 function _ghiHashTab(){
   var t=currentTab||'hh';
