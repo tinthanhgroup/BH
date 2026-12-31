@@ -5546,6 +5546,18 @@ function _chiPhiBotHTML(){
     +'</div>';
 }
 
+// Dòng tiền Nha Trang (31/12/2026, anh Khanh: chỉ Admin). Mô hình mã hóa trong dong_tien.enc.json, dựng ở Project A: 45. Thu ngan DV.
+function _dongTienHTML(){
+  if(!_isAdmin) return "";
+  var nut='display:inline-block;padding:8px 16px;border:1px solid var(--border);border-radius:8px;color:var(--blue);font-weight:700;font-size:13px;text-decoration:none;margin-right:8px;';
+  return '<div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:20px;">'
+    +'<div style="font-size:15px;font-weight:700;margin-bottom:4px;">Dòng tiền Nha Trang</div>'
+    +'<div style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">Mô hình: biểu đồ dòng tiền, quy trình thu tiền, đối chiếu (nhập mật khẩu lần đầu trên mỗi máy). Tiến độ nhập tiền dịch vụ: bản mẫu tháng 12/2026.</div>'
+    +'<a href="dong_tien.html" target="_blank" rel="noopener" style="'+nut+'">Mô hình dòng tiền →</a>'
+    +'<a href="dong_tien.html#td" target="_blank" rel="noopener" style="'+nut+'">Tiến độ nhập tiền →</a>'
+    +'</div>';
+}
+
 // Danh sách Artifact (trang claude.ai). Nguồn: Project A Artifact.md → dashboard/artifact_bh.py → artifact.json
 function _artifactCard(){
   var box=document.getElementById('admin-artifact'); if(!box) return;
@@ -5568,7 +5580,7 @@ function _artifactCard(){
 
 function renderAdminTab(){
   var root=document.getElementById('tab-admin');
-  root.innerHTML=_chiPhiBotHTML()+'<div id="admin-artifact"></div>'+_permMatrixHTML()+'<div id="admin-logs"></div>';
+  root.innerHTML=_chiPhiBotHTML()+_dongTienHTML()+'<div id="admin-artifact"></div>'+_permMatrixHTML()+'<div id="admin-logs"></div>';
   _artifactCard();
   var el=document.getElementById('admin-logs');
   el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)"><div class="spinner"></div><div style="margin-top:12px">Đang tải dữ liệu...</div></div>';

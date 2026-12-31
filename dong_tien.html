@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Dòng tiền Nha Trang</title>
+<!-- Repo công khai: mục 1 nằm trong dong_tien.enc.json (AES-GCM, khóa từ mật khẩu), trang này không chứa số liệu.
+     Dựng bằng Project A: 45. Thu ngan DV/scripts/bh_dong_tien.py. Mục 2 là tien_do_nhap_tien_mau.html (đã che biển số). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#f4f5f8;color:#1f2329;font:400 13px/1.5 Inter,system-ui,sans-serif}
+nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid #e6e8ee;padding:0 16px}nav button{font:inherit;border:0;background:none;padding:12px;color:#6b7280;border-bottom:2px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:#3b5bdb;font-weight:500;border-color:#3b5bdb}section{flex:1;min-height:0}section[hidden]{display:none}iframe{display:block;width:100%;height:100%;border:0}
+form{max-width:360px;margin:72px auto;background:#fff;border:1px solid #e6e8ee;border-radius:8px;padding:24px}h1{font-size:16px;font-weight:500;margin:0 0 4px}p{font-size:12px;color:#6b7280;margin:0 0 16px}
+form>input{width:100%;height:36px;padding:0 12px;font:inherit;border:1px solid #e6e8ee;border-radius:6px}form button{margin-top:12px;width:100%;height:36px;font:inherit;font-weight:500;color:#fff;background:#3b5bdb;border:0;border-radius:6px;cursor:pointer}
+form button:disabled{opacity:.6}label{display:flex;gap:6px;align-items:center;margin-top:12px;font-size:12px;color:#6b7280}#loi{min-height:18px;margin-top:10px;font-size:12px;color:#c62828}@media(max-width:600px){form{margin:32px 16px}nav{padding:0 4px}}
+</style></head><body>
+<nav role="tablist"><button role="tab" data-m="mh" aria-selected="true">1. Mô hình dòng tiền</button><button role="tab" data-m="td" aria-selected="false">2. Tiến độ nhập tiền</button></nav>
+<section id="mh"><form id="khoa" autocomplete="off"><h1>Mô hình dòng tiền Nha Trang</h1><p>Nội dung được mã hóa. Nhập mật khẩu để xem.</p>
+<input id="mk" type="password" placeholder="Mật khẩu" aria-label="Mật khẩu"><label><input id="nho" type="checkbox" checked> Nhớ trên máy này</label><button id="nut" disabled>Mở</button><div id="loi" role="alert"></div></form></section>
+<section id="td" hidden></section>
+<script>
+(function(){
+  var K='dong_tien_mk',goi,$=function(i){return document.getElementById(i)};
+  var b64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+  var luu=function(){try{return localStorage.getItem(K)}catch(e){return null}};
+  function mo(m){
+    document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.m===m)});
+    $('mh').hidden=m!=='mh';$('td').hidden=m!=='td';
+    if(m==='td'&&!$('td').firstChild){var f=document.createElement('iframe');f.title='Tiến độ nhập tiền';f.src='tien_do_nhap_tien_mau.html';$('td').appendChild(f)}
+    try{history.replaceState(null,'','#'+m)}catch(e){}
+  }
+  document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){mo(b.dataset.m)}});
+  if(location.hash==='#td')mo('td');
+  async function thu(mk,nho){
+    $('nut').disabled=true;$('loi').textContent='';
+    try{
+      var g=await crypto.subtle.importKey('raw',new TextEncoder().encode(mk),'PBKDF2',false,['deriveKey']);
+      var k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(goi.salt),iterations:goi.vong,hash:'SHA-256'},g,{name:'AES-GCM',length:256},false,['decrypt']);
+      var r=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(goi.iv)},k,b64(goi.ma));
+      try{if(nho)localStorage.setItem(K,mk)}catch(e){}
+      var f=document.createElement('iframe');f.title='Mô hình dòng tiền';f.srcdoc=new TextDecoder().decode(r);$('mh').replaceChildren(f);
+    }catch(e){try{localStorage.removeItem(K)}catch(_){}$('loi').textContent='Mật khẩu không đúng.';$('nut').disabled=false;$('mk').select()}
+  }
+  $('khoa').onsubmit=function(e){e.preventDefault();if(goi&&$('mk').value)thu($('mk').value,$('nho').checked)};
+  fetch('dong_tien.enc.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(g){goi=g;$('nut').disabled=false;var m=luu();if(m)thu(m,true)})
+    .catch(function(){$('loi').textContent='Chưa tải được dữ liệu. Thử tải lại trang.'});
+})();
+</script></body></html>
