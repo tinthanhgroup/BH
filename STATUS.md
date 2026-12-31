@@ -53,4 +53,3 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 | 18/12/2026 | Tab 10 Power BI gom vào tab 3 thành 3.5 Power BI (cũ), quyền như cũ (Admin + nhóm Dịch vụ); thanh tab còn 9 tab |
 | 18/12/2026 | Tab 3 thêm 3.3 Tiếp nhận, 3.4 Công việc cần làm sớm (nhúng trang tra cứu, mọi chi nhánh; chờ dán Code.gs tra cứu, xem STATUS project 19) |
 | 18/12/2026 | Tab 6 đổi thành "Tra cứu văn bản" (mở tự do): 6.1 Chính sách HTV, 6.2 Quy định nội bộ, 6.3 Nhà cung cấp CSVC (chuyển từ tab 4); tab 4 HCNS khoá cả tab (`docs/giao-dien-va-phan-quyen.md`) |
-| 18/12/2026 | Phản biện kiến trúc trang: làm 2 mục được duyệt — link mở thẳng tab (`#bct`, `#ns-noiquy`…, `docs/giao-dien-va-phan-quyen.md` mục "Link mở thẳng tab") và bỏ chỉ tiêu lưu trình duyệt (CLAUDE.md). `mobile.html` giữ (anh Khanh: dùng nhiều) |
