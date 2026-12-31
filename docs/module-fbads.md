@@ -136,7 +136,7 @@ Mọi chuỗi lấy từ dữ liệu (`chienDich`, `chiNhanh`) nội suy vào HT
 4. **Chi tiết chỉ số theo Chiến dịch** (thu gọn) — toàn bộ chỉ số tương tác cộng dồn theo chiến dịch.
 5. **Nhật ký theo ngày** (thu gọn) — bảng thô từng dòng ngày × chiến dịch, mới nhất lên đầu.
 
-Nếu sau này công ty muốn quay lại so sánh với ngân sách thật (số tiền dự kiến chi mỗi tháng/quý), cần thêm cơ chế lưu số ngân sách — gợi ý theo đúng khuôn mẫu `DEFAULT_TARGETS` ở `index.html` (hằng số mặc định trong code + nút "✏️ Chỉnh sửa" ghi đè vào `localStorage` riêng từng máy), không phải việc Claude tự bịa số.
+Nếu sau này công ty muốn quay lại so sánh với ngân sách thật (số tiền dự kiến chi mỗi tháng/quý), cần thêm cơ chế lưu số ngân sách — gợi ý theo đúng khuôn mẫu `TARGETS_BY_YEAR` ở `index.html` (hằng số mặc định trong code + nút "✏️ Chỉnh sửa" ghi đè vào `localStorage` riêng từng máy), không phải việc Claude tự bịa số.
 
 **Đa chi nhánh (thêm 23/09/2026):** panel 3 + panel 4 giờ **cộng dồn theo cặp `chiNhanh + chienDich`** (hàm `aggregateByCampaign()`), không chỉ theo tên chiến dịch — tránh 2 chi nhánh lỡ trùng tên chiến dịch bị gộp nhầm làm 1 dòng. Cả 2 bảng + panel 5 (Nhật ký) đều thêm cột "Chi nhánh" ở đầu (sau cột STT nếu có).
 

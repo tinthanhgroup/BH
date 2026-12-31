@@ -102,7 +102,7 @@
     // 1. % đạt chỉ tiêu: số bảng 9–11 của trang chính
     var P=KQ.bb;
     if(P){ ks.forEach(function(k){ var m=+k.slice(5);
-      CN.forEach(function(c){ out[c].n_bb+=((P.bbMap[k]||{})[MA_CT[c]]||0); out[c].ct+=((P.targets[MA_CT[c]]||[])[m-1]||0); }); }); }
+      CN.forEach(function(c){ out[c].n_bb+=((P.bbMap[k]||{})[MA_CT[c]]||0); out[c].ct+=((((P.targetsNam||{})[k.slice(0,4)]||(P.targetsNam?{}:P.targets))[MA_CT[c]]||[])[m-1]||0); }); }); }
     // 2. Xe ký, TVBH, tồn kho: data.json (bỏ xe ngập nước như tab 2)
     DATA.forEach(function(r){
       if((r.khDatCoc||'').toString().toLowerCase().indexOf('ngập nước')>=0) return;

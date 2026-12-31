@@ -7,7 +7,7 @@ Thêm 23/12/2026 theo yêu cầu anh Khanh, cùng cách làm với radar Dịch 
 - 3 chi nhánh theo chỉ tiêu HTV: NT (gồm PR), ĐL (gồm BL, ĐN), PY; theo nguồn khách. Bỏ xe ngập nước, xe bán ngang.
 - Kỳ **lũy kế 3 tháng** (PY chỉ 9–15 xe/tháng, từng tháng nhiễu); ô chọn tháng cuối kỳ, mặc định kỳ kết thúc ở tháng đã đủ.
 - 5 trục:
-  1. % đạt chỉ tiêu: xe báo bán DMS ÷ chỉ tiêu 3 tháng, **lấy từ trang chính** (`window.getRadarBH()` trong `index.html` trả `bbMap` và `DEFAULT_TARGETS`) để khớp bảng 9–11 (chuyển chỉ tiêu, xe ngập bán nội bộ, bỏ Palisade LX3). Chặn 100% khi quy điểm. Mở trang riêng (không qua tab 2) thì trục này trống.
+  1. % đạt chỉ tiêu: xe báo bán DMS ÷ chỉ tiêu 3 tháng, **lấy từ trang chính** (`window.getRadarBH()` trong `index.html` trả `bbMap` và `targetsNam` = `TARGETS_BY_YEAR`, chỉ tiêu theo năm của từng tháng) để khớp bảng 9–11 (chuyển chỉ tiêu, xe ngập bán nội bộ, bỏ Palisade LX3). Chặn 100% khi quy điểm. Mở trang riêng (không qua tab 2) thì trục này trống.
   2. Lợi nhuận gộp bình quân/xe: `loinhuan.json` khóa `bb` (theo xe báo bán), bỏ xe nội bộ; công thức như `docs/module-loinhuan.md`. **Chỉ vẽ khi có quyền `ln`** (trang chính truyền `?ln=1`; MKT không thấy) — khóa client-side như ô KPI Lợi nhuận.
   3. Chi phí KM/giá bán ↓: tổng chi phí KM ÷ tổng giá bán, từ `loinhuan.json` (có định mức tạm tính).
   4. Số ngày tồn kho bình quân ↓: ngày nhập kho → ngày báo bán, xe báo bán trong kỳ (`data.json`).

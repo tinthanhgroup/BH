@@ -391,8 +391,12 @@ td.vin{font-family:monospace;font-size:11px;color:var(--muted);}
         </div>
       </div>
       <div class="card" style="grid-column:1/-1;">
-        <div class="card-title">11. Thực hiện chỉ tiêu 2026</div>
-        <div id="target-wrap" style="overflow-x:auto;"></div>
+        <div class="card-title">11A. Thực hiện chỉ tiêu 2027</div>
+        <div id="target-wrap-2027" style="overflow-x:auto;"></div>
+      </div>
+      <div class="card" style="grid-column:1/-1;">
+        <div class="card-title">11B. Thực hiện chỉ tiêu 2026</div>
+        <div id="target-wrap-2026" style="overflow-x:auto;"></div>
       </div>
       <div class="card" style="grid-column:1/-1;">
         <div class="card-title">12. Palisade LX3 – theo dõi riêng <span class="badge">Không tính chỉ tiêu</span></div>
@@ -2922,10 +2926,10 @@ function prepareBH(raw,fileDate){
     if(!BRANCHES_BH.includes(br)) continue;
     const baoBanVal=cBaoBan&&r[cBaoBan]?new Date(r[cBaoBan]):null;
     // CHUYỂN CHỈ TIÊU: nếu có ghi tên đại lý B, chỉ tiêu được ghi nhận cho đại lý B thay vì nguồn khách gốc.
-    // Áp dụng cho TOÀN BỘ năm 2026 (cột đã được điền đầy đủ từ Q1).
+    // Áp dụng từ năm 2026 (cột đã được điền đầy đủ từ Q1/2026).
     // CHỈ áp dụng cho tính Bảng 9/10/11 (branchForTarget) — không ảnh hưởng các báo cáo khác (branch giữ nguyên).
     const ctVal=cChuyenCT&&r[cChuyenCT]?String(r[cChuyenCT]).trim():'';
-    const branchForTarget=(ctVal&&BRANCHES_BH.includes(ctVal)&&baoBanVal&&baoBanVal.getFullYear()===2026)?ctVal:br;
+    const branchForTarget=(ctVal&&BRANCHES_BH.includes(ctVal)&&baoBanVal&&baoBanVal.getFullYear()>=2026)?ctVal:br;
     rows.push({
       date:dt,branch:br,branchForTarget,model:r[cModel]?String(r[cModel]).trim():'—',
       namSX:r['NĂM SX']?String(r['NĂM SX']).trim():'',
@@ -2954,7 +2958,7 @@ function prepareBH(raw,fileDate){
       palisadeMap[m][r.branch]=(palisadeMap[m][r.branch]||0)+1;
     }
   }
-  const months=Object.keys(mmap).sort().slice(-12); // chỉ 12 tháng gần nhất, không phải cuộn ngang (anh Khanh 08/12/2026)
+  const months=Object.keys(mmap).sort().slice(-15); // tối đa 15 tháng gần nhất (anh Khanh 31/12/2026; trước đó 12)
 
   const wmap={};
   for(const r of rows){
@@ -3606,7 +3610,7 @@ function renderDMSProgress(data){
 function dmsMonthGroupData(data){
   const {bbMap,bbGiaVonMap,dmsKhop,dmsMonthKey,today,daKyChoTien,daKyChuaXe,daKyChuaXeList,transferLogByMonth,noiBoByMonth}=data;
   const m=today.getMonth()+1;
-  const targets=loadTargets();
+  const targets=loadTargets(+String(dmsMonthKey).slice(0,4));
   const groupData=TARGET_GROUPS.map(g=>{
     const dms=(bbMap[dmsMonthKey]||{})[g.key]||0;
     const giaVon=((bbGiaVonMap||{})[dmsMonthKey]||{})[g.key]||0;
@@ -3625,7 +3629,7 @@ function dmsMonthGroupData(data){
 // Radar chỉ số bán hàng (chiso_bh.html, sub-tab 2.4) lấy số báo bán theo chỉ tiêu và chỉ tiêu tháng từ đây để khớp bảng 9–11.
 window.getRadarBH=function(){
   if(!_bhData) return null;
-  return {bbMap:_bhData.bbMap, targets:loadTargets()};
+  return {bbMap:_bhData.bbMap, targets:loadTargets(2026), targetsNam:TARGETS_BY_YEAR};
 };
 window.getDMSMonth=function(){
   if(!_bhData) return null;
@@ -3646,7 +3650,7 @@ function renderDMSProgressQuarter(data){
 // Số liệu bảng 10 "Thực hiện chỉ tiêu Quý" — dùng chung cho bảng 10 và getDMSMonth().quy (trang Báo cáo tuần)
 function dmsQuarterGroupData(data){
   const {bbMap,bbGiaVonMap,dmsKhopQ,qMonthKeys,daKy,today,transferLogByMonth,noiBoByMonth}=data;
-  const targets=loadTargets();
+  const targets=loadTargets(today.getFullYear());
   const groupData=TARGET_GROUPS.map(g=>{
     const dms=(qMonthKeys||[]).reduce((s,mk)=>s+((bbMap[mk]||{})[g.key]||0),0);
     const giaVon=(qMonthKeys||[]).reduce((s,mk)=>s+(((bbGiaVonMap||{})[mk]||{})[g.key]||0),0);
@@ -3926,20 +3930,24 @@ const TARGET_GROUPS=[
   {key:'DL',label:'Đà Lạt (ĐL + BL + ĐN)',sub:'ĐL + BL + ĐN',color:'#e74c3c'},
   {key:'PY',label:'Phú Yên',sub:'PY',color:'#82c9a0'},
 ];
-const DEFAULT_TARGETS={
+const TARGETS_BY_YEAR={2026:{
   NT:[58,26,33,35,35,37,26,22,31,41,42,58], // T10: 40→41, DL 28→29, PY 13→14 (HTV tăng mỗi ĐL 1 xe, 09/10/2026)
   DL:[35,11,21,39,42,42,18,14,22,29,29,34],
   PY:[22,10,14,15,16,17,11,9,12,14,14,16],
+},
+2027:{}, // chưa có chỉ tiêu 2027 (31/12/2026): để trống
 };
-// Chỉ tiêu chỉ lấy từ DEFAULT_TARGETS (18/12/2026, anh Khanh): bỏ chỉ tiêu lưu trình duyệt (localStorage 'tt_targets_2026',
+// Chỉ tiêu chỉ lấy từ TARGETS_BY_YEAR (18/12/2026, anh Khanh): bỏ chỉ tiêu lưu trình duyệt (localStorage 'tt_targets_2026',
 // nút chỉnh sửa đã bỏ từ trước) vì máy nào từng chỉnh sẽ thấy % đạt khác máy khác. Xóa luôn bản lưu cũ trên máy.
 try{ localStorage.removeItem('tt_targets_2026'); }catch(e){}
-function loadTargets(){ return DEFAULT_TARGETS; }
-function renderTarget(data){
-  const wrap=document.getElementById('target-wrap');
-  const t=loadTargets();
+function loadTargets(year){ return TARGETS_BY_YEAR[year]||{}; }
+// Bảng 11A (2027), 11B (2026): cùng hàm, khác năm (31/12/2026)
+function renderTarget(data){ [2027,2026].forEach(y=>renderTargetYear(data,y)); }
+function renderTargetYear(data,year){
+  const wrap=document.getElementById('target-wrap-'+year);
+  if(!wrap) return;
+  const t=loadTargets(year);
   const {bbMap,transferLogByMonth,noiBoByMonth}=data;
-  const year=2026;
   const QUARTERS=[[1,2,3],[4,5,6],[7,8,9],[10,11,12]];
   const BG='#f8fafc';
   let html=`<table style="border-collapse:collapse;font-size:12px;width:100%;"><thead><tr><td style="padding:7px 10px;text-align:left;border:1px solid #dce3f0;font-size:11px;color:var(--muted);background:#eef1f7;font-weight:600;white-space:nowrap;">Nhóm</td><td style="padding:7px 6px;text-align:left;border:1px solid #dce3f0;font-size:11px;color:var(--muted);background:#eef1f7;font-weight:600;">Chỉ số</td>`;
@@ -3962,7 +3970,7 @@ function renderTarget(data){
     const totColor=totPct===null?'var(--muted)':totPct>=100?'#1e8449':totPct>=80?'#d4ac0d':'#c0392b';
     html+=`<td style="padding:5px 8px;text-align:center;border:1px solid #dce3f0;font-size:12px;font-weight:800;color:${totColor};background:${BG};">${totPct!==null?totPct+'%':''}</td></tr>`;
   });
-  const MANUAL_NOTES={1:'T3/2026 cộng xe lái thử: PY +2 (KS, Ioniq), NT +1 (KS)'}; // note tay theo quý, thêm thủ công khi cần
+  const MANUAL_NOTES=year===2026?{1:'T3/2026 cộng xe lái thử: PY +2 (KS, Ioniq), NT +1 (KS)'}:{}; // note tay theo quý, thêm thủ công khi cần
   const quarterNotes=QUARTERS.map((q,qi)=>{
     const mks=q.map(m=>`${year}-${String(m).padStart(2,'0')}`);
     const txt=transferNoteText(transferLogByMonth,mks,noiBoByMonth);
@@ -3972,7 +3980,7 @@ function renderTarget(data){
     return `<div style="font-size:10.5px;color:var(--muted);font-style:italic;">Q${qi+1}: ${parts.join(' &nbsp;·&nbsp; ')}</div>`;
   }).filter(Boolean);
   const noteLines=quarterNotes.length?`<div style="margin-top:4px;">`+quarterNotes.join('')+`</div>`:'';
-  html+=`</tbody></table><div style="font-size:10.5px;color:var(--muted);margin-top:8px;font-style:italic;">* Thực hiện = đếm xe có Ngày báo bán hệ thống trong năm 2026</div>${noteLines}`;
+  html+=`</tbody></table><div style="font-size:10.5px;color:var(--muted);margin-top:8px;font-style:italic;">* Thực hiện = đếm xe có Ngày báo bán hệ thống trong năm ${year}${Object.keys(t).length?'':' · Chưa có chỉ tiêu '+year}</div>${noteLines}`;
   wrap.innerHTML=html;
 }
 
@@ -5281,7 +5289,7 @@ function buildBHFromExport(coc, hh, fileDate){
     if(!mmap[m]){mmap[m]={};BRANCHES_BH.forEach(b=>mmap[m][b]=0);}
     mmap[m][r.branch]=(mmap[m][r.branch]||0)+1;
   });
-  var months=Object.keys(mmap).sort().slice(-12); // 12 tháng gần nhất
+  var months=Object.keys(mmap).sort().slice(-15); // tối đa 15 tháng gần nhất, như bảng 2
 
   const wmap={};
   rows.forEach(function(r){
