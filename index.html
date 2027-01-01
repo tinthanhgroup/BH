@@ -3009,16 +3009,16 @@ function prepareBH(raw,fileDate){
   const available=inv.tonKho+inv.lenh;
 
   const tvbhMonth={},tvbhYTD={};
-  const startOfYear=new Date(fileDate.getFullYear(),0,1);
+  const kyNam=kyVinhDanhNam(fileDate);
   for(const r of rows){
     if(!r.tvbh) continue;
     const mkey=`${r.date.getFullYear()}-${String(r.date.getMonth()+1).padStart(2,'0')}`;
     if(mkey===cmk) tvbhMonth[r.tvbh]=(tvbhMonth[r.tvbh]||0)+1;
-    if(r.date>=startOfYear) tvbhYTD[r.tvbh]=(tvbhYTD[r.tvbh]||0)+1;
+    if(trongKyNam(r.date,kyNam)) tvbhYTD[r.tvbh]=(tvbhYTD[r.tvbh]||0)+1;
   }
   const top10Month=Object.entries(tvbhMonth).sort((a,b)=>b[1]-a[1]).slice(0,10);
   const top10YTD  =Object.entries(tvbhYTD  ).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  const xuatTVBH=demXuatTVBH(rows,cmk,startOfYear);
+  const xuatTVBH=demXuatTVBH(rows,cmk,kyNam);
 
   const GROUPS={NT:['NT','PR'],DL:['ĐL','BL','ĐN'],PY:['PY']};
   const bbMap={};
@@ -3092,7 +3092,7 @@ function prepareBH(raw,fileDate){
   const sold90=rows.filter(r=>r.date>=cut90).length;
   const avgMonth=sold90/3;
 
-  return {months,mmap,last15,last5,curWK,curW,topModels,kpi,inv,avgMonth,available,cmk,pmk,dayOfMonth,daysInPrevMonth,top10Month,top10YTD,xuatTVBH,today:fileDate,bbMap,bbGiaVonMap,GROUPS,ydayRows,ydayBranch,yday,insMap,dmsKhop,dmsMonthKey,daKy,daKyChoTien,daKyChuaXe,daKyChuaXeList,dmsKhopQ,qMonthKeys,curQuarter,transferLogByMonth,noiBoByMonth,lx3BB,lx3Khop,lx3No,lx3NoList,lx3DS};
+  return {months,mmap,last15,last5,curWK,curW,topModels,kpi,inv,avgMonth,available,cmk,pmk,dayOfMonth,daysInPrevMonth,top10Month,top10YTD,xuatTVBH,vinhNamNhan:kyNam.nhan,today:fileDate,bbMap,bbGiaVonMap,GROUPS,ydayRows,ydayBranch,yday,insMap,dmsKhop,dmsMonthKey,daKy,daKyChoTien,daKyChuaXe,daKyChuaXeList,dmsKhopQ,qMonthKeys,curQuarter,transferLogByMonth,noiBoByMonth,lx3BB,lx3Khop,lx3No,lx3NoList,lx3DS};
 }
 
 function renderBH(data){
@@ -3835,15 +3835,21 @@ function renderInsurance(data){
   wrap.innerHTML=html;
 }
 
+// Vinh danh năm: đến hết 10/02 vẫn hiện cả năm trước, chờ tổng kết năm (anh Khanh 01/01/2027)
+function kyVinhDanhNam(d){
+  var y=d.getFullYear(), giuNamTruoc=d.getMonth()===0||(d.getMonth()===1&&d.getDate()<=10);
+  return giuNamTruoc?{tu:new Date(y-1,0,1),den:new Date(y,0,1),nhan:'Năm '+(y-1),nam:y-1}:{tu:new Date(y,0,1),den:null,nhan:'Từ đầu năm',nam:y};
+}
+function trongKyNam(d,ky){ return d>=ky.tu&&(!ky.den||d<ky.den); }
 // Số xe đã xuất hóa đơn theo TVBH (ngày xuất HĐ trong tháng cmk / từ đầu năm) — hiện cạnh số ký ở bảng 8 (anh Khanh 01/12/2026)
-function demXuatTVBH(list, cmk, startOfYear){
+function demXuatTVBH(list, cmk, ky){
   var thang={}, nam={};
   (list||[]).forEach(function(r){
     if(!r||!r.tvbh||!r.hasHD||!r.hdDate) return;
     var hd=new Date(r.hdDate); if(isNaN(hd)) return;
     var t=String(r.tvbh).trim(), m=hd.getFullYear()+'-'+String(hd.getMonth()+1).padStart(2,'0');
     if(m===cmk) thang[t]=(thang[t]||0)+1;
-    if(hd>=startOfYear) nam[t]=(nam[t]||0)+1;
+    if(trongKyNam(hd,ky)) nam[t]=(nam[t]||0)+1;
   });
   return {thang:thang, nam:nam};
 }
@@ -3867,7 +3873,7 @@ function renderTVBH(data){
   wrap.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:0 14px;">
     <div><div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;">${fmtMonth(data.cmk)}<span style="float:right;text-transform:none;letter-spacing:0;font-weight:500;"><span style="color:#c0392b">Ký</span><span style="color:var(--muted)">/</span><span style="color:#1e8449">Xuất</span></span></div>${tvbhTable(data.top10Month,XU.thang)}</div>
     <div style="background:var(--border);"></div>
-    <div><div style="font-size:11px;font-weight:700;color:#7e5ea8;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;">Từ đầu năm<span style="float:right;text-transform:none;letter-spacing:0;font-weight:500;"><span style="color:#c0392b">Ký</span><span style="color:var(--muted)">/</span><span style="color:#1e8449">Xuất</span></span></div>${tvbhTable(data.top10YTD,XU.nam)}</div>
+    <div><div style="font-size:11px;font-weight:700;color:#7e5ea8;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;">${data.vinhNamNhan||'Từ đầu năm'}<span style="float:right;text-transform:none;letter-spacing:0;font-weight:500;"><span style="color:#c0392b">Ký</span><span style="color:var(--muted)">/</span><span style="color:#1e8449">Xuất</span></span></div>${tvbhTable(data.top10YTD,XU.nam)}</div>
   </div>`;
 }
 
@@ -5146,7 +5152,7 @@ function renderChiTiet(){
   if(!allCoc.length){document.getElementById('chitiet-content').innerHTML='<div style="text-align:center;padding:60px;color:#aaa">Chưa có dữ liệu bán hàng — vui lòng upload file</div>';return;}
   var today=new Date();var CY=today.getFullYear();var CM=today.getMonth()+1;var curWk=getWeekNum(today);
   function getD(r){return toDate(r.ngayCoc);}
-  var vinhM=CM,vinhY=CY;if(today.getDate()<=5){vinhM--;if(vinhM<=0){vinhM=12;vinhY--;}}
+  var kyVD=kyVinhDanhNam(today);var vinhM=CM,vinhY=CY;if(today.getDate()<=5){vinhM--;if(vinhM<=0){vinhM=12;vinhY--;}}
   var bd1Months=[];for(var y=2024;y<=CY;y++){var mStart=1,mEnd=(y===CY?CM:12);for(var m=mStart;m<=mEnd;m++) bd1Months.push({y:y,m:m});}
   var bd1Data={};
   BRANCHES.forEach(function(k){bd1Data[k]=bd1Months.map(function(mo){return allCoc.filter(function(r){var d=getD(r);if(!d)return false;return d.getFullYear()===mo.y&&d.getMonth()+1===mo.m&&getKho(r)===k;}).length;});});
@@ -5159,7 +5165,7 @@ function renderChiTiet(){
   BRANCHES.forEach(function(k){bd3ByBranch[k]=bd3Weeks.map(function(wk){return filteredCoc().filter(function(r){var d=getD(r);if(!d)return false;var w2=getWeekNum(d);return w2&&w2.w===wk.w&&w2.y===wk.y&&khoFromTV(r.tvbh)===k;}).length;});});
   var bd3Totals=bd3Weeks.map(function(wk,i){return BRANCHES.reduce(function(s,k){return s+(bd3ByBranch[k][i]||0);},0);});
   var vinhMonthMap={},vinhYearMap={};
-  allCoc.forEach(function(r){var d=getD(r);if(!d)return;var tv=(r.tvbh||'').trim();if(!tv)return;if(d.getMonth()+1===vinhM&&d.getFullYear()===vinhY) vinhMonthMap[tv]=(vinhMonthMap[tv]||0)+1;if(d.getFullYear()===CY) vinhYearMap[tv]=(vinhYearMap[tv]||0)+1;});
+  allCoc.forEach(function(r){var d=getD(r);if(!d)return;var tv=(r.tvbh||'').trim();if(!tv)return;if(d.getMonth()+1===vinhM&&d.getFullYear()===vinhY) vinhMonthMap[tv]=(vinhMonthMap[tv]||0)+1;if(trongKyNam(d,kyVD)) vinhYearMap[tv]=(vinhYearMap[tv]||0)+1;});
   var top7Month=Object.entries(vinhMonthMap).sort(function(a,b){return b[1]-a[1];}).slice(0,7);
   var top7Year=Object.entries(vinhYearMap).sort(function(a,b){return b[1]-a[1];}).slice(0,7);
 
@@ -5252,7 +5258,7 @@ function renderChiTiet(){
     statHtml
     +'<div class="table-wrap" style="margin-bottom:12px"><div class="drill-header">'+(chartBranchFilter?'Ký hợp đồng theo tháng — '+(BRANCH_NAMES[chartBranchFilter]||chartBranchFilter)+' (theo model) <span style="font-size:10px;color:#94a3b8;cursor:pointer" onclick="chartBranchFilter=null;renderChiTiet()">✕ Bỏ lọc</span>':'Ký hợp đồng theo tháng (2024 → nay) — tổng hệ thống')+'</div><div style="padding:12px">'+(chartBranchFilter?'':legend)+chartBD1()+'</div></div>'
     +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px"><div class="table-wrap" style="flex:2;min-width:320px"><div class="drill-header">Ký hợp đồng theo tuần — năm 2026'+khoTitle+'</div><div style="padding:12px">'+chartBD2()+'</div></div><div class="table-wrap" style="flex:1;min-width:260px"><div class="drill-header">5 tuần gần nhất'+khoTitle+'</div><div style="padding:12px">'+chartBD3()+'</div></div></div>'
-    +'<div style="display:flex;gap:12px;flex-wrap:wrap">'+vinhTable(top7Month,'Vinh danh tháng '+mStr,'Cả hệ thống')+vinhTable(top7Year,'Vinh danh năm '+CY,'Lũy kế từ đầu năm')+'</div>';
+    +'<div style="display:flex;gap:12px;flex-wrap:wrap">'+vinhTable(top7Month,'Vinh danh tháng '+mStr,'Cả hệ thống')+vinhTable(top7Year,'Vinh danh năm '+kyVD.nam,kyVD.den?'Cả năm, chờ tổng kết':'Lũy kế từ đầu năm')+'</div>';
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -5335,16 +5341,16 @@ function buildBHFromExport(coc, hh, fileDate){
 
   // tvbh
   var tvbhMonth={},tvbhYTD={};
-  var startOfYear=new Date(fileDate.getFullYear(),0,1);
+  var kyNam=kyVinhDanhNam(fileDate);
   rows.forEach(function(r){
     if(!r.tvbh) return;
     var mkey=r.date.getFullYear()+'-'+String(r.date.getMonth()+1).padStart(2,'0');
     if(mkey===cmk) tvbhMonth[r.tvbh]=(tvbhMonth[r.tvbh]||0)+1;
-    if(r.date>=startOfYear) tvbhYTD[r.tvbh]=(tvbhYTD[r.tvbh]||0)+1;
+    if(trongKyNam(r.date,kyNam)) tvbhYTD[r.tvbh]=(tvbhYTD[r.tvbh]||0)+1;
   });
   var top10Month=Object.entries(tvbhMonth).sort((a,b)=>b[1]-a[1]).slice(0,10);
   var top10YTD=Object.entries(tvbhYTD).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  var xuatTVBH=demXuatTVBH(coc,cmk,startOfYear);
+  var xuatTVBH=demXuatTVBH(coc,cmk,kyNam);
 
   // bbMap (báo bán)
   var GROUPS={NT:['NT','PR'],DL:['ĐL','BL','ĐN'],PY:['PY']};
@@ -5380,7 +5386,7 @@ function buildBHFromExport(coc, hh, fileDate){
     if(r.hasBH) insMap[m][br].bh++;
   });
 
-  return {months,mmap,last15,last5,curWK,curW,topModels,kpi,inv,avgMonth,available:inv.tonKho+inv.lenh,cmk,pmk,dayOfMonth,daysInPrevMonth,top10Month,top10YTD,xuatTVBH,today:fileDate,bbMap,bbGiaVonMap:{},GROUPS,ydayRows,ydayBranch,yday,insMap,dmsKhop:{NT:0,DL:0,PY:0},dmsMonthKey:`${fileDate.getFullYear()}-${String(fileDate.getMonth()+1).padStart(2,'0')}`,daKy:{NT:0,DL:0,PY:0},daKyChoTien:{NT:0,DL:0,PY:0},daKyChuaXe:{NT:0,DL:0,PY:0},daKyChuaXeList:{NT:[],DL:[],PY:[]},dmsKhopQ:{NT:0,DL:0,PY:0},qMonthKeys:[],curQuarter:Math.ceil((fileDate.getMonth()+1)/3),transferLogByMonth:{}};
+  return {months,mmap,last15,last5,curWK,curW,topModels,kpi,inv,avgMonth,available:inv.tonKho+inv.lenh,cmk,pmk,dayOfMonth,daysInPrevMonth,top10Month,top10YTD,xuatTVBH,vinhNamNhan:kyNam.nhan,today:fileDate,bbMap,bbGiaVonMap:{},GROUPS,ydayRows,ydayBranch,yday,insMap,dmsKhop:{NT:0,DL:0,PY:0},dmsMonthKey:`${fileDate.getFullYear()}-${String(fileDate.getMonth()+1).padStart(2,'0')}`,daKy:{NT:0,DL:0,PY:0},daKyChoTien:{NT:0,DL:0,PY:0},daKyChuaXe:{NT:0,DL:0,PY:0},daKyChuaXeList:{NT:[],DL:[],PY:[]},dmsKhopQ:{NT:0,DL:0,PY:0},qMonthKeys:[],curQuarter:Math.ceil((fileDate.getMonth()+1)/3),transferLogByMonth:{}};
 }
 
 // ═══════════════════════════════════════════════════════════
