@@ -1,5 +1,5 @@
 # Status – Hệ thống báo cáo nội bộ Hyundai Tín Thanh (BH)
-Cập nhật: 31/12/2026
+Cập nhật: 01/01/2027
 
 ## Trạng thái: 🟡 Cần chú ý
 
@@ -33,6 +33,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 01/01/2027 | Bảng 8 Vinh danh TVBH giữ cả năm 2026 đến hết 10/02/2027 (chờ tổng kết năm), 11/02 tự về "Từ đầu năm"; đã đẩy lên |
 | 31/12/2026 | Bỏ 2.5 Họp với HTV (xóa `dathang_dp.html`), Thị phần thành 2.5; bảng 11 tách 11A (2027, chưa có chỉ tiêu) và 11B (2026); bảng 2 tối đa 15 tháng; đã đẩy lên |
 | 31/12/2026 | Làm trang 2.6 Thị phần theo phân khúc cho GĐBH (`thi_phan.html`, `thi_phan.json` T5–T11), anh Khanh duyệt, đã đẩy lên: docs/module-thiphan.md |
 | 28/12/2026 | 2.6 Đối chiếu DMS: dữ liệu `dms_bh.json` do project `43. DMS ban hang` ghi mỗi giờ 7h–18h (máy phụ); tiến độ theo dõi ở project 43 |
@@ -52,4 +53,3 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 | 18/12/2026 | Dọn dẹp sau phản biện: tab Admin thêm link `tac_vu.html`; Artifact "Quy tắc đặt hàng xe" đổi nguồn sang `36. Dat hang` (`artifact.json`); bảng file docs thêm `chiso_dv`, `palisade`, `tac_vu` |
 | 18/12/2026 | Tab 10 Power BI gom vào tab 3 thành 3.5 Power BI (cũ), quyền như cũ (Admin + nhóm Dịch vụ); thanh tab còn 9 tab |
 | 18/12/2026 | Tab 3 thêm 3.3 Tiếp nhận, 3.4 Công việc cần làm sớm (nhúng trang tra cứu, mọi chi nhánh; chờ dán Code.gs tra cứu, xem STATUS project 19) |
-| 18/12/2026 | Tab 6 đổi thành "Tra cứu văn bản" (mở tự do): 6.1 Chính sách HTV, 6.2 Quy định nội bộ, 6.3 Nhà cung cấp CSVC (chuyển từ tab 4); tab 4 HCNS khoá cả tab (`docs/giao-dien-va-phan-quyen.md`) |
