@@ -34,6 +34,7 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 02/01/2027 | Hiệu lực bảo lãnh/LC (tab 1: Chi tiết tồn kho, bảng giá HTV) cập nhật theo CV 161/2026 (20/11/2026): Palisade LX3 15 ngày (trước ghi sai 30), nhóm 2 (Creta, Tucson, Stargazer, Santa Fe, Grand i10, Venue, Accent) 30 ngày, nhóm 3 (Elantra, Custin, LX2, IONIQ, bản Vin25) "Trưng bày" |
 | 02/01/2027 | Dựng Worker `bh.tinthanhgroup.workers.dev` (đăng nhập mật khẩu nhóm, chưa đăng nhập chỉ nhận dữ liệu đã lọc cột tiền); `index.html` tự nhận địa chỉ Cloudflare, github.io chạy như cũ: docs/cloudflare.md |
 | 02/01/2027 | Giảm commit: AutoSync, CRM ngưng 22h–6h, FB Ads ngưng 0h–6h (sửa online bằng clasp); kiểm tra lại sáng 03/01 |
 | 01/01/2027 | Bảng 8 Vinh danh TVBH giữ cả năm 2026 đến hết 10/02/2027 (chờ tổng kết năm), 11/02 tự về "Từ đầu năm"; đã đẩy lên |

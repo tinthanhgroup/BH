@@ -4146,31 +4146,15 @@ function renderLX3(data){
 // HH FUNCTIONS
 // ═══════════════════════════════════════════════════════════
 /* Hiệu lực bảo lãnh LC - Q2.2026 (ngày từ HTV giao hồ sơ cho ngân hàng) */
-function getLCBaoLanh(model, phienBan){
-  var m=model||''; var p=(phienBan||'').toLowerCase();
-  // Grand i10: chỉ 1.2AT = 15n, còn lại 60n
-  if(m==='Grand i10'){
-    // Sedan 1.2AT = 60n; 1.2AT (không sedan) = 15n; còn lại = 60n
-    if(p.includes('sedan')) return '60n';
-    if(p.includes('1.2')) return '15n';
-    return '60n';
-  }
-  // Stargazer: Facelift CC, Đặc Biệt, Tiêu Chuẩn (CBU) = 15n; X / X CC = 60n
-  if(m==='Stargazer'){
-    if(p.includes(' x')||p.startsWith('x')) return '60n';  // Stargazer X, X CC
-    return '15n';  // Tiêu chuẩn, CC, Đặc biệt (FL)
-  }
-  // Santa Fe: Hybrid = 15n, còn lại 60n
-  if(m==='Santafe'){
-    return p.includes('hybrid') ? '15n' : '60n';
-  }
-  // Các model còn lại cố định
-  var fixed={
-    'Venue':'30n','Accent':'30n','Elantra':'60n',
-    'Creta':'15n','Tucson':'15n','Custin':'30n',
-    'Ioniq':'15n','Palisade':'30n','Staria':'15n',
-  };
-  return fixed[m]||'—';
+// Hiệu lực bảo lãnh/LC theo CV 161/2026/CV-HTV (20/11/2026)
+function getLCBaoLanh(model, phienBan, namSX){
+  var m=model||'', p=(phienBan||'').toLowerCase(), vin25=String(namSX||'').indexOf('2025')===0;
+  if(m==='Palisade') return p.includes('hybrid')?'15n':'Trưng bày';
+  if(m==='Staria') return '15n';
+  if(m==='Elantra'||m==='Custin'||m==='Ioniq') return 'Trưng bày';
+  if(vin25&&(m==='Stargazer'||m==='Santafe'||(m==='Grand i10'&&p.includes('sedan')))) return 'Trưng bày';
+  if(['Creta','Tucson','Stargazer','Santafe','Grand i10','Venue','Accent'].indexOf(m)>=0) return '30n';
+  return '—';
 }
 
 function buildHierarchy(){
@@ -4385,12 +4369,12 @@ function renderGiaHT(){
   var tdSo=td+'text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;';
   // Thời gian bảo lãnh LC: dùng chung getLCBaoLanh() (như cột "Hiệu lực LC" ở Chi tiết tồn kho), quy tên model của bảng này về tên model dữ liệu
   function lc(r){
-    var m=r[0],pb=r[1];
+    var m=r[0],pb=r[1],ns=/ 2025$/.test(m)?'2025':'';
+    if(/^Palisade LX3/.test(m)) pb+=' hybrid';
     if(/^Grand i10 Sedan/.test(m)){m='Grand i10';pb='Sedan '+pb;}
     else if(/^Santa Fe/.test(m)) m='Santafe';
     else m=m.replace(/ (2025|LX2|LX3|Hybrid.*)$/,'');
-    if(m==='Stargazer'&&/^X\b/.test(pb)) pb='X '+pb;
-    var v=getLCBaoLanh(m,pb); return v==='—'?v:v.replace('n',' ngày');
+    return getLCBaoLanh(m,pb,ns).replace(/^(\d+)n$/,'$1 ngày');
   }
   var html='<style>table.giaht th{padding:4px 8px!important;font-size:11.5px}</style><div class="sec-title">Giá bán lẻ khuyến nghị & hỗ trợ HTV — '+d.thang+' <span style="font-weight:400;font-size:11px;color:var(--muted)">(triệu đồng, đã gồm VAT · chương trình hết hạn '+d.hetHan+')</span></div>';
   var khoi=[];
@@ -5123,7 +5107,7 @@ function renderInventoryTab(){
         <td class="vin">${r.soKhung||'—'}</td>
         <td>${fmtDateHH(r.ngayNhap)}</td>
         <td style="text-align:center"><span style="${ds}">${days!==null?days+'n':'—'}</span></td>
-        <td style="text-align:center">${getLCBaoLanh(r.model, r.phienBan)}</td>
+        <td style="text-align:center">${getLCBaoLanh(r.model, r.phienBan, r.namSX)}</td>
       </tr>`;
     });
   }
