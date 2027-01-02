@@ -75,7 +75,7 @@
   },
   {
    "ten": "Tiến độ nhập tiền dịch vụ",
-   "noi_dung": "Project 45: chạy thử T12/2026, số thật, biển đầy đủ; kèm tab mô hình đối chiếu, mô hình dòng tiền (45. Thu tien DV/scripts/tien_do.py)",
+   "noi_dung": "Project 45: chạy thử T12/2026, số thật, biển số đã che; bảng 16 phép kiểm theo người xử lý, danh sách khoản chưa xong (45. Thu tien DV/scripts/tien_do.py)",
    "link": "https://claude.ai/artifact/UtH5kUpdaESX2tbxMB1VCS",
    "cap_nhat": "02/01/2027"
   },
