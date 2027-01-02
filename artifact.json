@@ -84,6 +84,12 @@
    "noi_dung": "Bản chụp sơ đồ tác vụ, bot: nguồn → tác vụ → nơi nhận, sản phẩm trong ngày; không tự cập nhật, bản trực tiếp ở localhost:8765/he-thong-song (sinh bằng dashboard/he_thong_song.py --online)",
    "link": "https://claude.ai/artifact/Fj1udKijva3yQFxTkPfFAS",
    "cap_nhat": "02/01/2027"
+  },
+  {
+   "ten": "Giám sát dòng tiền dịch vụ",
+   "noi_dung": "Project 45: sơ đồ dấu vết của tiền → phép kiểm → người xử lý, chạy thử T12/2026, biển số đã che (45. Thu tien DV/scripts/ban_do_dong_tien.py)",
+   "link": "https://claude.ai/artifact/XCATfMTUsEBTrDWanwFroi",
+   "cap_nhat": "02/01/2027"
   }
  ]
 }
