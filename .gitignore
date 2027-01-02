@@ -12,3 +12,7 @@ PBI DV/
 # Cau hinh VS Code tren may
 .vscode/
 *.code-workspace
+
+# Cloudflare wrangler (tạm khi deploy)
+cloudflare/.wrangler/
+cloudflare/node_modules/

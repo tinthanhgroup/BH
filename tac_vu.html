@@ -84,7 +84,7 @@ tr.xau .ct{color:var(--bad)}
 <script>
 // Nhánh trang-thai không có trên GitHub Pages; raw.githubusercontent trả 503 khi trình duyệt xin bản nén (25/12/2026) → đọc qua API GitHub (60 lượt/giờ mỗi IP)
 const SRC_Q = new URLSearchParams(location.search).get("src");
-const SRC = SRC_Q || "https://api.github.com/repos/tinthanhgroup/BH/contents/tac_vu.json?ref=trang-thai";
+const SRC = SRC_Q || (/\.workers\.dev$|^bh\.hyundainhatrang\.vn$/.test(location.hostname) ? "/__trang-thai/tac_vu.json" : "https://api.github.com/repos/tinthanhgroup/BH/contents/tac_vu.json?ref=trang-thai");
 const LOAI = {"ổn":"ok","tắt":"off","chưa đăng ký":"warn","lỡ lượt":"warn","không ra sản phẩm":"bad","treo":"bad","lỗi":"bad"};
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const hoa = s => s ? s[0].toUpperCase() + s.slice(1) : s;

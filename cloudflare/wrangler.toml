@@ -1,0 +1,10 @@
+name = "bh"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+GH_OWNER = "tinthanhgroup"
+GH_REPO = "BH"
+GH_BRANCH = "main"
+AUTH_URL = "https://script.google.com/macros/s/AKfycbz5XXcYQyqc2VlQBLN9R2v5bAKTVcj7JL4VV6QBHUklmJkTV9cuuiqxQLtUzDI5W9T6/exec"

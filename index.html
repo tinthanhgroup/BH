@@ -1272,6 +1272,7 @@ var _isAdmin = false, _isGD = false, _isNhomBH = false, _isKTT = false; // dùng
 // mỗi lần tải lại trang là chấp nhận được, không làm giảm mức bảo mật hiện có.
 var AUTH_SESSION_KEY = '_authSession';
 var AUTH_SESSION_HOURS = 8; // hết hạn sau 8h, phải nhập lại mật khẩu — theo yêu cầu người dùng
+var _CF = /\.workers\.dev$|^bh\.hyundainhatrang\.vn$/.test(location.hostname);
 
 function _saveAuthSession(pass, res){
   try{
@@ -1286,6 +1287,7 @@ function _clearAuthSession(){
 }
 function _logout(){
   _clearAuthSession();
+  if(_CF){ fetch('/__auth/logout',{credentials:'same-origin'}).finally(function(){ location.reload(); }); return; }
   location.reload();
 }
 // Áp dụng quyền lên UI (badge tên, tab Admin/CRM, bỏ icon khoá) — dùng chung cho
@@ -1343,6 +1345,7 @@ function _restoreAuthSession(){
   try{ sess = JSON.parse(raw); }catch(e){ _clearAuthSession(); return; }
   if(!sess || !sess.expiresAt || Date.now() >= sess.expiresAt){ _clearAuthSession(); return; }
   _applyAuthSession(sess.pass, sess);
+  if(_CF) fetch('/__auth/me',{credentials:'same-origin'}).then(function(r){ if(r.status===401){ _clearAuthSession(); location.reload(); } }).catch(function(){});
 }
 
 function _stripDiacritics(s){
@@ -1470,14 +1473,14 @@ function _doSwitchTab(t){
   if(t==='crm'){
     var crmIframe=document.getElementById('crm-iframe');
     if(!crmIframe.getAttribute('data-loaded')){
-      crmIframe.src='https://tinthanhgroup.github.io/BH/crm.html';
+      crmIframe.src='crm.html';
       crmIframe.setAttribute('data-loaded','1');
     }
   }
   if(t==='gk'){
     var gkIframe=document.getElementById('gk-iframe');
     if(!gkIframe.getAttribute('data-loaded')){
-      gkIframe.src='https://tinthanhgroup.github.io/BH/giaikho.html';
+      gkIframe.src='giaikho.html';
       gkIframe.setAttribute('data-loaded','1');
     }
   }
@@ -1499,7 +1502,7 @@ function _doSwitchTab(t){
   if(t==='bct'){
     var bctIframe=document.getElementById('bct-iframe');
     if(!bctIframe.getAttribute('data-loaded')){
-      bctIframe.src='https://tinthanhgroup.github.io/BH/baocaotuan.html';
+      bctIframe.src='baocaotuan.html';
       bctIframe.setAttribute('data-loaded','1');
     }
   }
@@ -1507,7 +1510,7 @@ function _doSwitchTab(t){
   if(t==='kqkd'){
     var kqkdIframe=document.getElementById('kqkd-iframe');
     if(!kqkdIframe.getAttribute('data-loaded')){
-      kqkdIframe.src='https://tinthanhgroup.github.io/BH/kqkd.html';
+      kqkdIframe.src='kqkd.html';
       kqkdIframe.setAttribute('data-loaded','1');
     }
   }
@@ -1559,7 +1562,7 @@ function switchNsSub(sub){
   });
   var f=document.getElementById(sub==='ns'?'ns-iframe':'cc-iframe');
   if(!f.getAttribute('data-loaded')){
-    f.src='https://tinthanhgroup.github.io/BH/'+(sub==='ns'?'nhansu.html':'chamcong.html');
+    f.src=(sub==='ns'?'nhansu.html':'chamcong.html');
     f.setAttribute('data-loaded','1');
   }
   _ghiHashTab();
@@ -1576,7 +1579,7 @@ function switchVbSub(sub){
   });
   var f=document.getElementById(_VB_TRANG[sub][0]);
   if(!f.getAttribute('data-loaded')){
-    f.src='https://tinthanhgroup.github.io/BH/'+_VB_TRANG[sub][1];
+    f.src=_VB_TRANG[sub][1];
     f.setAttribute('data-loaded','1');
   }
   _ghiHashTab();
@@ -1636,19 +1639,19 @@ function switchMktSub(sub){
   if(sub==='mkt'){
     var mktIframe=document.getElementById('mkt-iframe');
     if(!mktIframe.getAttribute('data-loaded')){
-      mktIframe.src='https://tinthanhgroup.github.io/BH/mkt.html';
+      mktIframe.src='mkt.html';
       mktIframe.setAttribute('data-loaded','1');
     }
   } else if(sub==='fbads'){
     var fbadsIframe=document.getElementById('fbads-iframe');
     if(!fbadsIframe.getAttribute('data-loaded')){
-      fbadsIframe.src='https://tinthanhgroup.github.io/BH/fbads.html';
+      fbadsIframe.src='fbads.html';
       fbadsIframe.setAttribute('data-loaded','1');
     }
   } else if(sub==='kmdt'){
     var kmdtIframe=document.getElementById('kmdt-iframe');
     if(!kmdtIframe.getAttribute('data-loaded')){
-      kmdtIframe.src='https://tinthanhgroup.github.io/BH/km_doi_thu.html';
+      kmdtIframe.src='km_doi_thu.html';
       kmdtIframe.setAttribute('data-loaded','1');
     }
   }
@@ -2683,7 +2686,7 @@ var AUTH_TIMEOUT_MS = 12000;
 function _fetchAuthWithTimeout(payload, isRetry){
   var ctrl = new AbortController();
   var timer = setTimeout(function(){ ctrl.abort(); }, AUTH_TIMEOUT_MS);
-  return fetch(AUTH_URL,{method:'POST',body:JSON.stringify(payload),signal:ctrl.signal})
+  return fetch(_CF?'/__auth/login':AUTH_URL,{method:'POST',body:JSON.stringify(payload),signal:ctrl.signal,credentials:'same-origin'})
     .then(function(r){ clearTimeout(timer); return r.json(); })
     .catch(function(e){
       clearTimeout(timer);
@@ -2720,6 +2723,12 @@ function checkPassword(){
       _applyAuthSession(val, res);
       _saveAuthSession(val, res);
       console.log('[Auth debug] name=', res.name, ' isAdmin=', res.isAdmin, ' nhom(raw)=', JSON.stringify(res.nhom), ' -> allowedTabs=', Array.from(_allowedTabs));
+      if(_CF){
+        if(_pendingTab && _pendingTab!=='__chuaHD__' && _allowedTabs.has(_pendingTab)) history.replaceState(null,'','#'+_pendingTab);
+        btn.disabled=true; btn.textContent='⏳ Đang tải dữ liệu...';
+        location.reload();
+        return;
+      }
       closePwModal();
       // Chuyển tới đúng tab đang muốn xem, nếu được phép; nếu không, chuyển
       // tới tab đầu tiên mà nhóm này được phép xem và báo cho người dùng biết.
@@ -3278,7 +3287,7 @@ function _lnKpiLoad(){
 }
 function _openLnModal(){
   var m=document.getElementById('ln-modal'), f=document.getElementById('ln-iframe');
-  if(f && !f.getAttribute('data-loaded')){ f.src='https://tinthanhgroup.github.io/BH/loinhuan.html?tab=ky'; f.setAttribute('data-loaded','1'); }
+  if(f && !f.getAttribute('data-loaded')){ f.src='loinhuan.html?tab=ky'; f.setAttribute('data-loaded','1'); }
   if(m) m.style.display='flex';
 }
 function _closeLnModal(){ var m=document.getElementById('ln-modal'); if(m) m.style.display='none'; }

@@ -1,5 +1,5 @@
 # Status – Hệ thống báo cáo nội bộ Hyundai Tín Thanh (BH)
-Cập nhật: 01/01/2027
+Cập nhật: 02/01/2027
 
 ## Trạng thái: 🟡 Cần chú ý
 
@@ -9,6 +9,7 @@ Cập nhật: 01/01/2027
 Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng xe (đề xuất chi nhánh, công văn HTV, quy tắc đặt hàng) chuyển sang project `G:\My Drive\1. Project A\36. Dat hang` từ 09/12/2026; BH chỉ giữ bảng web "Giả định đặt hàng". Mô tả hệ thống: xem `CLAUDE.md` và `docs/`.
 
 ## Việc tiếp theo
+- [ ] Chuyển BH sang repo riêng tư + Cloudflare Worker (đọc repo bằng token): chờ anh Khanh chốt 3 repo công khai còn lại (tra-cuu-kh, bao-cao, Hang-hoa) làm cùng đợt hay sau, và giao Thắng (IT) chuyển DNS `hyundainhatrang.vn` sang Cloudflare để gắn `bh.hyundainhatrang.vn` (chạy thử trước trên workers.dev). Đã chốt 02/01/2027: đăng nhập bằng **mật khẩu nhóm hiện có** (Worker kiểm tra qua Tin Thanh Auth, cấp phiên; không dùng Cloudflare Access email); `mobile.html` để công khai, đọc file hàng hóa riêng không có giá vốn, giá bán, lợi nhuận, công nợ; giữ tên khách đặt cọc và TVBH; link cũ github.io chuyển hướng sang địa chỉ mới
 - [ ] Admin kiểm tra giá bán DS NỢ XE: Palisade Calligraphy 7 chỗ PY (khung …001624) ghi 1.489 tr, thấp hơn mức 1.699 → lỗ ≈ 141 tr; 4 khách DS nợ chưa có giá bán
 - [ ] Công nợ BH Phú Yên (báo cáo tuần): dán `TinThanh_CongNo_Sync.gs` vào script.google.com (điền token, bật Drive API, chạy ▶ `congNoSyncNgay` rồi `setupCongNoTrigger`), kế toán trưởng cập nhật file mỗi thứ 7 (kể cả đổi ngày "ĐẾN" ở ô A1); push `baocaotuan.html` + `congno.json`
 - [ ] Báo cáo tuần: dán hàm `doanhThuDVTuDong()` vào script Báo cáo tuần, chạy 1 lần (xoá + bỏ tô cam ô C15, sửa mục J Hướng dẫn ở NT, PY, file mẫu)
@@ -33,6 +34,8 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 ## Nhật ký
 | Ngày | Sự kiện |
 |---|---|
+| 02/01/2027 | Dựng Worker `bh.tinthanhgroup.workers.dev` (đăng nhập mật khẩu nhóm, chưa đăng nhập chỉ nhận dữ liệu đã lọc cột tiền); `index.html` tự nhận địa chỉ Cloudflare, github.io chạy như cũ: docs/cloudflare.md |
+| 02/01/2027 | Giảm commit: AutoSync, CRM ngưng 22h–6h, FB Ads ngưng 0h–6h (sửa online bằng clasp); kiểm tra lại sáng 03/01 |
 | 01/01/2027 | Bảng 8 Vinh danh TVBH giữ cả năm 2026 đến hết 10/02/2027 (chờ tổng kết năm), 11/02 tự về "Từ đầu năm"; đã đẩy lên |
 | 31/12/2026 | Bỏ 2.5 Họp với HTV (xóa `dathang_dp.html`), Thị phần thành 2.5; bảng 11 tách 11A (2027, chưa có chỉ tiêu) và 11B (2026); bảng 2 tối đa 15 tháng; đã đẩy lên |
 | 31/12/2026 | Làm trang 2.6 Thị phần theo phân khúc cho GĐBH (`thi_phan.html`, `thi_phan.json` T5–T11), anh Khanh duyệt, đã đẩy lên: docs/module-thiphan.md |
@@ -51,5 +54,3 @@ Hệ thống đang chạy, auto-sync bình thường. Kế hoạch đặt hàng 
 | 18/12/2026 | Đổi số tab: BC tuần 8 → 7, KQKD 9 → 8 (link `#bct`, `#kqkd` giữ nguyên; docs, agent giao diện, `9. KQKD` sửa theo) |
 | 18/12/2026 | CRM gom vào tab 2 thành sub-tab 2.2 (quyền `crm` như cũ, KTT không thấy); thanh tab còn 8 tab + Admin |
 | 18/12/2026 | Dọn dẹp sau phản biện: tab Admin thêm link `tac_vu.html`; Artifact "Quy tắc đặt hàng xe" đổi nguồn sang `36. Dat hang` (`artifact.json`); bảng file docs thêm `chiso_dv`, `palisade`, `tac_vu` |
-| 18/12/2026 | Tab 10 Power BI gom vào tab 3 thành 3.5 Power BI (cũ), quyền như cũ (Admin + nhóm Dịch vụ); thanh tab còn 9 tab |
-| 18/12/2026 | Tab 3 thêm 3.3 Tiếp nhận, 3.4 Công việc cần làm sớm (nhúng trang tra cứu, mọi chi nhánh; chờ dán Code.gs tra cứu, xem STATUS project 19) |
