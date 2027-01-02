@@ -90,6 +90,12 @@
    "noi_dung": "Project 45: sơ đồ dấu vết của tiền → phép kiểm → người xử lý, chạy thử T12/2026, biển số đã che (45. Thu tien DV/scripts/ban_do_dong_tien.py)",
    "link": "https://claude.ai/artifact/XCATfMTUsEBTrDWanwFroi",
    "cap_nhat": "02/01/2027"
+  },
+  {
+   "ten": "Tiến độ nhập tiền dịch vụ – bản đầy đủ",
+   "noi_dung": "Project 45: chạy thử T12/2026, đủ 3 tab, giữ riêng tư; bản che ở dòng 13 (45. Thu tien DV/scripts/tach_link.py)",
+   "link": "https://claude.ai/artifact/EHN1RHsRffLWADDJ52iMLv",
+   "cap_nhat": "02/01/2027"
   }
  ]
 }
